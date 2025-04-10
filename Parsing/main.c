@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:10:17 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/09 17:59:22 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/10 11:32:48 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,9 @@ void 	extract_path(char **envp, t_global *global)
 	{
 		if (ft_strstr(envp[i], "PATH=/"))
 		{
-			global->path = ft_strdup(envp[i]);
+			global->path = ft_strdup(envp[i] + 5);
 			if (!global->path)
-				ft_lstclear(&global->cmd);
+				(ft_lstclear(&global->cmd), exit(1));
 			return ;
 		}
 		i++;
@@ -47,12 +47,15 @@ void 	extract_path(char **envp, t_global *global)
 
 void	join_path_cmd(t_global *global, t_command *cmd)
 {
-	int	i;
+	int		i;
+	char	*tmp;
 
 	i = 0;
 	while (global->arr[i])
 	{
-		global->arr[i] = ft_strjoin(global->arr[i], cmd->content);
+		tmp = ft_strjoin(global->arr[i], cmd->content);
+		free(global->arr[i]);
+		global->arr[i] = tmp;
 		if (global->arr[i] == NULL)
 		{
 			ft_free(global->arr, count_w(global->path, ':'));
@@ -76,7 +79,7 @@ int main(int ac, char **av, char **envp)
 	while (i < ac)
 	{
 		if (!check_args_err(av[i]))
-			return (write(2, "Command '%s' not Found\n", 23), ft_lstclear(&command), 1);
+			return (write(2, "Command not Found\n", 23), ft_lstclear(&command), 1);
 		ft_lstadd_back(&command, ft_lstnew(av[i]));
 		i++;
 	}	

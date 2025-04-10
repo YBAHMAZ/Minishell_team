@@ -1,6 +1,6 @@
 NAME = minishell
 
-FLAG = -Wextra -Wall -Werror -fsanitize=address
+FLAG = -Wextra -Wall -Werror -fsanitize=address -g
 
 SRC = \
 	ft_strstr.c \

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 12:48:54 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/09 16:08:43 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/10 11:30:51 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 char	*ft_strdup(char *str)
 {
-	int	i;
+	int		i;
 	char	*new;
 	
 	new = malloc(ft_strlen(str) + 1);
@@ -27,5 +27,5 @@ char	*ft_strdup(char *str)
 		i++;
 	}
 	new[i] = '\0';
-	return (str);
+	return (new);
 }

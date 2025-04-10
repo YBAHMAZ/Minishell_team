@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/09 17:59:45 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/10 10:17:24 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ typedef struct s_command
 
 typedef struct s_global
 {
-	char	*path;		//*	content the path
+	char	*path;		//*	content the PATH
 	char	**arr;		//*	this for split path and store it
 	t_command	*cmd;
 }	t_global;
