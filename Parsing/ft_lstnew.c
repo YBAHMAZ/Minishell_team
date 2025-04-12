@@ -12,14 +12,17 @@
 
 #include "minishell.h"
 
-t_command	*ft_lstnew(char *content)
+t_command	*ft_lstnew(char **content, int type)
 {
 	t_command	*new;
 
-	new = malloc(sizeof(t_command));
+	//* check if content is NULL
+	new = (t_command *)malloc(sizeof(t_command));
 	if (!new)
 		return (NULL);
 	new->content = content;
+	new->type = type;
 	new->next = NULL;
+
 	return (new);
 }

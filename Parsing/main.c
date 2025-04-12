@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:10:17 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/10 11:32:48 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/10 16:56:06 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	join_path_cmd(t_global *global, t_command *cmd)
 	}
 }
 
-int main(int ac, char **av, char **envp)
+int	main_parsing(char *inp, char **envp)
 {
 	t_command	*command;
 	t_global	global;
@@ -75,14 +75,19 @@ int main(int ac, char **av, char **envp)
 
 	command = NULL;
 	global.path = NULL;
-	i = 1;
-	while (i < ac)
+
+	i = 0;
+	while (inp[i])
 	{
-		if (!check_args_err(av[i]))
-			return (write(2, "Command not Found\n", 23), ft_lstclear(&command), 1);
-		ft_lstadd_back(&command, ft_lstnew(av[i]));
+		if (inp[i] == '"')
+		{
+			if (!check_args_err(inp))
+				return (ft_print_error(inp, 'c'), free(inp), 1);
+		}
+		split_inp(inp);
+		//ft_lstadd_back(&command, ft_lstnew(inp[i]));
 		i++;
-	}	
+	}
 	extract_path(envp, &global);
 	global.arr = ft_split(global.path, ':');
 	if (!global.arr)

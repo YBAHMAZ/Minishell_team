@@ -12,19 +12,22 @@
 
 #include "minishell.h"
 
-void	ft_lstadd_back(t_command **lst, t_command *new)
+int	ft_lstadd_back(t_command **lst, t_command *new)
 {
-	t_command	*last;
+	t_command	*temp;
 
-	if (!new)
-		return ;
+	
+	if (!lst || !new)
+		return (0);
 	if (*lst == NULL)
 	{
 		*lst = new;
-		return ;
+		return (1);
 	}
-	last = *lst;
-	while (last->next)
-		last = last->next;
-	last->next = new;
+	temp = *lst;
+	while (temp->next)
+		temp = temp->next;
+	temp->next = new;
+	return (1);
 }
+
