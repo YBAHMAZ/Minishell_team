@@ -1,9 +1,10 @@
 NAME = minishell
 
-FLAG = -Wextra -Wall -Werror 
+FLAG = -Wextra -Wall -Werror
 
 SRC = \
 	main_parsing.c \
+	ft_check_error.c \
 	ft_strstr.c \
 	ft_strdup.c \
 	ft_strcmp.c \
@@ -21,10 +22,10 @@ OBJ = $(SRC:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	cc $(FLAG) -lreadline $^ -o $@
+	gcc $(FLAG)  $^ -o $@
 
 %.o: %.c minishell.h
-	cc $(FLAG) -c $< -o $@
+	gcc $(FLAG) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)

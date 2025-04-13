@@ -16,15 +16,20 @@ int	ft_strcmp(char *s1, char *s2)
 {
 	int	i;
 	int	j;
+	int	n;
 
-	j = 0;
 	i = 0;
-	while (s1[i] || s2[j])
+	n = 0;
+	while (s1[i])
 	{
-		if (s1[i] != s2[j])
-			return (0);
+		j = 0;
+		while (s2[j])
+		{
+			if (s1[i] == s2[j])
+				n++;
+			j++;
+		}
 		i++;
-		j++;
 	}
-	return (1);
+	return (n);
 }

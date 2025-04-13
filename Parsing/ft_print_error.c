@@ -15,9 +15,9 @@
 void	ft_print_error(char *str, char c)
 {
 	if (c == 'c')
-	{
 		write(2, "Command not found: ", 19);
-		write(2, str, ft_strlen(str));
-		write(2, "\n", 1);
-	}
+	else if (c == 's')
+		write(2, "Syntax error near unexpected token : ", 37);
+	write(2, str, ft_strlen(str));
+	write(2, "\n", 1);
 }

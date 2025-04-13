@@ -12,94 +12,91 @@
 
 #include "minishell.h"
 
-int	check_args_err(char *av)
+int ft_main_parsing(char *inp, t_command **command)
 {
-	int	i;
-
-	i = 0;
-	while (av[i])
-	{
-		if (av[i] == ' ')
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
-//*	Check tokens--------------------------
-//int	ft_check_tokens(char ch)
-//{
-//	if (ch == '|')
-//		return (1);
-//	if (ch == '>')
-//		return (2);
-//	if (ch == '<')
-//		return (3);
-//	if (ch == '>>')
-//		cmd->type = 4;
-//	if (ch == '<<')
-//		cmd->type = 5;
-//	return (0);
-//}
-//*	-----------------------------------------
-
-int ft_main_parsing(char *inp, t_command *command)
-{
+	char		**arr;
 	int			i;
 	int			j;
-	char		**part;
-	int			n;
 
-	n = 0;
 	i = 0;
-
-	//*	declare function for check all errors
-
+	//*	check all errors
+	if (!ft_check_error(inp))
+		return (0);
+	//*	Fill linked list
 	while (inp[i])
 	{
-		if (inp[i] == 34 || inp[i] == 39)
+		if (inp[i] == '|' || inp[i] == '>' || inp[i] == '<')	//* check tokens
 		{
-			if (!check_args_err(inp + i))
-				return (ft_print_error(inp, 'c'), ft_lstclear(&command), 0);
-			i++;
-		}
-		if ((inp[i] == '|' || inp[i] == '>' || inp[i] == '<') && !n) //* adds more tokens
-		{
-			part = ft_split_inp(inp);
-			if (!part)
-				return (0);	//* leaks!!
+			arr = ft_split_inp(inp);	//*	split input
+			if (!arr)
+				return (0);	//! leaks!!
 			j = 0;
-			while (part[j])
+			while (arr[j])
 			{
 				//*	ila tra error f lstadd_back
-				if (ft_lstadd_back(&command, ft_lstnew(ft_split(part[j], ' '), 0)))
-					return (0);	//*leaks!!
+				if (!ft_lstadd_back(command, ft_lstnew(ft_split(arr[j]), 0)))
+					return (0);	//!leaks!!
 				j++;
 			}
-			n = 1;
+			break;	//*	break when 'content' is full
 		}
 		i++;
 	}
 
-	//*	Update content------------------------
-	while (command)
+	t_command *tmp = *command;
+	//*	Update command->type
+	i = 0;
+	while (arr[i] && *command)
+	{
+		if (ft_strcmp(arr[i], "|"))
+			(*command)->type = 1;
+		else if (ft_strcmp(arr[i], ">") == 1)
+			(*command)->type = 2;
+		else if (ft_strcmp(arr[i], "<") == 1)
+			(*command)->type = 3;
+		else if (ft_strcmp(arr[i], ">>") == 2)
+			(*command)->type = 4;
+		else if (ft_strcmp(arr[i], "<<") == 2)
+			(*command)->type = 5;
+		(*command) = (*command)->next;
+		i++;
+	}
+
+	//?--------------------------Print---------------------------
+	printf("Bash: %s\n\n", inp);
+	i = 0;
+	while (arr[i])
+	{
+		printf("arr[%d] = \"%s\"\t", i, arr[i]);
+		i++;
+	}
+	printf("\n\n");
+	while (tmp)
 	{
 		i = 0;
-		while (command->content[i + 1])
+		while ((tmp)->content[i])
+		{
+			printf("cmd[%d] = \"%s\"\t", i+1, (tmp)->content[i]);
 			i++;
-		if (ft_strcmp(command->content[i], "|"))
-			(command->type = 1, free(command->content[i]), command->content[i] = NULL);
-		else if (ft_strcmp(command->content[i], ">"))
-			(command->type = 2, free(command->content[i]), command->content[i] = NULL);
-		else if (ft_strcmp(command->content[i], "<"))
-			(command->type = 3, free(command->content[i]), command->content[i] = NULL);
-		else if (ft_strcmp(command->content[i], ">>"))
-			(command->type = 4, free(command->content[i]), command->content[i] = NULL);
-		else if (ft_strcmp(command->content[i], "<<"))
-			(command->type = 5, free(command->content[i]), command->content[i] = NULL);
-		command = command->next;
+		}
+		printf("TYPE = %d\n", tmp->type);
+		(tmp) = (tmp)->next;
 	}
-	ft_lstclear(&command);
+	//*	free and clean everything
+	ft_lstclear(&tmp);
 	return (1);
 }
 
+int main()
+{
+	t_command	*cmd;
+
+	cmd = NULL;
+	char		str[] = "\'ls\' -la| wc -l> test.txt";
+	if (!ft_main_parsing(str, &cmd))
+		return 1;
+	//!		Check "ls" -la | wc -la > test.txt
+	//!		Check 'ls' -la | wc -la > test.txt
+	//!		Check ls '|' wc -la
+	return 0;
+}

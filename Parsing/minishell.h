@@ -17,13 +17,13 @@
 # include <signal.h>
 # include <stdio.h>
 # include <unistd.h>
-# include <readline/readline.h>
-# include <readline/history.h>
+// # include <readline/readline.h>
+// # include <readline/history.h>
 
 //?-----------------------------------For Parsing-----------------------------------
 /*
-	*content:	store like cmds
-	*type:		type or number of cmds
+*	content	:	store like cmds
+*	type	:	type or number of cmds
 */
 typedef struct s_command
 {
@@ -32,12 +32,13 @@ typedef struct s_command
 	struct s_command	*next;
 }	t_command;
 
+int			ft_check_error(char	*inp);
 int			ft_strstr(char *haystack, char *needle);
 int			ft_strcmp(char *s1, char *s2);
 char		*ft_strdup(char *str);
 int			ft_strlen(char *str);
-char		**ft_split(char *s, char c);
-int			count_w(char *s, char c);
+char		**ft_split(char *s);
+int			count_w(char *s);
 void		ft_free(char **split, int i);
 char		*ft_strjoin(char *s1, char *s2);
 int			ft_lstadd_back(t_command **lst, t_command *new);
