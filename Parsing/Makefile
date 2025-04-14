@@ -1,6 +1,6 @@
 NAME = minishell
 
-FLAG = -Wextra -Wall -Werror
+FLAG = -Wextra -Wall -Werror -fsanitize=address -g
 
 SRC = \
 	main_parsing.c \
@@ -15,7 +15,8 @@ SRC = \
 	ft_lstadd_back.c \
 	ft_lstnew.c \
 	ft_lstclear.c \
-	ft_print_error.c
+	ft_print_error.c \
+	ft_free_array.c
 
 OBJ = $(SRC:.c=.o)
 

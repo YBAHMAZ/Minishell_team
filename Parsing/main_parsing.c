@@ -12,8 +12,9 @@
 
 #include "minishell.h"
 
-int ft_main_parsing(char *inp, t_command **command)
+int ft_main_parsing(char *inp, t_command **command, char **env)
 {
+	t_command 	*tmp;
 	char		**arr;
 	int			i;
 	int			j;
@@ -35,7 +36,7 @@ int ft_main_parsing(char *inp, t_command **command)
 			{
 				//*	ila tra error f lstadd_back
 				if (!ft_lstadd_back(command, ft_lstnew(ft_split(arr[j]), 0)))
-					return (0);	//!leaks!!
+					return (ft_lstclear(command), ft_free_array(arr), 0);
 				j++;
 			}
 			break;	//*	break when 'content' is full
@@ -43,57 +44,38 @@ int ft_main_parsing(char *inp, t_command **command)
 		i++;
 	}
 
-	t_command *tmp = *command;
+	tmp = *command;
 	//*	Update command->type
-	i = 0;
-	while (arr[i] && *command)
-	{
-		if (ft_strcmp(arr[i], "|"))
-			(*command)->type = 1;
-		else if (ft_strcmp(arr[i], ">") == 1)
-			(*command)->type = 2;
-		else if (ft_strcmp(arr[i], "<") == 1)
-			(*command)->type = 3;
-		else if (ft_strcmp(arr[i], ">>") == 2)
-			(*command)->type = 4;
-		else if (ft_strcmp(arr[i], "<<") == 2)
-			(*command)->type = 5;
-		(*command) = (*command)->next;
-		i++;
-	}
-
-	//?--------------------------Print---------------------------
-	printf("Bash: %s\n\n", inp);
 	i = 0;
 	while (arr[i])
 	{
-		printf("arr[%d] = \"%s\"\t", i, arr[i]);
+		if (ft_strcmp(arr[i], "|"))
+			tmp->type = 1;
+		else if (ft_strcmp(arr[i], ">") == 1)
+			tmp->type = 2;
+		else if (ft_strcmp(arr[i], "<") == 1)
+			tmp->type = 3;
+		else if (ft_strcmp(arr[i], ">>") == 2)
+			tmp->type = 4;
+		else if (ft_strcmp(arr[i], "<<") == 2)
+			tmp->type = 5;
+		tmp = tmp->next;
 		i++;
 	}
-	printf("\n\n");
-	while (tmp)
-	{
-		i = 0;
-		while ((tmp)->content[i])
-		{
-			printf("cmd[%d] = \"%s\"\t", i+1, (tmp)->content[i]);
-			i++;
-		}
-		printf("TYPE = %d\n", tmp->type);
-		(tmp) = (tmp)->next;
-	}
 	//*	free and clean everything
-	ft_lstclear(&tmp);
+	ft_lstclear(command);
+	ft_free_array(arr);
 	return (1);
 }
 
-int main()
+int main(int argc, char **av, char **env)
 {
 	t_command	*cmd;
 
 	cmd = NULL;
-	char		str[] = "\'ls\' -la| wc -l> test.txt";
-	if (!ft_main_parsing(str, &cmd))
+	(void)av;
+	char		str[] = "ls -la | wc -l > test.txt";
+	if (!ft_main_parsing(str, &cmd, env))
 		return 1;
 	//!		Check "ls" -la | wc -la > test.txt
 	//!		Check 'ls' -la | wc -la > test.txt

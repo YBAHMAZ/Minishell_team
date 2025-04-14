@@ -17,7 +17,9 @@ t_command	*ft_lstnew(char **content, int type)
 	t_command	*new;
 
 	//* check if content is NULL
-	new = (t_command *)malloc(sizeof(t_command));
+	if (!content || *content == NULL)
+		return (NULL);
+	new = malloc(sizeof(t_command));
 	if (!new)
 		return (NULL);
 	new->content = content;
