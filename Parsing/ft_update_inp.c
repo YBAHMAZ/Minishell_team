@@ -1,0 +1,42 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_update_inp.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
+/*   Updated: 2025/04/16 15:38:49 by ybahmaz          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+char	*ft_update_inp(char *inp)
+{
+	char	*new;
+	int		i;
+
+	i = 0;
+	
+}
+
+int	ft_is_separated(char *inp)
+{
+	int	i;
+
+	i = 0;
+	while (inp[i])
+	{
+		if (inp[i] == '>' || inp[i] == '<')
+		{
+			if (inp[i - 1] != ' ' || inp[i + 1] != ' ')
+				return (0);
+		}
+		else if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
+			if (inp[i - 1] != ' ' || inp[i + 2] != ' ')
+				return (0);
+		i++;
+	}
+	return (1);
+}

@@ -12,6 +12,49 @@
 
 #include "minishell.h"
 
+void	ft_update_values(t_command *cmd)
+{
+	int			i;
+
+	while (cmd)
+	{
+		if (cmd->next != NULL)
+			cmd->pipe = 1;
+		i = 0;
+		while (cmd->content[i])
+		{
+			if (ft_strcmp(cmd->content[i], ">") == 1)
+			{
+				if (cmd->outfile)
+					free(cmd->outfile);
+				cmd->append = 1;
+				cmd->outfile = ft_strdup(cmd->content[i + 1]);
+			}
+			else if (ft_strcmp(cmd->content[i], ">>") == 2)
+			{
+				if (cmd->outfile)
+					free(cmd->outfile);
+				cmd->append = 2;
+				cmd->outfile = ft_strdup(cmd->content[i + 1]);
+			}
+			else if (ft_strcmp(cmd->content[i], "<") == 1)
+			{
+				if (cmd->infile)
+					free(cmd->infile);
+				cmd->infile = ft_strdup(cmd->content[i + 1]);
+			}
+			else if (ft_strcmp(cmd->content[i], "<<") == 2)
+			{
+				if (cmd->infile)
+					free(cmd->infile);
+				cmd->infile = ft_strdup(cmd->content[i + 1]);
+			}
+			i++;
+		}
+		cmd = cmd->next;
+	}	
+}
+
 int ft_main_parsing(char *inp, t_command **command, char **env)
 {
 	t_command 	*tmp;
@@ -19,66 +62,74 @@ int ft_main_parsing(char *inp, t_command **command, char **env)
 	int			i;
 	int			j;
 
+	(void)env;
+	printf("----------------> %s <----------------\n\n", inp);
 	i = 0;
-	//*	check all errors
-	if (!ft_check_error(inp))
+	//*	check all errors_________________________________
+	//if (!ft_check_error(inp))
+	//	return (0);
+	arr = ft_split(inp, '|');
+	if (!arr)
 		return (0);
-	//*	Fill linked list
-	while (inp[i])
-	{
-		if (inp[i] == '|' || inp[i] == '>' || inp[i] == '<')	//* check tokens
-		{
-			arr = ft_split_inp(inp);	//*	split input
-			if (!arr)
-				return (0);	//! leaks!!
-			j = 0;
-			while (arr[j])
-			{
-				//*	ila tra error f lstadd_back
-				if (!ft_lstadd_back(command, ft_lstnew(ft_split(arr[j]), 0)))
-					return (ft_lstclear(command), ft_free_array(arr), 0);
-				j++;
-			}
-			break;	//*	break when 'content' is full
-		}
-		i++;
-	}
-
-	tmp = *command;
-	//*	Update command->type
-	i = 0;
+	//*	Fill linked list__________________________________
 	while (arr[i])
 	{
-		if (ft_strcmp(arr[i], "|"))
-			tmp->type = 1;
-		else if (ft_strcmp(arr[i], ">") == 1)
-			tmp->type = 2;
-		else if (ft_strcmp(arr[i], "<") == 1)
-			tmp->type = 3;
-		else if (ft_strcmp(arr[i], ">>") == 2)
-			tmp->type = 4;
-		else if (ft_strcmp(arr[i], "<<") == 2)
-			tmp->type = 5;
-		tmp = tmp->next;
+		printf("arr[%d] = [%s]\t", i, arr[i]);
+		//!	if an error occurs in ft_lstadd_back()
+		if (!ft_lstadd_back(command, ft_lstnew(ft_split(arr[i], ' '))))
+			return (ft_lstclear(command), ft_free_array(arr), 0);
 		i++;
 	}
-	//*	free and clean everything
-	ft_lstclear(command);
-	ft_free_array(arr);
+	printf("\n\n\n");
+	tmp = *command;
+
+
+	//*	Update values
+	ft_update_values(tmp);
+	
+
+
+	////?___________________________PRINT____________________________
+	j = 1;
+	while (*command)
+	{
+		printf("NODE %d--------------------------\n", j);
+		i = 0;
+		while ((*command)->content[i])
+		{
+			printf("content[%d] = [%s]  ;  ", i, (*command)->content[i]);
+			i++;
+		}
+		printf("\nPIPE = %d\n", (*command)->pipe);
+		printf("APPEND = %d\n", (*command)->append);
+		printf("OUTFILE = %s\n", (*command)->outfile);
+		printf("INFILE = %s\n", (*command)->infile);
+		j++;
+		(*command) = (*command)->next;
+	}
+	
+
+	//*	free and clean everything____________________________________
+	//ft_lstclear(command);
+	//ft_free_array(arr);
 	return (1);
 }
 
-int main(int argc, char **av, char **env)
+int main(int ac, char **av, char **env)
 {
 	t_command	*cmd;
 
 	cmd = NULL;
-	(void)av;
-	char		str[] = "ls -la | wc -l > test.txt";
-	if (!ft_main_parsing(str, &cmd, env))
+	(void)ac;
+	//char		str0[] = "ls -la | grep rw- | wc -l >> test.txt";
+	//char		str1[] = "ls -la | grep rw- | wc -l";
+	//char		str2[] = "ls -la | grep rw- > test.txt";
+	//char		str3[] = "ls -la | grep rw- >> test.txt";
+	//char		str4[] = "ls -la > test.txt > hello.txt";
+	//char		str5[] = "ls > \"  test.txt   \"";
+	//char		str6[] = "ls < test.txt";
+	//char		str7[] = "ls << test.txt << hello.txt";
+	if (!ft_main_parsing(av[1], &cmd, env))
 		return 1;
-	//!		Check "ls" -la | wc -la > test.txt
-	//!		Check 'ls' -la | wc -la > test.txt
-	//!		Check ls '|' wc -la
 	return 0;
 }

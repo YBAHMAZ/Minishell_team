@@ -1,6 +1,6 @@
 NAME = minishell
 
-FLAG = -Wextra -Wall -Werror -fsanitize=address -g
+FLAG = -Wextra -Wall -Werror# -fsanitize=address -g
 
 SRC = \
 	main_parsing.c \
@@ -23,10 +23,10 @@ OBJ = $(SRC:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	gcc $(FLAG)  $^ -o $@
+	cc $(FLAG)  $^ -o $@
 
 %.o: %.c minishell.h
-	gcc $(FLAG) -c $< -o $@
+	cc $(FLAG) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)

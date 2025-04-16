@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-t_command	*ft_lstnew(char **content, int type)
+t_command	*ft_lstnew(char **content)
 {
 	t_command	*new;
 
@@ -23,8 +23,10 @@ t_command	*ft_lstnew(char **content, int type)
 	if (!new)
 		return (NULL);
 	new->content = content;
-	new->type = type;
+	new->infile = NULL;
+	new->outfile = NULL;
+	new->pipe = 0;
+	new->append = 0;
 	new->next = NULL;
-
 	return (new);
 }
