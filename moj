@@ -1,0 +1,13 @@
+total 64
+drwxr-xr-x  3 hkhairi 2024_khouribga   145 Apr 14 16:29 .
+drwxr-xr-x  9 hkhairi 2024_khouribga   180 Apr 13 09:58 ..
+-rw-r--r--  1 hkhairi 2024_khouribga  4909 Apr 14 16:26 main.c
+-rw-r--r--  1 hkhairi 2024_khouribga  4424 Apr 14 16:24 main.o
+-rw-r--r--  1 hkhairi 2024_khouribga  1327 Apr 14 10:17 Makefile
+-rwxr-xr-x  1 hkhairi 2024_khouribga 25384 Apr 14 16:24 minishell
+-rw-r--r--  1 hkhairi 2024_khouribga  3166 Apr 14 10:15 minishell.h
+-rw-r--r--  1 hkhairi 2024_khouribga     0 Apr 14 16:29 moj
+-rw-r--r--  1 hkhairi 2024_khouribga     1 Apr 14 15:21 out
+-rw-r--r--  1 hkhairi 2024_khouribga   554 Apr 13 16:19 README
+drwxr-xr-x 10 hkhairi 2024_khouribga   113 Apr 14 13:53 src
+-rw-r--r--  1 hkhairi 2024_khouribga    65 Apr 14 15:27 test

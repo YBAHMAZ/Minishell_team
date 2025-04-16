@@ -1,0 +1,9 @@
+main.c
+main.o
+Makefile
+minishell
+minishell.h
+out
+README
+src
+test
