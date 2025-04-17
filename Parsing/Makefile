@@ -7,6 +7,7 @@ SRC = \
 	ft_check_error.c \
 	ft_strstr.c \
 	ft_strdup.c \
+	ft_strndup.c \
 	ft_strcmp.c \
 	ft_split.c \
 	ft_split_input.c \
@@ -16,7 +17,9 @@ SRC = \
 	ft_lstnew.c \
 	ft_lstclear.c \
 	ft_print_error.c \
-	ft_free_array.c
+	ft_free_array.c \
+	ft_update_inp.c \
+	ft_valid_cmd.c
 
 OBJ = $(SRC:.c=.o)
 

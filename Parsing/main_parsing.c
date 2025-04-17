@@ -58,16 +58,23 @@ void	ft_update_values(t_command *cmd)
 int ft_main_parsing(char *inp, t_command **command, char **env)
 {
 	t_command 	*tmp;
+	t_command 	*print;
 	char		**arr;
 	int			i;
 	int			j;
 
 	(void)env;
 	printf("----------------> %s <----------------\n\n", inp);
+	if (!ft_check_error(inp))
+		return (0);
+	if (!ft_is_separated(inp))
+	{
+		inp = ft_update_inp(inp);
+		if (!inp)
+			return (free(inp), 0);
+	}
 	i = 0;
 	//*	check all errors_________________________________
-	//if (!ft_check_error(inp))
-	//	return (0);
 	arr = ft_split(inp, '|');
 	if (!arr)
 		return (0);
@@ -75,13 +82,19 @@ int ft_main_parsing(char *inp, t_command **command, char **env)
 	while (arr[i])
 	{
 		printf("arr[%d] = [%s]\t", i, arr[i]);
-		//!	if an error occurs in ft_lstadd_back()
+		//!			if an error occurs in ft_lstadd_back()
 		if (!ft_lstadd_back(command, ft_lstnew(ft_split(arr[i], ' '))))
 			return (ft_lstclear(command), ft_free_array(arr), 0);
 		i++;
 	}
 	printf("\n\n\n");
 	tmp = *command;
+	print = *command;
+
+
+	//*	ila string ta3 content fih quotes 5asso it7ayed
+	if (!ft_valid_cmd(*command))
+		return (0);
 
 
 	//*	Update values
@@ -91,21 +104,21 @@ int ft_main_parsing(char *inp, t_command **command, char **env)
 
 	////?___________________________PRINT____________________________
 	j = 1;
-	while (*command)
+	while (print)
 	{
-		printf("NODE %d--------------------------\n", j);
+		printf("--------------------------NODE %d--------------------------\n", j);
 		i = 0;
-		while ((*command)->content[i])
+		while (print->content[i])
 		{
-			printf("content[%d] = [%s]  ;  ", i, (*command)->content[i]);
+			printf("content[%d] = [%s]  ;  ", i, print->content[i]);
 			i++;
 		}
-		printf("\nPIPE = %d\n", (*command)->pipe);
-		printf("APPEND = %d\n", (*command)->append);
-		printf("OUTFILE = %s\n", (*command)->outfile);
-		printf("INFILE = %s\n", (*command)->infile);
+		printf("\nPIPE = %d\n", print->pipe);
+		printf("APPEND = %d\n", print->append);
+		printf("OUTFILE = %s\n", print->outfile);
+		printf("INFILE = %s\n", print->infile);
 		j++;
-		(*command) = (*command)->next;
+		print = print->next;
 	}
 	
 
@@ -121,7 +134,9 @@ int main(int ac, char **av, char **env)
 
 	cmd = NULL;
 	(void)ac;
-	//char		str0[] = "ls -la | grep rw- | wc -l >> test.txt";
+	(void)av;
+	//char 		input[] = "ls-l>>file|cat<in.txt";
+	//char		str0[] = "ls -la|grep rw-|wc -l>>test.txt";
 	//char		str1[] = "ls -la | grep rw- | wc -l";
 	//char		str2[] = "ls -la | grep rw- > test.txt";
 	//char		str3[] = "ls -la | grep rw- >> test.txt";
@@ -129,7 +144,8 @@ int main(int ac, char **av, char **env)
 	//char		str5[] = "ls > \"  test.txt   \"";
 	//char		str6[] = "ls < test.txt";
 	//char		str7[] = "ls << test.txt << hello.txt";
-	if (!ft_main_parsing(av[1], &cmd, env))
+	char		str8[] = "\"ls \" -la";
+	if (!ft_main_parsing(str8, &cmd, env))
 		return 1;
 	return 0;
 }

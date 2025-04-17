@@ -6,45 +6,50 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/12 14:08:19 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/17 13:13:52 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	check_quote(char *inp, char t)
+int	check_quote(char *inp, char t, int *i)
 {
-	int i;
+	int	j;
 
-	i = 0;
-	while (inp[i] != 34 && inp[i] != 39 && inp[i])		//*		" = 34	;	' = 39
+	j = 0;
+	while (inp[j] != t && inp[j])
 	{
-		if (inp[i] == ' ')
-			return (0);
-		i++;
+		j++;
+		(*i)++;
 	}
-	if (inp[i] == t)
+	if (inp[j] == t)
 		return (1);
 	return (0);
 }
 
 int	ft_check_error(char	*inp)
 {
-	int i;
+	int	i = 0;
 	
-	i = 0;
 	while (inp[i])
 	{
-		if (inp[i] == 34 || inp[i] == 39)	//*	check quote ' and "
+		if (inp[i] == '\'' || inp[i] == '\"')	//*	check quote ' and "
 		{
-			if (!check_quote(inp + i + 1, inp[i]))
+			i++;
+			if (!check_quote(inp + i, inp[i - 1], &i))
 				return (ft_print_error(inp, 's'), 0);
-			break;
 		}
-		else if (inp[i] == 92 || inp[i] == 47 || inp[i] == 59)	//*	check \ and / an ;
-			return (ft_print_error(inp, 's'), 0);
 		i++;
-	}	
+	}
 	return (1);
 }
+
+//int main(void)
+//{
+//	char	inp1[] = "ls | \"wc -l\'";
+//	if (!ft_check_error(inp1))
+//		return 1;
+//	printf("DONE\n");
+//	return 0;
+//}
 
