@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:39:54 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/16 09:03:31 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 11:27:32 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 int	len_word(char *s, int i, char c)
 {
@@ -128,15 +128,16 @@ char	**ft_split(char *s, char c)
 	return (split);
 }
 
-// int main()
-// {
-// 	char cmd[] = "ls > \"  test.txt  \"hello wc -l";
-// 	char **arr = ft_split(cmd, ' ');
-// 	int	i = 0;
-// 	printf("count word = %d\n", count_w(cmd, ' '));
-// 	while (arr[i])
-// 	{
-// 		printf("arr[%d] = [%s]\t", i, arr[i]);
-// 		i++;
-// 	}
-// }
+//int main()
+//{
+//	char c = ':';
+//	char cmd[] = "/home/ybahmaz/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin";
+//	char **arr = ft_split(cmd, c);
+//	int	i = 0;
+//	printf("count word = %d\n", count_w(cmd, c));
+//	while (arr[i])
+//	{
+//		printf("arr[%d] = [%s]\n", i, arr[i]);
+//		i++;
+//	}
+//}

@@ -10,7 +10,6 @@ SRC = \
 	ft_strndup.c \
 	ft_strcmp.c \
 	ft_split.c \
-	ft_split_input.c \
 	ft_strlen.c \
 	ft_strjoin.c \
 	ft_lstadd_back.c \

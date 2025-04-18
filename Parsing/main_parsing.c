@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 void	ft_update_values(t_command *cmd)
 {
@@ -18,8 +18,6 @@ void	ft_update_values(t_command *cmd)
 
 	while (cmd)
 	{
-		if (cmd->next != NULL)
-			cmd->pipe = 1;
 		i = 0;
 		while (cmd->content[i])
 		{
@@ -55,7 +53,7 @@ void	ft_update_values(t_command *cmd)
 	}	
 }
 
-int ft_main_parsing(char *inp, t_command **command, char **env)
+int ft_main_parsing(char *inp, t_command **command)
 {
 	t_command 	*tmp;
 	t_command 	*print;
@@ -63,7 +61,6 @@ int ft_main_parsing(char *inp, t_command **command, char **env)
 	int			i;
 	int			j;
 
-	(void)env;
 	printf("----------------> %s <----------------\n\n", inp);
 	if (!ft_check_error(inp))
 		return (0);
@@ -92,13 +89,13 @@ int ft_main_parsing(char *inp, t_command **command, char **env)
 	print = *command;
 
 
-	//*	ila string ta3 content fih quotes 5asso it7ayed
+	//*	if found quotes in content should skip it
 	if (!ft_valid_cmd(*command))
 		return (0);
 
-
 	//*	Update values
 	ft_update_values(tmp);
+	printf("hiii\n");
 	
 
 
@@ -113,10 +110,6 @@ int ft_main_parsing(char *inp, t_command **command, char **env)
 			printf("content[%d] = [%s]  ;  ", i, print->content[i]);
 			i++;
 		}
-		printf("\nPIPE = %d\n", print->pipe);
-		printf("APPEND = %d\n", print->append);
-		printf("OUTFILE = %s\n", print->outfile);
-		printf("INFILE = %s\n", print->infile);
 		j++;
 		print = print->next;
 	}
@@ -128,24 +121,22 @@ int ft_main_parsing(char *inp, t_command **command, char **env)
 	return (1);
 }
 
-int main(int ac, char **av, char **env)
+int main()
 {
 	t_command	*cmd;
 
 	cmd = NULL;
-	(void)ac;
-	(void)av;
 	//char 		input[] = "ls-l>>file|cat<in.txt";
 	//char		str0[] = "ls -la|grep rw-|wc -l>>test.txt";
 	//char		str1[] = "ls -la | grep rw- | wc -l";
 	//char		str2[] = "ls -la | grep rw- > test.txt";
 	//char		str3[] = "ls -la | grep rw- >> test.txt";
 	//char		str4[] = "ls -la > test.txt > hello.txt";
-	char		str5[] = "\'  ls  \' > \"  test.txt   \"";
-	//char		str6[] = "ls < test.txt";
+	//char		str5[] = "\'  ls  \' > \"  test.txt   \"";
+	char		str6[] = "ls > \"   test.txt   \"";
 	//char		str7[] = "ls << test.txt << hello.txt";
-	// char		str8[] = "\"ls \" \"-la\"";
-	if (!ft_main_parsing(str5, &cmd, env))
+	// char		str8[] = "ls > >";
+	if (!ft_main_parsing(str6, &cmd))
 		return 1;
 	return 0;
 }

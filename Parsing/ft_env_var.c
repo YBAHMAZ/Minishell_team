@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 08:52:49 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/15 11:44:56 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 09:31:48 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 char	*ft_env_var(char *inp, char **env)
 {

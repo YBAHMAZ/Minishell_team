@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:00:25 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/17 16:39:54 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 09:32:44 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 char	*ft_strndup(char *str, int n)
 {

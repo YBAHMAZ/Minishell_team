@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/17 17:50:06 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 15:04:04 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 char	*ft_update_inp(char *inp)
 {
@@ -25,7 +25,8 @@ char	*ft_update_inp(char *inp)
 	j = 0; 
 	while (inp[i])
 	{
-		
+		if (inp[i] == '\"' || inp[i] == '\'')
+			i++;
 		if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
 		{
 			new[j++] = ' ';
@@ -55,6 +56,8 @@ int	ft_is_separated(char *inp)
 	i = 0;
 	while (inp[i])
 	{
+		if (inp[i] == '\"' || inp[i] == '\'')
+			i++;
 		if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
 		{
 			

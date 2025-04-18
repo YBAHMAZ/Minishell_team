@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minishell.h                                        :+:      :+:    :+:   */
+/*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/17 16:40:08 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 16:28:23 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MINISHELL_H
-# define MINISHELL_H
+#ifndef PARSING_H
+# define PARSING_H
 
 # include <stdlib.h>
 # include <signal.h>
@@ -29,17 +29,43 @@
 //	struct s_command	*next;
 //}	t_command;
 
-typedef struct s_command {
-	char				**content;		//*	containt cmd like : {"ls", "-la", NULL}
-	char				*infile;
-	char				*outfile;
-	int					append;			//*	if found > ------> append = 1	;	if found >> ------> append = 2
-	int					pipe;			//* if found | ------> pipe = 1
-	struct s_command	*next;
+//typedef struct s_command {
+//	char				**content;		//*	containt cmd like : {"ls", "-la", NULL}
+//	char				*infile;
+//	char				*outfile;
+//	int					append;			//*	if found > ------> append = 1	;	if found >> ------> append = 2
+//	int					pipe;			//* if found | ------> pipe = 1
+//	struct s_command	*next;
+//}	t_command;
+
+
+typedef enum s_redir_type
+{
+    REDIR_IN,
+    REDIR_OUT,
+    REDIR_APPEND,
+    REDIR_HEREDOC
+}   t_redir_type;
+
+typedef struct s_redir
+{
+    char			*file;
+    t_redir_type	type;
+    struct s_redir	*next;
+}	t_redir;
+
+typedef struct s_command
+{
+    char				**content;
+    int					fd_in;
+    int					fd_out;
+    int					pipe[2];
+    t_redir				*redirs;
+    struct s_command	*next;
 }	t_command;
 
 
-int			ft_main_parsing(char *inp, t_command **command, char **env);
+int			ft_main_parsing(char *inp, t_command **command);
 int			ft_check_error(char	*inp);
 int			ft_strstr(char *haystack, char *needle);
 int			ft_strcmp(char *s1, char *s2);
@@ -47,7 +73,6 @@ char		*ft_strdup(char *str);
 char		*ft_strndup(char *str, int n);
 int			ft_strlen(char *str);
 char		**ft_split(char *s, char c);
-char		**ft_split_inp(char *s);
 char		*ft_strjoin(char *s1, char *s2);
 int			ft_lstadd_back(t_command **lst, t_command *new);
 t_command	*ft_lstnew(char **content);

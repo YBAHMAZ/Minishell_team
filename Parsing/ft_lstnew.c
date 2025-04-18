@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 t_command	*ft_lstnew(char **content)
 {
@@ -23,10 +23,9 @@ t_command	*ft_lstnew(char **content)
 	if (!new)
 		return (NULL);
 	new->content = content;
-	new->infile = NULL;
-	new->outfile = NULL;
-	new->pipe = 0;
-	new->append = 0;
+	new->redirs->file = NULL;
+	new->redirs->type = -1;
+	new->redirs->next = NULL;
 	new->next = NULL;
 	return (new);
 }

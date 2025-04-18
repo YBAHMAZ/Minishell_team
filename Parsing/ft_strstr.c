@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 11:53:51 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/11 08:23:49 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 09:33:44 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 int	ft_strstr(char *haystack, char *needle)
 {

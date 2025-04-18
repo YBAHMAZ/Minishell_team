@@ -6,17 +6,18 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 12:48:54 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/10 11:30:51 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 15:22:35 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 char	*ft_strdup(char *str)
 {
 	int		i;
 	char	*new;
-	
+	if (!str)
+		return (NULL);
 	new = malloc(ft_strlen(str) + 1);
 	if (!new)
 		return (NULL);

@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/17 13:13:52 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 14:53:13 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 int	check_quote(char *inp, char t, int *i)
 {
@@ -46,7 +46,7 @@ int	ft_check_error(char	*inp)
 
 //int main(void)
 //{
-//	char	inp1[] = "ls | \"wc -l\'";
+//	char	inp1[] = "ls \"|\" \"wc -l\"";
 //	if (!ft_check_error(inp1))
 //		return 1;
 //	printf("DONE\n");

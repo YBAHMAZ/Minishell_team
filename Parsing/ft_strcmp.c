@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 10:45:37 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/16 11:32:29 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 09:32:21 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 int	ft_strcmp(char *s1, char *s2)
 {

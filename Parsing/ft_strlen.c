@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:55:02 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/09 16:08:49 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 09:32:40 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 int	ft_strlen(char *str)
 {

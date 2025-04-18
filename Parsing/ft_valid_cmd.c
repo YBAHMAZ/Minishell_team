@@ -6,17 +6,17 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 14:39:27 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/17 17:05:44 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/18 15:08:11 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 
 int	ft_valid_cmd(t_command *command)
 {
 	int	i;
-	printf("hiii\n");
+	
 	while (command)
 	{
 		i = 0;
