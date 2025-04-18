@@ -141,11 +141,11 @@ int main(int ac, char **av, char **env)
 	//char		str2[] = "ls -la | grep rw- > test.txt";
 	//char		str3[] = "ls -la | grep rw- >> test.txt";
 	//char		str4[] = "ls -la > test.txt > hello.txt";
-	//char		str5[] = "ls > \"  test.txt   \"";
+	char		str5[] = "\'  ls  \' > \"  test.txt   \"";
 	//char		str6[] = "ls < test.txt";
 	//char		str7[] = "ls << test.txt << hello.txt";
-	char		str8[] = "\"ls \" -la";
-	if (!ft_main_parsing(str8, &cmd, env))
+	// char		str8[] = "\"ls \" \"-la\"";
+	if (!ft_main_parsing(str5, &cmd, env))
 		return 1;
 	return 0;
 }

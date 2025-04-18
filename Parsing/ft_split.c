@@ -19,8 +19,21 @@ int	len_word(char *s, int i, char c)
 	len = 0;
 	while (s[i] && s[i] != c)
 	{
-		i++;
-		len++;
+		if (s[i] == '\'' || s[i] == '\"')
+		{
+			i++;
+			len++;
+			while (s[i] && s[i] != '\'' && s[i] != '\"')
+			{
+				len++;
+				i++;
+			}
+		}
+		else
+		{
+			i++;
+			len++;
+		}
 	}
 	return (len);
 }
@@ -36,6 +49,12 @@ int	count_w(char *s, char c)
 	{
 		if (*s != c && count == 0)
 		{
+			if (*s == '\'' || *s == '\"')
+			{
+				s++;
+				while (*s && *s != '\'' && *s != '\"')
+					s++;
+			}
 			count = 1;
 			nb++;
 		}
@@ -74,7 +93,18 @@ int	ft_tret(char **split, char *s, char c, int n)
 			return (0);
 		}
 		while (s[j] && s[j] != c)
-			str[k++] = s[j++];
+		{
+			if (s[j] == '\'' || s[j] == '\"')
+			{
+				str[k++] = s[j++];
+				while (s[j] && s[j] != '\'' && s[j] != '\"')
+					str[k++] = s[j++];
+				if (s[j] == '\'' || s[j] == '\"')
+					str[k++] = s[j++];
+			}
+			else
+				str[k++] = s[j++];
+		}
 		str[k] = '\0';
 		split[i++] = str;
 	}
@@ -97,3 +127,16 @@ char	**ft_split(char *s, char c)
 		return (0);
 	return (split);
 }
+
+// int main()
+// {
+// 	char cmd[] = "ls > \"  test.txt  \"hello wc -l";
+// 	char **arr = ft_split(cmd, ' ');
+// 	int	i = 0;
+// 	printf("count word = %d\n", count_w(cmd, ' '));
+// 	while (arr[i])
+// 	{
+// 		printf("arr[%d] = [%s]\t", i, arr[i]);
+// 		i++;
+// 	}
+// }
