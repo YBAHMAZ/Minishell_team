@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/18 16:28:23 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/19 17:01:26 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 // # include <readline/readline.h>
 // # include <readline/history.h>
 
-//?-----------------------------------For Parsing-----------------------------------
+//?________________________________For Parsing________________________________
 
 //typedef struct s_command
 //{
@@ -38,14 +38,17 @@
 //	struct s_command	*next;
 //}	t_command;
 
-
+//*  <  --> read from file
+//*  >  --> write (truncate) to file
+//*  >> --> write (append) to file
+//*  << --> read input from inline (heredoc)
 typedef enum s_redir_type
 {
     REDIR_IN,
     REDIR_OUT,
     REDIR_APPEND,
     REDIR_HEREDOC
-}   t_redir_type;
+} t_redir_type;
 
 typedef struct s_redir
 {
@@ -65,7 +68,7 @@ typedef struct s_command
 }	t_command;
 
 
-int			ft_main_parsing(char *inp, t_command **command);
+int			ft_main_parsing(char *inp, t_command **command_list);
 int			ft_check_error(char	*inp);
 int			ft_strstr(char *haystack, char *needle);
 int			ft_strcmp(char *s1, char *s2);
@@ -74,8 +77,10 @@ char		*ft_strndup(char *str, int n);
 int			ft_strlen(char *str);
 char		**ft_split(char *s, char c);
 char		*ft_strjoin(char *s1, char *s2);
-int			ft_lstadd_back(t_command **lst, t_command *new);
-t_command	*ft_lstnew(char **content);
+int			ft_lstadd_back_command(t_command **lst, t_command *new);
+int         ft_lstadd_back_redir(t_redir **lst, t_redir *new);
+t_command	*ft_lstnew_command(char **content);
+t_redir     *ft_lstnew_redir(char *file, t_redir_type type);
 void		ft_lstclear(t_command **lst);
 void		ft_print_error(char *str, char c);
 void		ft_free_array(char **arr);
@@ -83,6 +88,6 @@ int			ft_is_separated(char *inp);
 char		*ft_update_inp(char *inp);
 int			ft_valid_cmd(t_command *command);
 
-//?	--------------------------------------------------------------------------------
+//?	____________________________________________________________________________
 
 #endif

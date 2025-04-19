@@ -12,7 +12,7 @@
 
 #include "parsing.h"
 
-t_command	*ft_lstnew(char **content)
+t_command	*ft_lstnew_command(char **content)
 {
 	t_command	*new;
 
@@ -23,9 +23,21 @@ t_command	*ft_lstnew(char **content)
 	if (!new)
 		return (NULL);
 	new->content = content;
-	new->redirs->file = NULL;
-	new->redirs->type = -1;
-	new->redirs->next = NULL;
+	new->redirs = NULL;
+	new->next = NULL;
+	return (new);
+}
+
+t_redir	*ft_lstnew_redir(char *file, t_redir_type type)
+{
+	t_redir	*new;
+
+	//* check if content is NULL
+	new = malloc(sizeof(t_redir));
+	if (!new)
+		return (NULL);
+	new->file = ft_strdup(file);
+	new->type = type;
 	new->next = NULL;
 	return (new);
 }

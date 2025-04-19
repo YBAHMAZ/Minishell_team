@@ -12,9 +12,28 @@
 
 #include "parsing.h"
 
-int	ft_lstadd_back(t_command **lst, t_command *new)
+int	ft_lstadd_back_command(t_command **lst, t_command *new)
 {
 	t_command	*temp;
+
+	
+	if (!lst || !new)
+		return (0);
+	if (*lst == NULL)
+	{
+		*lst = new;
+		return (1);
+	}
+	temp = *lst;
+	while (temp->next)
+		temp = temp->next;
+	temp->next = new;
+	return (1);
+}
+
+int	ft_lstadd_back_redir(t_redir **lst, t_redir *new)
+{
+	t_redir	*temp;
 
 	
 	if (!lst || !new)

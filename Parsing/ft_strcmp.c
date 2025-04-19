@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 10:45:37 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/18 09:32:21 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/19 13:21:44 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,22 +16,15 @@ int	ft_strcmp(char *s1, char *s2)
 {
 	int	i;
 	int	j;
-	int	n;
 
 	i = 0;
-	n = 0;
-	while (s1[i])
+	j = 0;
+	while (s1[i] || s2[j])
 	{
-		j = 0;
-		while (s2[j])
-		{
-			if (s1[i] == s2[j])
-				n++;
-			j++;
-		}
-		if (n == 2)
-			break;
+		if (s1[i] != s2[j])
+			return (0);
+		j++;
 		i++;
 	}
-	return (n);
+	return (1);
 }
