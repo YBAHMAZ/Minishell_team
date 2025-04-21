@@ -47,14 +47,14 @@ int	count_w(char *s, char c)
 	nb = 0;
 	while (*s)
 	{
+		if (*s == '\'' || *s == '\"')
+		{
+			s++;
+			while (*s && *s != '\'' && *s != '\"')
+					s++;
+		}
 		if (*s != c && count == 0)
 		{
-			if (*s == '\'' || *s == '\"')
-			{
-				s++;
-				while (*s && *s != '\'' && *s != '\"')
-					s++;
-			}
 			count = 1;
 			nb++;
 		}
@@ -128,16 +128,16 @@ char	**ft_split(char *s, char c)
 	return (split);
 }
 
-//int main()
-//{
-//	char c = ':';
-//	char cmd[] = "/home/ybahmaz/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin";
-//	char **arr = ft_split(cmd, c);
-//	int	i = 0;
-//	printf("count word = %d\n", count_w(cmd, c));
-//	while (arr[i])
-//	{
-//		printf("arr[%d] = [%s]\n", i, arr[i]);
-//		i++;
-//	}
-//}
+// int main()
+// {
+// 	char c = '|';
+// 	char cmd[] = "ls \'|\' wc -l \'|\' grep o";
+// 	char **arr = ft_split(cmd, c);
+// 	int	i = 0;
+// 	printf("count word = %d\n", count_w(cmd, c));
+// 	while (arr[i])
+// 	{
+// 		printf("arr[%d] = [%s]\n", i, arr[i]);
+// 		i++;
+// 	}
+// }

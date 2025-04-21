@@ -25,8 +25,8 @@ char	*ft_update_inp(char *inp)
 	j = 0; 
 	while (inp[i])
 	{
-		if (inp[i] == '\"' || inp[i] == '\'')
-			i++;
+		// if (inp[i] == '\"' || inp[i] == '\'')
+		// 	i++;
 		if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
 		{
 			new[j++] = ' ';
@@ -57,12 +57,20 @@ int	ft_is_separated(char *inp)
 	while (inp[i])
 	{
 		if (inp[i] == '\"' || inp[i] == '\'')
+		{
 			i++;
+			while (inp[i])
+			{
+				if (inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
+					return (1);
+				i++;
+			}
+		}
 		if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
 		{
-			
 			if (inp[i - 1] != ' ' || inp[i + 2] != ' ')
 				return (0);
+			i++;
 		}
 		else if (inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
 		{
@@ -73,3 +81,17 @@ int	ft_is_separated(char *inp)
 	}
 	return (1);
 }
+
+// int main()
+// {
+// 	char cmd[] = "ls -la<>grep rw-";
+// 	printf("Before: %s\n", cmd);
+// 	if (!ft_is_separated(cmd))
+// 	{
+// 		char *update_cmd = ft_update_inp(cmd);
+// 		if (update_cmd == NULL)
+// 			return (1);
+// 		printf("After : %s\n", update_cmd);
+// 	}
+// 	return 0;
+// }

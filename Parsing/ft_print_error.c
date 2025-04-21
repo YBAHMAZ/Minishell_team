@@ -17,5 +17,5 @@ void	ft_print_error(char *str, char c)
 	if (c == 'c')			//!	Maybe delete it
 		write(2, "Command not found\n", 18);
 	else if (c == 's')
-		write(2, "Syntax error\n", 13);
+		write(2, "Syntax Error\n", 13);
 }

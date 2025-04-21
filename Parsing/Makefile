@@ -25,10 +25,10 @@ OBJ = $(SRC:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	cc $(FLAG)  $^ -o $@
+%.o: %.c minishell.h
 
 %.o: %.c minishell.h
-	cc $(FLAG) -c $< -o $@
+clean:
 
 clean:
 	rm -f $(OBJ)

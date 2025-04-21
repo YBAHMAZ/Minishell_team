@@ -33,6 +33,11 @@ int	ft_check_error(char	*inp)
 	
 	while (inp[i])
 	{
+		if ((inp[i] == '>' && inp[i + 1] == '>' && inp[i + 2] == '>')
+			|| (inp[i] == '<' && inp[i + 1] == '<' && inp[i + 2] == '<')
+			|| (inp[i] == '>' && inp[i + 1] == '<')
+			|| (inp[i] == '<' && inp[i + 1] == '>'))
+			return (ft_print_error(inp, 's'), 0);
 		if (inp[i] == '\'' || inp[i] == '\"')	//*	check quote ' and "
 		{
 			i++;
