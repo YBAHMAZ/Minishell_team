@@ -17,18 +17,19 @@ SRC = \
 	ft_lstclear.c \
 	ft_print_error.c \
 	ft_free_array.c \
-	ft_update_inp.c \
+	ft_is_separated.c \
 	ft_valid_cmd.c
 
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-%.o: %.c minishell.h
 
-%.o: %.c minishell.h
-clean:
+$(NAME): $(OBJ)
+	cc $(FLAG) -lreadline $^ -o $@
+
+%.o: %.c parsing.h
+	cc $(FLAG) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)

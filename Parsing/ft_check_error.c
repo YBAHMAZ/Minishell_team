@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/18 14:53:13 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/22 12:07:32 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,21 +29,59 @@ int	check_quote(char *inp, char t, int *i)
 
 int	ft_check_error(char	*inp)
 {
-	int	i = 0;
-	
+	int	i;
+
+	i = 0;
+	while (inp[i])
+	{
+		if (inp[i] == '|' && inp[i + 1] == '|')
+			return (ft_print_error('s'), 0);
+		if (inp[i] == '|')
+		{
+			i++;
+			if (inp[i] == '\0')
+				return (ft_print_error('s'), 0);
+			while (inp[i] && inp[i] == ' ')
+			{
+				if (inp[i + 1] == '|' || inp[i + 1] == '\0')
+					return (ft_print_error('s'), 0);
+				i++;
+			}
+			i++;
+		}
+		i++;
+	}
+	i = 0;
 	while (inp[i])
 	{
 		if ((inp[i] == '>' && inp[i + 1] == '>' && inp[i + 2] == '>')
 			|| (inp[i] == '<' && inp[i + 1] == '<' && inp[i + 2] == '<')
 			|| (inp[i] == '>' && inp[i + 1] == '<')
 			|| (inp[i] == '<' && inp[i + 1] == '>'))
-			return (ft_print_error(inp, 's'), 0);
+				return (ft_print_error('s'), 0);
 		if (inp[i] == '\'' || inp[i] == '\"')	//*	check quote ' and "
 		{
 			i++;
 			if (!check_quote(inp + i, inp[i - 1], &i))
-				return (ft_print_error(inp, 's'), 0);
+				return (ft_print_error('s'), 0);
 		}
+		i++;
+	}
+	return (1);
+}
+
+int	ft_is_token_valid(char **token)
+{
+	int	i;
+
+	i = 0;
+	while (token[i])
+	{
+		if ((ft_strcmp(token[i], ">") && !token[i + 1])
+			|| (ft_strcmp(token[i], ">>") && !token[i + 1])
+			|| (ft_strcmp(token[i], "<") && !token[i + 1])
+			|| (ft_strcmp(token[i], "<<") && !token[i + 1]))
+			return (ft_print_error('s'), 0);
 		i++;
 	}
 	return (1);
@@ -51,10 +89,9 @@ int	ft_check_error(char	*inp)
 
 //int main(void)
 //{
-//	char	inp1[] = "ls \"|\" \"wc -l\"";
+//	char	inp1[] = "ls |> wc -l";
 //	if (!ft_check_error(inp1))
 //		return 1;
 //	printf("DONE\n");
 //	return 0;
 //}
-

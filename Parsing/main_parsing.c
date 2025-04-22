@@ -53,11 +53,10 @@ int	count_arr(char **token)
 	return (n);
 }
 
-int ft_main_parsing(char *inp, t_command **command_list)
+int	ft_main_parsing(char *inp, t_command **command_list)
 {
 	t_command 	*tmp;
 	t_command 	*cmd;
-	t_command 	*print;
 	char		**arr;
 	char		**token;
 	int			i;
@@ -84,7 +83,7 @@ int ft_main_parsing(char *inp, t_command **command_list)
 	while (arr[i])
 	{
 		token = ft_split(arr[i], ' ');
-		if (!token)
+		if (!token || !ft_is_token_valid(token))
 			return (0);	//!	__________LEAKS____________
 		cmd = malloc(sizeof(t_command));
 		if (!cmd)
@@ -110,38 +109,50 @@ int ft_main_parsing(char *inp, t_command **command_list)
 		}
 		cmd->content[k] = NULL;
 		if (!ft_lstadd_back_command(command_list, cmd))
-			return (0);
+			return (0);	//!______________LEAKS______________
 		i++;
 	}
-	printf("\n\n");
 	tmp = *command_list;
 
-	//*	if found quotes in content should skip it
-	// if (!ft_valid_cmd(*command_list)) 
-	// 	return (0);
+	//*	Expending Part______________________________
+
+
+	//*	if found quotes in content should skip it_________________________________
+	//if (!ft_valid_cmd(*command_list)) 
+	// 	return (0);	//!______________LEAKS________________
+	
+
+
+
+
+
+
+
+
+
+
 
 	////?___________________________PRINT____________________________
-	i = 0;
+	i = 1;
     while (tmp)
     {
         printf("______________________NODE %d_________________________\n\n", i);
 		j = 0;
         while (tmp->content[j])
         {
-            printf(" content[%d]: %s    ", j, tmp->content[j]);
+            printf(" content[%d]: [%s]    ", j, tmp->content[j]);
             j++;
         }
 		printf("\n");
         t_redir *r = tmp->redirs;
         while (r)
         {
-            printf("  redir: type = %d, file = %s\n", r->type, r->file);
+            printf("  redir: type = %d, file = [%s]\n", r->type, r->file);
             r = r->next;
         }
         tmp = tmp->next;
 		i++;
     }
-	
 
 	//*	free and clean everything____________________________________
 	//ft_lstclear(command);
@@ -151,22 +162,18 @@ int ft_main_parsing(char *inp, t_command **command_list)
 
 int main()
 {
-	t_command *cmd;
+	t_command	*cmd;
+	char		*string;
 
 	cmd = NULL;
-	//char 		input[] = "ls-l>>file|cat<in.txt";
-	char		str0[] = "\'ls\'<<wc -l << hello";
-	// char		str1[] = "ls -la | grep rw- | wc -l";
-	//char		str2[] = "ls -la | grep rw- > test.txt";
-	//char		str3[] = "ls -la | grep rw- >> test.txt";
-	// char		str4[] = "\"ls -la\" \"> test.txt > hello.txt\"";
-	// char		str5[] = "\"wc -l\">test.txt >> hello.txt | grep -rw < ybahmaz";
-	// char		str6[] = "ls -la > \"   test.txt\" > \"  hello  \"";
-	//char		str7[] = "ls << test.txt << hello.txt";
-	// char		str8[] = "ls > >";
-
-	printf("----------------> %s <----------------\n\n", str0);
-	if (!ft_main_parsing(str0, &cmd))
-		return 1;
+	while (1)
+	{
+		string = readline("\001\033[0;32m\002[FREE@PALESTINE] \001\033[0;31m\002✗\001\033[0m\002  ");
+		if (!string)
+			return (0);
+		add_history(string);
+		if (!ft_main_parsing(string, &cmd))
+			continue;
+	}
 	return 0;
 }

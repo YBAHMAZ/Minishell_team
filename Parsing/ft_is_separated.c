@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_update_inp.c                                    :+:      :+:    :+:   */
+/*   ft_is_separated.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/18 15:04:04 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/22 11:13:55 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	ft_is_separated(char *inp)
 		if (inp[i] == '\"' || inp[i] == '\'')
 		{
 			i++;
-			while (inp[i])
+			while (inp[i] && inp[i] != '\"' && inp[i] != '\'')
 			{
 				if (inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
 					return (1);
@@ -82,16 +82,16 @@ int	ft_is_separated(char *inp)
 	return (1);
 }
 
-// int main()
-// {
-// 	char cmd[] = "ls -la<>grep rw-";
-// 	printf("Before: %s\n", cmd);
-// 	if (!ft_is_separated(cmd))
-// 	{
-// 		char *update_cmd = ft_update_inp(cmd);
-// 		if (update_cmd == NULL)
-// 			return (1);
-// 		printf("After : %s\n", update_cmd);
-// 	}
-// 	return 0;
-// }
+//int main()
+//{
+//	char cmd[] = "ls >";
+//	printf("Before: %s\n", cmd);
+//	if (!ft_is_separated(cmd))
+//	{
+//		char *update_cmd = ft_update_inp(cmd);
+//		if (update_cmd == NULL)
+//			return (1);
+//		printf("After : %s\n", update_cmd);
+//	}
+//	return 0;
+//}

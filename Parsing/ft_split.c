@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:39:54 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/18 11:27:32 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/21 17:43:32 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,8 +130,8 @@ char	**ft_split(char *s, char c)
 
 // int main()
 // {
-// 	char c = '|';
-// 	char cmd[] = "ls \'|\' wc -l \'|\' grep o";
+// 	char c = ' ';
+// 	char cmd[] = "ls >";
 // 	char **arr = ft_split(cmd, c);
 // 	int	i = 0;
 // 	printf("count word = %d\n", count_w(cmd, c));
