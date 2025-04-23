@@ -18,7 +18,8 @@ SRC = \
 	ft_print_error.c \
 	ft_free_array.c \
 	ft_is_separated.c \
-	ft_valid_cmd.c
+	ft_valid_cmd.c \
+	ft_expanding.c
 
 OBJ = $(SRC:.c=.o)
 

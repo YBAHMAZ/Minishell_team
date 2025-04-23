@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_expanding.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 06:24:49 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/22 06:24:49 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/23 18:16:16 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,27 +19,40 @@ int	ft_is_exp_var(char *var)
 	i = 0;
 	while (var[i])
 	{
-		if ()
+		if (var[i] == '$')
+			return (1);
 		i++;
 	}
-	
+	return (0);
+}
+
+char	*ft_extarct_env_var(char *var, char **env)
+{
+	int	i;
+
+	i = 0;
 }
 
 int	ft_expanding(t_command *cmd, char **env)
 {
-	t_expand	*exp_var;
+	t_expand	*expand;
 	int			i;
-	int			j;
+	char		*value;
 
+	expand = NULL;
 	while (cmd)
 	{
 		i = 0;
 		while (cmd->content[i])
 		{
 			if (ft_is_exp_var(cmd->content[i]))
+			{
+				if (!ft_lstadd_back_expand(&expand, ft_lstnew_expand(cmd->content[i] + 1, NULL)))
+					return (0);
+				
+			}
 			i++;
 		}
-		
 		cmd = cmd->next;
 	}
 	

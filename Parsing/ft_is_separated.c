@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/22 11:13:55 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/23 12:02:32 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,9 @@ int	ft_is_separated(char *inp)
 			while (inp[i] && inp[i] != '\"' && inp[i] != '\'')
 			{
 				if (inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
-					return (1);
-				i++;
+					i++;
+				else
+					i++;
 			}
 		}
 		if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))

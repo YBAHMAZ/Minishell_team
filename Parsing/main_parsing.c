@@ -53,7 +53,7 @@ int	count_arr(char **token)
 	return (n);
 }
 
-int	ft_main_parsing(char *inp, t_command **command_list)
+int	ft_main_parsing(char *inp, t_command **command_list, char **env)
 {
 	t_command 	*tmp;
 	t_command 	*cmd;
@@ -115,11 +115,14 @@ int	ft_main_parsing(char *inp, t_command **command_list)
 	tmp = *command_list;
 
 	//*	Expending Part______________________________
+	if (!ft_expanding(*command_list, env))
+		return (0);
+
 
 
 	//*	if found quotes in content should skip it_________________________________
-	//if (!ft_valid_cmd(*command_list)) 
-	// 	return (0);	//!______________LEAKS________________
+	if (!ft_valid_cmd(tmp))
+	 	return (0);	//!______________LEAKS________________
 	
 
 
@@ -160,11 +163,13 @@ int	ft_main_parsing(char *inp, t_command **command_list)
 	return (1);
 }
 
-int main()
+int main(int ac, char **av, char **env)
 {
 	t_command	*cmd;
 	char		*string;
 
+	(void)ac;
+	(void)av;
 	cmd = NULL;
 	while (1)
 	{
@@ -172,7 +177,7 @@ int main()
 		if (!string)
 			return (0);
 		add_history(string);
-		if (!ft_main_parsing(string, &cmd))
+		if (!ft_main_parsing(string, &cmd, env))
 			continue;
 	}
 	return 0;

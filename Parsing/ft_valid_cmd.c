@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 14:39:27 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/22 16:08:07 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/23 10:46:21 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ int	is_contain_quote(char *str)
 	{
 		if (str[i] == '\"' || str[i] == '\'')
 			return (1);
+		i++;
 	}
 	return (0);
 }
@@ -91,8 +92,10 @@ char	*ft_update_content(char *str)
 
 int	ft_valid_cmd(t_command *cmd)
 {
-	int	i;
+	int		i;
+	t_redir	*redir;
 	
+	redir = NULL;
 	while (cmd)
 	{
 		i = 0;
@@ -105,6 +108,17 @@ int	ft_valid_cmd(t_command *cmd)
 					return (0);	//!____________LEAKS_____________
 			}
 			i++;
+		}
+		redir = cmd->redirs;
+		while (redir)
+		{
+			if (is_contain_quote(redir->file))
+			{
+				redir->file = ft_update_content(redir->file);
+				if (!redir->file)
+					return (0);	//!____________LEAKS_____________
+			}
+			redir = redir->next;
 		}
 		cmd = cmd->next;
 	}

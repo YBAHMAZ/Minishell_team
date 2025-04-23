@@ -27,6 +27,19 @@ t_command	*ft_lstnew_command(char **content)
 	new->next = NULL;
 	return (new);
 }
+t_expand	*ft_lstnew_expand(char *key, char *value)
+{
+	t_expand	*new;
+
+	new = malloc(sizeof(t_expand));
+	if (!new)
+		return (NULL);
+	new->back = new;
+	new->key = ft_strdup(key);
+	new->value = ft_strdup(value);
+	new->next = NULL;
+	return (new);
+}
 
 t_redir	*ft_lstnew_redir(char *file, t_redir_type type)
 {

@@ -50,3 +50,20 @@ int	ft_lstadd_back_redir(t_redir **lst, t_redir *new)
 	return (1);
 }
 
+int	ft_lstadd_back_expand(t_expand **lst, t_expand *new)
+{
+	t_expand	*tmp;
+
+	if (!lst || !new)
+		return (0);
+	if (*lst == NULL)
+	{
+		*lst = new;
+		return (1);
+	}
+	tmp = *lst;
+	while (tmp->next)
+		tmp = tmp->next;
+	tmp->next = new;
+	return (1);
+}

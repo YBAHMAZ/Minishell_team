@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:39:54 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/21 17:43:32 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/23 08:53:50 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,19 @@
 
 int	len_word(char *s, int i, char c)
 {
-	int	len;
+	int		len;
+	char	q;
 
 	len = 0;
+	q = 0;
 	while (s[i] && s[i] != c)
 	{
 		if (s[i] == '\'' || s[i] == '\"')
 		{
+			q = s[i];
 			i++;
 			len++;
-			while (s[i] && s[i] != '\'' && s[i] != '\"')
+			while (s[i] && s[i] != q)
 			{
 				len++;
 				i++;
@@ -40,17 +43,20 @@ int	len_word(char *s, int i, char c)
 
 int	count_w(char *s, char c)
 {
-	int	count;
-	int	nb;
+	int		count;
+	int		nb;
+	char	q;
 
 	count = 0;
 	nb = 0;
+	q = 0;
 	while (*s)
 	{
 		if (*s == '\'' || *s == '\"')
 		{
+			q = *s;
 			s++;
-			while (*s && *s != '\'' && *s != '\"')
+			while (*s && *s != q)
 					s++;
 		}
 		if (*s != c && count == 0)
@@ -78,9 +84,11 @@ int	ft_tret(char **split, char *s, char c, int n)
 	int		j;
 	int		k;
 	char	*str;
+	char	q;
 
 	i = 0;
 	j = 0;
+	q = 0;
 	while (i < n)
 	{
 		k = 0;
@@ -96,10 +104,11 @@ int	ft_tret(char **split, char *s, char c, int n)
 		{
 			if (s[j] == '\'' || s[j] == '\"')
 			{
+				q = s[j];
 				str[k++] = s[j++];
-				while (s[j] && s[j] != '\'' && s[j] != '\"')
+				while (s[j] && s[j] != q)
 					str[k++] = s[j++];
-				if (s[j] == '\'' || s[j] == '\"')
+				if (s[j] == q)
 					str[k++] = s[j++];
 			}
 			else
