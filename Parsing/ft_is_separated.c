@@ -12,7 +12,7 @@
 
 #include "parsing.h"
 
-char	*ft_update_inp(char *inp)
+char	*ft_update_input(char *inp)
 {
 	char	*new;
 	int		i;

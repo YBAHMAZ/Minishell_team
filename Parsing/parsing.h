@@ -17,8 +17,8 @@
 # include <signal.h>
 # include <stdio.h>
 # include <unistd.h>
-# include <readline/readline.h>
-# include <readline/history.h>
+// # include <readline/readline.h>
+// # include <readline/history.h>
 
 //?________________________________For Parsing________________________________
 
@@ -75,7 +75,7 @@ void		ft_lstclear(t_command **lst);
 void		ft_print_error(char c);
 void		ft_free_array(char **arr);
 int			ft_is_separated(char *inp);
-char		*ft_update_inp(char *inp);
+char		*ft_update_input(char *inp);
 int			ft_is_token_valid(char **token);
 int			ft_valid_cmd(t_command *cmd);
 

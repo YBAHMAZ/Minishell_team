@@ -70,7 +70,7 @@ int	ft_main_parsing(char *inp, t_command **command_list)
 	//*	if inp is not separated_________________________
 	if (!ft_is_separated(inp))
 	{
-		inp = ft_update_inp(inp);
+		inp = ft_update_input(inp);
 		if (!inp)
 			return (free(inp), 0);
 		printf("After separated : %s\n\n", inp);

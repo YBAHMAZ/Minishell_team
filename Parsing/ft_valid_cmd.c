@@ -13,42 +13,79 @@
 #include "parsing.h"
 
 
-//int	ft_cmd_len(char *str, int *start, int *end)
-//{
-//	int	i;
-//	int	n;
-
-//	i = 0;
-//	n = 0;
-//	while (str[i])
-//	{
-//		if(str[i] == '\"')
-//			n++;
-//		i++;
-//	}
-//	return (n);
-//}
-
-int	is_contain_quote(char *str)
+int	ft_cmd_len(char *str)
 {
 	int		i;
 	char	quote;
+	int		n;
 
 	i = 0;
+	n = 0;
 	while (str[i])
 	{
 		if (str[i] == '\"' || str[i] == '\'')
 		{
 			quote = str[i];
 			i++;
-			if (str[i] == quote)
+			while (str[i] && str[i] != quote)
 			{
-				
+				n++;
+				i++;
 			}
+		}
+		else
+			n++;
+		i++;
+	}
+	return (n);
+}
+int	is_contain_quote(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '\"' || str[i] == '\'')
+			return (1);
+	}
+	return (0);
+}
+
+
+char	*ft_update_content(char *str)
+{
+	int		i;
+	char	quote;
+	char	*new;
+	int		j;
+
+	i = 0;
+	j = 0;
+	new = malloc(ft_cmd_len(str) + 1);
+	if (!new)
+		return (NULL);
+	while (str[i])
+	{
+		if (str[i] == '\"' || str[i] == '\'')
+		{
+			quote = str[i];
+			i++;
+			while (str[i] && str[i] != quote)
+			{
+				new[j] = str[i];
+				i++;
+				j++;
+			}
+		}
+		else
+		{
+			new[j] = str[i];
+			j++;
 		}
 		i++;
 	}
-	return (0)
+	return (new[j] = '\0', free(str), new);
 }
 
 
@@ -63,14 +100,14 @@ int	ft_valid_cmd(t_command *cmd)
 		{
 			if (is_contain_quote(cmd->content[i]))
 			{
-				//*	apply function
+				cmd->content[i] = ft_update_content(cmd->content[i]);
+				if (!cmd->content[i])
+					return (0);	//!____________LEAKS_____________
 			}
 			i++;
 		}
-		
 		cmd = cmd->next;
 	}
-	
 	return (1);
 }
 
@@ -111,9 +148,12 @@ int	ft_valid_cmd(t_command *cmd)
 //	return (1);
 //}
 
-//int main()
-//{
-//	char str[] = "\"'ls'\"";
-	//printf("%d\n", ft_cmd_len(str));
-//	return 0;
-//}
+// int main()
+// {
+// 	char *str = "\'\"   ls     \"\'";
+// 	printf("len: %d\n", ft_cmd_len(str));
+// 	if (is_contain_quote(str))
+// 		str = ft_update_content(str);
+// 	printf("result: [%s]\n", str);
+// 	return 0;
+// }
