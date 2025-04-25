@@ -19,6 +19,7 @@ SRC = \
 	ft_free_array.c \
 	ft_is_separated.c \
 	ft_valid_cmd.c \
+	ft_extract_key_value.c \
 	ft_expanding.c
 
 OBJ = $(SRC:.c=.o)

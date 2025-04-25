@@ -27,16 +27,16 @@ t_command	*ft_lstnew_command(char **content)
 	new->next = NULL;
 	return (new);
 }
-t_expand	*ft_lstnew_expand(char *key, char *value)
+t_env	*ft_lstnew_env(char *env)
 {
-	t_expand	*new;
+	t_env	*new;
 
-	new = malloc(sizeof(t_expand));
+	new = malloc(sizeof(t_env));
 	if (!new)
 		return (NULL);
+	if (!ft_extract_key_value(env, &new->key, &new->value))
+		return (NULL);
 	new->back = new;
-	new->key = ft_strdup(key);
-	new->value = ft_strdup(value);
 	new->next = NULL;
 	return (new);
 }

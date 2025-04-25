@@ -53,7 +53,7 @@ int	count_arr(char **token)
 	return (n);
 }
 
-int	ft_main_parsing(char *inp, t_command **command_list, char **env)
+int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 {
 	t_command 	*tmp;
 	t_command 	*cmd;
@@ -67,23 +67,26 @@ int	ft_main_parsing(char *inp, t_command **command_list, char **env)
 	//*	check all errors________________________________
 	if (!ft_check_error(inp))
 		return (0);
+	//*	check after redirection__________________________
+	if (!ft_is_token_valid(inp))
+		return (0);
 	//*	if inp is not separated_________________________
 	if (!ft_is_separated(inp))
 	{
 		inp = ft_update_input(inp);
 		if (!inp)
 			return (free(inp), 0);
-		printf("After separated : %s\n\n", inp);
+		printf("\nAfter separated : %s\n\n", inp);
 	}
 	i = 0;
 	arr = ft_split(inp, '|');
 	if (!arr)
 		return (0);
-	//*	filling_______________________________________
+	//*	Filling_______________________________________
 	while (arr[i])
 	{
 		token = ft_split(arr[i], ' ');
-		if (!token || !ft_is_token_valid(token))
+		if (!token)
 			return (0);	//!	__________LEAKS____________
 		cmd = malloc(sizeof(t_command));
 		if (!cmd)
@@ -114,18 +117,20 @@ int	ft_main_parsing(char *inp, t_command **command_list, char **env)
 	}
 	tmp = *command_list;
 
-	//*	Expending Part______________________________
-	if (!ft_expanding(*command_list, env))
-		return (0);
-
-
-
 	//*	if found quotes in content should skip it_________________________________
-	if (!ft_valid_cmd(tmp))
-	 	return (0);	//!______________LEAKS________________
+	i = 0;
+	if (!ft_valid_cmd(tmp, &i))
+		return (0);	//!______________LEAKS________________
+
+	printf("the value of i is : %d\n\n", i);
+
+
+	//*	Expending Part______________________________
+	if (!ft_expanding(*command_list, env, i))
+		return (0);	//!_____________LEAKS___________________
 	
-
-
+	
+	
 
 
 
@@ -167,17 +172,27 @@ int main(int ac, char **av, char **env)
 {
 	t_command	*cmd;
 	char		*string;
+	t_env		*env_var;
+	int	i;
 
+	env_var = NULL;
+	i = 0;
+	while(env[i])
+	{
+		if (!ft_lstadd_back_env(&env_var, ft_lstnew_env(env[i])))
+			return (0);	//!______________LEAKS______________
+		i++;
+	}
 	(void)ac;
 	(void)av;
 	cmd = NULL;
 	while (1)
 	{
-		string = readline("\001\033[0;32m\002[FREE@PALESTINE] \001\033[0;31m\002✗\001\033[0m\002  ");
+		string = readline("\033[1;33m Minishell \033[1;32m➜  \033[0m\002");
 		if (!string)
 			return (0);
 		add_history(string);
-		if (!ft_main_parsing(string, &cmd, env))
+		if (!ft_main_parsing(string, &cmd, env_var))
 			continue;
 	}
 	return 0;

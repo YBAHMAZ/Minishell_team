@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/23 15:09:31 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/24 08:42:36 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,17 +70,17 @@ int	ft_check_error(char	*inp)
 	return (1);
 }
 
-int	ft_is_token_valid(char **token)
+int	ft_is_token_valid(char *inp)
 {
 	int	i;
 
 	i = 0;
-	while (token[i])
+	while (inp[i])
 	{
-		if ((ft_strcmp(token[i], ">") && !token[i + 1])
-			|| (ft_strcmp(token[i], ">>") && !token[i + 1])
-			|| (ft_strcmp(token[i], "<") && !token[i + 1])
-			|| (ft_strcmp(token[i], "<<") && !token[i + 1]))
+		if ((inp[i] == '>' && !inp[i + 1])
+			|| (inp[i] == '<' && !inp[i + 1])
+			|| (inp[i] == '>' && inp[i + 1] == '>' && !inp[i + 2])
+			|| (inp[i] == '<' && inp[i + 1] == '<' && !inp[i + 2]))
 			return (ft_print_error('s'), 0);
 		i++;
 	}

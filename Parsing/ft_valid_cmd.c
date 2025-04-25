@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 14:39:27 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/23 10:46:21 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/25 10:07:14 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	is_contain_quote(char *str)
 }
 
 
-char	*ft_update_content(char *str)
+char	*ft_update_content(char *str, int *n)
 {
 	int		i;
 	char	quote;
@@ -74,6 +74,8 @@ char	*ft_update_content(char *str)
 			i++;
 			while (str[i] && str[i] != quote)
 			{
+				if (quote == '\'' && str[i] == '$')
+					*n = 1;
 				new[j] = str[i];
 				i++;
 				j++;
@@ -90,7 +92,7 @@ char	*ft_update_content(char *str)
 }
 
 
-int	ft_valid_cmd(t_command *cmd)
+int	ft_valid_cmd(t_command *cmd, int *n)
 {
 	int		i;
 	t_redir	*redir;
@@ -103,7 +105,7 @@ int	ft_valid_cmd(t_command *cmd)
 		{
 			if (is_contain_quote(cmd->content[i]))
 			{
-				cmd->content[i] = ft_update_content(cmd->content[i]);
+				cmd->content[i] = ft_update_content(cmd->content[i], n);
 				if (!cmd->content[i])
 					return (0);	//!____________LEAKS_____________
 			}
@@ -114,7 +116,7 @@ int	ft_valid_cmd(t_command *cmd)
 		{
 			if (is_contain_quote(redir->file))
 			{
-				redir->file = ft_update_content(redir->file);
+				redir->file = ft_update_content(redir->file, n);
 				if (!redir->file)
 					return (0);	//!____________LEAKS_____________
 			}
@@ -124,50 +126,3 @@ int	ft_valid_cmd(t_command *cmd)
 	}
 	return (1);
 }
-
-//?	Original____________________________________________
-//int	ft_valid_cmd(t_command *command)
-//{
-//	int		i;
-//	t_redir	*redir;
-
-//	redir = NULL;
-//	while (command)
-//	{
-//		i = 0;
-//		while (command->content[i])
-//		{
-//			if (command->content[i][0] == '\"' || command->content[i][0] == '\'')
-//			{
-//				command->content[i] = ft_strndup(command->content[i] + 1, ft_strlen(command->content[i]) - 2);
-//				if (!command->content[i])
-//					return (0);
-//			}
-//			i++;
-//		}
-//		redir = command->redirs;
-//		while (redir)
-//		{
-//			if (redir->file[0] == '\"' || redir->file[0] == '\'')
-//			{
-//				redir->file = ft_strndup(redir->file + 1, ft_strlen(redir->file) - 2);
-//				if (!redir->file)
-//					return (0);
-//			}
-//			redir = redir->next;
-//		}
-		
-//		command = command->next;
-//	}
-//	return (1);
-//}
-
-// int main()
-// {
-// 	char *str = "\'\"   ls     \"\'";
-// 	printf("len: %d\n", ft_cmd_len(str));
-// 	if (is_contain_quote(str))
-// 		str = ft_update_content(str);
-// 	printf("result: [%s]\n", str);
-// 	return 0;
-// }

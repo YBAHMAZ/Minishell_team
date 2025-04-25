@@ -50,9 +50,9 @@ int	ft_lstadd_back_redir(t_redir **lst, t_redir *new)
 	return (1);
 }
 
-int	ft_lstadd_back_expand(t_expand **lst, t_expand *new)
+int	ft_lstadd_back_env(t_env **lst, t_env *new)
 {
-	t_expand	*tmp;
+	t_env	*tmp;
 
 	if (!lst || !new)
 		return (0);
