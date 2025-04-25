@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 06:24:49 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/25 14:19:03 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/25 18:06:25 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,42 +26,83 @@ int	ft_is_env_var(char *var, int n)
 	return (0);
 }
 
-int	ft_count_length(char *var, t_env *env)
+int	ft_count_length(char *var, char *value)
 {
 	int	i;
 	int len;
-	int	j;
 
 	len = 0;
 	i = 0;
 	while (var[i])
 	{
-		if (var[i] == '\'' || var[i] == '\"')
+		while (var[i] && var[i] != '$')
+		{
 			len++;
+			i++;
+		}
+		while (var[i])
+		{
+			/* code */
+		}
+		
 		i++;
 	}
-	i = 0;
+	len += ft_strlen(value);
+	printf("len = %d\n", len);
+	return (len);
 }
 
 char	*ft_replace_it(char *var, t_env *env)
 {
 	int	i;
 	int	j;
+	char	*new;
 
 	i = 0;
-	while (var[i] && (var[i] == '\'' || var[i] == '\"' || var[i] == '$'))
+	while (var[i] && var[i] != '$')
+		i++;
+	if (var[i] == '$')
 		i++;
 	j = 0;
 	while (var[i + j] && var[i + j] != '\'' && var[i + j] != '\"')
 		j++;
-	
 	while (env)
 	{
-		if (ft_strncmp(var + i + 1, env->key, j))
+		if (ft_strncmp(var + i, env->key, j))
+			break;
 		env = env->next;
 	}
-	
-	return (NULL);
+	new = malloc(ft_count_length(var, env->value) + 1);
+	if (!new)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (var[i] && (var[i] == '\'' || var[i] == '\"'))
+	{
+		new[j] = var[i];
+		j++;
+		i++;
+	}
+	i = 0;
+	while (env->value[i])
+	{
+		new[j] = env->value[i];
+		j++;
+		i++;
+	}
+	i = ft_strlen(var) - 1;
+	while (i >= 0 && (var[i] == '\'' || var[i] == '\"'))
+		i--;
+	i++;
+	while (var[i] && (var[i] == '\'' || var[i] == '\"'))
+	{
+		new[j] = var[i];
+		j++;
+		i++;
+	}
+	new[j] = '\0';
+	free(var);
+	return (new);
 }
 
 int	ft_expanding(t_command *cmd, t_env *env, int n)
@@ -75,7 +116,7 @@ int	ft_expanding(t_command *cmd, t_env *env, int n)
 		{
 			if (ft_is_env_var(cmd->content[i], n))
 			{
-				printf("------------------> %s\n", cmd->content[i]);
+				// printf("------------------> %s\n", cmd->content[i]);
 				cmd->content[i] = ft_replace_it(cmd->content[i], env);
 				if (!cmd->content[i])
 					return (1);
