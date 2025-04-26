@@ -33,20 +33,12 @@ int	ft_count_length(char *var, char *value)
 
 	len = 0;
 	i = 0;
-	while (var[i])
+	while (var[i] && var[i] != '$')
 	{
-		while (var[i] && var[i] != '$')
-		{
-			len++;
-			i++;
-		}
-		while (var[i])
-		{
-			/* code */
-		}
-		
+		len++;
 		i++;
 	}
+	printf("%d\n", len);
 	len += ft_strlen(value);
 	printf("len = %d\n", len);
 	return (len);
@@ -56,6 +48,7 @@ char	*ft_replace_it(char *var, t_env *env)
 {
 	int	i;
 	int	j;
+	int	k;
 	char	*new;
 
 	i = 0;
@@ -63,8 +56,8 @@ char	*ft_replace_it(char *var, t_env *env)
 		i++;
 	if (var[i] == '$')
 		i++;
-	j = 0;
-	while (var[i + j] && var[i + j] != '\'' && var[i + j] != '\"')
+	j = i;
+	while (var[j] && var[j] != '\'' && var[j] != '\"')
 		j++;
 	while (env)
 	{
@@ -72,35 +65,33 @@ char	*ft_replace_it(char *var, t_env *env)
 			break;
 		env = env->next;
 	}
+	if (!env)
+		return (NULL);
 	new = malloc(ft_count_length(var, env->value) + 1);
 	if (!new)
 		return (NULL);
 	i = 0;
-	j = 0;
-	while (var[i] && (var[i] == '\'' || var[i] == '\"'))
+	k = 0;
+	while (var[i] && var[i] != '$')
 	{
-		new[j] = var[i];
-		j++;
+		new[k] = var[i];
+		k++;
 		i++;
 	}
 	i = 0;
 	while (env->value[i])
 	{
-		new[j] = env->value[i];
-		j++;
+		new[k] = env->value[i];
+		k++;
 		i++;
 	}
-	i = ft_strlen(var) - 1;
-	while (i >= 0 && (var[i] == '\'' || var[i] == '\"'))
-		i--;
-	i++;
-	while (var[i] && (var[i] == '\'' || var[i] == '\"'))
+	while (var[j])
 	{
-		new[j] = var[i];
+		new[k] = var[j];
+		k++;
 		j++;
-		i++;
 	}
-	new[j] = '\0';
+	new[k] = '\0';
 	free(var);
 	return (new);
 }
