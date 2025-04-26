@@ -76,7 +76,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 		inp = ft_update_input(inp);
 		if (!inp)
 			return (free(inp), 0);
-		printf("\nAfter separated : %s\n\n", inp);
+		printf("\nAfter separated : [%s]\n\n", inp);
 	}
 	i = 0;
 	arr = ft_split(inp, '|');
@@ -122,25 +122,20 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	if (!ft_valid_cmd(tmp, &i))
 		return (0);	//!______________LEAKS________________
 
-	printf("the value of i is : %d\n\n", i);
-
 
 	//*	Expending Part______________________________
 	if (!ft_expanding(*command_list, env, i))
 		return (0);	//!_____________LEAKS___________________
 	
-	
-	
+	//* Builtins : export_____________________________________
 
 
 
 
+	//*	Builtins : unset______________________________________
 
 
-
-
-
-	////?___________________________PRINT____________________________
+	//?___________________________PRINT____________________________
 	i = 1;
     while (tmp)
     {

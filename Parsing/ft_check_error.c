@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/24 08:42:36 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/04/26 09:07:45 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,11 +77,16 @@ int	ft_is_token_valid(char *inp)
 	i = 0;
 	while (inp[i])
 	{
-		if ((inp[i] == '>' && !inp[i + 1])
-			|| (inp[i] == '<' && !inp[i + 1])
-			|| (inp[i] == '>' && inp[i + 1] == '>' && !inp[i + 2])
-			|| (inp[i] == '<' && inp[i + 1] == '<' && !inp[i + 2]))
-			return (ft_print_error('s'), 0);
+		if (inp[i] == '>' || inp[i] == '<')
+		{
+			i++;
+			if (inp[i] == '>' || inp[i] == '<')
+				i++;
+			while (inp[i] && inp[i] == ' ')
+				i++;
+			if (!inp[i])
+				return (ft_print_error('s'), 0);
+		}
 		i++;
 	}
 	return (1);
