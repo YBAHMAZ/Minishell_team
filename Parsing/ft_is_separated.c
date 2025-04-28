@@ -27,16 +27,20 @@ char	*ft_update_input(char *inp)
 	{
 		if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
 		{
-			new[j++] = ' ';
+			if (i && inp[i - 1] != ' ')
+				new[j++] = ' ';
 			new[j++] = inp[i++];
 			new[j++] = inp[i++];
-			new[j++] = ' ';
+			if (inp[i + 1] != ' ')
+				new[j++] = ' ';
 		}
 		else if (inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
 		{
-			new[j++] = ' ';
+			if (i && inp[i - 1] != ' ')
+				new[j++] = ' ';
 			new[j++] = inp[i++];
-			new[j++] = ' ';
+			if (inp[i + 1] != ' ')
+				new[j++] = ' ';
 		}
 		else
 			new[j++] = inp[i++];

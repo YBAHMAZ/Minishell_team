@@ -42,55 +42,95 @@ int	ft_count_length(char *var, char *value)
 	return (len);
 }
 
+// char	*ft_replace_it(char *var, t_env *env)
+// {
+// 	int	i;
+// 	int	j;
+// 	int	k;
+// 	char	*new;
+
+// 	i = 0;
+// 	while (var[i] && var[i] != '$')
+// 		i++;
+// 	if (var[i] == '$')
+// 		i++;
+// 	j = 0;
+// 	while (var[i + j] && var[i + j] != '\'' && var[i + j] != '\"')
+// 		j++;
+// 	while (env)
+// 	{
+// 		if (ft_strncmp(var + i, env->key, j))
+// 			break;
+// 		env = env->next;
+// 	}
+// 	if (!env)
+// 		return (NULL);
+// 	i += j;
+// 	new = malloc(ft_count_length(var, env->value) + 1);
+// 	if (!new)
+// 		return (NULL);
+// 	k = 0;
+// 	while (var[k] && var[k] != '$')
+// 	{
+// 		new[k] = var[k];
+// 		k++;
+// 	}
+// 	j = 0;
+// 	while (env->value[j])
+// 	{
+// 		new[k] = env->value[j];
+// 		k++;
+// 		j++;
+// 	}
+// 	while (var[i])
+// 	{
+// 		new[k] = var[i];
+// 		k++;
+// 		i++;
+// 	}
+// 	new[k] = '\0';
+// 	free(var);
+// 	return (new);
+// }
+
 char	*ft_replace_it(char *var, t_env *env)
 {
 	int	i;
 	int	j;
 	int	k;
-	char	*new;
-
+	char	*new = malloc(100);
+	
 	i = 0;
-	while (var[i] && var[i] != '$')
-		i++;
-	if (var[i] == '$')
-		i++;
-	j = 0;
-	while (var[i + j] && var[i + j] != '\'' && var[i + j] != '\"')
-		j++;
-	while (env)
-	{
-		if (ft_strncmp(var + i, env->key, j))
-			break;
-		env = env->next;
-	}
-	if (!env)
-		return (NULL);
-	i += j;
-	new = malloc(ft_count_length(var, env->value) + 1);
-	if (!new)
-		return (NULL);
 	k = 0;
-	while (var[k] && var[k] != '$')
-	{
-		new[k] = var[k];
-		k++;
-	}
-	j = 0;
-	while (env->value[j])
-	{
-		new[k] = env->value[j];
-		k++;
-		j++;
-	}
 	while (var[i])
 	{
-		new[k] = var[i];
-		k++;
-		i++;
+		while (var[i] && var[i] != '$')
+		{
+			new[k] = var[i];
+			i++;
+			k++;
+		}
+		if (var[i] == '$')
+			i++;
+		if (!var[i])
+			break;
+		j = 0;
+		while (var[i + j] && var[i + j] != '$' && var[i + j] != '\"' && var[i + j] != '\'')
+			j++;
+		while (env)
+		{
+			if (ft_strncmp(var + i, env->key, j))
+				break;
+			env = env->next;
+		}
+		while (*env->value)
+		{
+			new[k++] = *env->value;
+			env->value++;
+		}
+		i += j;
 	}
-	new[k] = '\0';
-	free(var);
-	return (new);
+	return (new[k] = '\0', free(var), new);
 }
 
 
