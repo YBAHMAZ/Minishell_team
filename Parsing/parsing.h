@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/25 18:12:56 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/02 18:15:01 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 # include <signal.h>
 # include <stdio.h>
 # include <unistd.h>
- # include <readline/readline.h>
- # include <readline/history.h>
+# include <readline/readline.h>
+# include <readline/history.h>
 
 //?________________________________For Parsing________________________________
 
@@ -68,6 +68,17 @@ typedef struct s_env
 	struct s_env	*next;
 }	t_env;
 
+
+
+typedef struct s_expand
+{
+	int		k;
+	int		i;
+	char	*new;
+	t_env	*env;
+	t_env	*head;
+} t_expand;
+
 int			ft_main_parsing(char *inp, t_command **command_list, t_env *env);
 int			ft_check_error(char	*inp);
 int			ft_strstr(char *haystack, char *needle);
@@ -90,8 +101,8 @@ void		ft_free_array(char **arr);
 int			ft_is_separated(char *inp);
 char		*ft_update_input(char *inp);
 int			ft_is_token_valid(char *inp);
-int			ft_valid_cmd(t_command *cmd, int *n);
-int			ft_expanding(t_command *cmd, t_env *env, int n);
+int			ft_valid_cmd(t_command *cmd);
+int			ft_expanding(t_command *cmd, t_env *env);
 int			ft_extract_key_value(char *env, char **key, char **value);
 
 //?	____________________________________________________________________________

@@ -140,7 +140,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	i = 1;
     while (tmp)
     {
-        printf("\033[1;35m______________________NODE %d_________________________\n\n", i);
+        printf("\033[1;34m______________________NODE %d_________________________\n\n", i);
 		j = 0;
         while (tmp->content[j])
         {
@@ -184,10 +184,15 @@ int main(int ac, char **av, char **env)
 	cmd = NULL;
 	while (1)
 	{
-		string = readline("\033[1;37m Minishell \033[1;34m>_  \033[0m");
+		string = readline("\033[1;33m Minishell \033[1;34m>_  \033[0m");
 		if (!string)
 			return (0);
-		// add_history(string);
+		if (!string[0])
+		{
+			free(string);
+			continue;
+		}
+		add_history(string);
 		if (!ft_main_parsing(string, &cmd, env_var))
 			continue;
 	}

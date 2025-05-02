@@ -42,88 +42,178 @@ int	ft_count_length(char *var, char *value)
 	return (len);
 }
 
+//char	*ft_replace_it(char *var, t_env *env)
+//{
+//	t_expand	exp;
+//	int		i = 0;
+//	int		j;
+//	int		k = 0;
+//	char	*new;
+//	t_env	*tmp = env;
+
+//	new = malloc(1000);
+//	if (!new)
+//		return (NULL);
+//	exp.env = env;
+//	exp.head = env;
+//	exp.i = 0;
+//	exp.k = 0;
+//	while (var[i])
+//	{
+//		if ((var[i] == '$' && var[i + 1] == '\"') || (var[i] == '$' && var[i + 1] == '\''))
+//			i++;
+//		if (var[i] == '\'')
+//		{
+//			new[k++] = var[i++];
+//			while (var[i] && var[i] != '\'')
+//				new[k++] = var[i++];
+//			if (var[i] == '\'')
+//				new[k++] = var[i++];
+//		}
+//		else if (var[i] == '\"')
+//		{
+//			new[k++] = var[i++];
+//			while (var[i] && var[i] != '\"')
+//			{
+//				if (var[i] == '$' && var[i + 1] == '$')
+//					i += 2;
+//				else if (var[i] == '$' && var[i + 1] != '\"' && var[i + 1] != '\'')
+//				{
+//					i++;
+//					j = 0;
+//					while (var[i + j] && var[i + j] != '$' && var[i + j] != ' ' && var[i + j] != '\"' && var[i + j] != '\'')
+//						j++;
+//					while (env)
+//					{
+//						if (ft_strncmp(var + i, env->key, j))
+//							break;
+//						env = env->next;
+//					}
+//					i += j;
+//					j = 0;
+//					while (env && env->value[j])
+//						new[k++] = env->value[j++];
+//					env = tmp;
+//				}
+//				else
+//					new[k++] = var[i++];
+//			}
+//			if (var[i] == '\"')
+//				new[k++] = var[i++];
+//		}
+//		else
+//		{
+//			if (var[i] == '$' && var[i + 1] == '$')
+//				i += 2;
+//			else if (var[i] == '$' && var[i + 1])
+//			{
+//				i++;
+//				j = 0;
+//				while (var[i + j] && var[i + j] != '$' && var[i + j] != ' ' && var[i + j] != '\"' && var[i + j] != '\'')
+//					j++;
+//				while (env)
+//				{
+//					if (ft_strncmp(var + i, env->key, j))
+//						break;
+//					env = env->next;
+//				}
+//				i += j;
+//				j = 0;
+//				while (env && env->value[j])
+//					new[k++] = env->value[j++];
+//				env = tmp;
+//			}
+//			else
+//				new[k++] = var[i++];
+//		}
+//	}
+//	return (new[k] = '\0', free(var), new);
+//}
+
+void	ft_single_quote(t_expand *exp, char *var)
+{
+	exp->new[exp->k++] = var[exp->i++];
+	while (var[exp->i] && var[exp->i] != '\'')
+		exp->new[exp->k++] = var[exp->i++];
+	if (var[exp->i] == '\'')
+		exp->new[exp->k++] = var[exp->i++];
+}
+
+void	ft_extract_env_value(t_expand *exp, char *var)
+{
+	int	j;
+	int	l;
+
+	exp->i++;
+	j = 0;
+	while (var[exp->i + j] && var[exp->i + j] != '$' && var[exp->i + j] != ' '
+		&& var[exp->i + j] != '\"' && var[exp->i + j] != '\'')
+		j++;
+	while (exp->env)
+	{
+		if (ft_strncmp(var + exp->i, exp->env->key, j))
+		{
+			l = 0;
+			while (exp->env->value[l])
+				exp->new[exp->k++] = exp->env->value[l++];
+			exp->env = exp->head;
+			break;
+		}
+		exp->env = exp->env->next;
+	}
+	exp->i += j;
+}
+
+void	ft_double_quote(t_expand *exp, char *var)
+{
+	exp->new[exp->k++] = var[exp->i++];
+	while (var[exp->i] && var[exp->i] != '\"')
+	{
+		if (var[exp->i] == '$' && var[exp->i + 1] == '$')
+			exp->i += 2;
+		else if (var[exp->i] == '$' && var[exp->i + 1] != '\"' && var[exp->i + 1] != '\'')
+			ft_extract_env_value(exp, var);
+		else
+			exp->new[exp->k++] = var[exp->i++];
+	}
+	if (var[exp->i] == '\"')
+		exp->new[exp->k++] = var[exp->i++];
+}
+
+void	ft_unquote(t_expand *exp, char *var)
+{
+	if (var[exp->i] == '$' && var[exp->i + 1] == '$')
+		exp->i += 2;
+	else if (var[exp->i] == '$' && var[exp->i + 1])
+		ft_extract_env_value(exp, var);
+	else
+		exp->new[exp->k++] = var[exp->i++];
+}
+
 char	*ft_replace_it(char *var, t_env *env)
 {
-	int		i = 0;
-	int		j;
-	int		k = 0;
-	char	*new = malloc(1000);
-	t_env	*tmp = env;
+	t_expand	exp;
 
-	while (var[i])
+	exp.new = malloc(1000);
+	if (!exp.new)
+		return (NULL);
+	exp.env = env;
+	exp.head = env;
+	exp.i = 0;
+	exp.k = 0;
+	while (var[exp.i])
 	{
-		if ((var[i] == '$' && var[i + 1] == '\"') || (var[i] == '$' && var[i + 1] == '\''))
-			i++;
-		if (var[i] == '\'')
-		{
-			i++;
-			while (var[i] && var[i] != '\'')
-				new[k++] = var[i++];
-			if (var[i] == '\'')
-				i++;
-			if (!var[i])
-				break;
-		}
-		else if (var[i] == '\"')
-		{
-			i++;
-			while (var[i] && var[i] != '\"')
-			{
-				if (var[i] == '$' && var[i + 1] == '$')
-					i += 2;
-				else if (var[i] == '$' && var[i + 1] != '\"' && var[i + 1] != '\'')
-				{
-					i++;
-					j = 0;
-					while (var[i + j] && var[i + j] != '$' && var[i + j] != ' ' && var[i + j] != '\"' && var[i + j] != '\'')
-						j++;
-					while (env)
-					{
-						if (ft_strncmp(var + i, env->key, j))
-							break;
-						env = env->next;
-					}
-					i += j;
-					j = 0;
-					while (env && env->value[j])
-						new[k++] = env->value[j++];
-					env = tmp;
-				}
-				else
-					new[k++] = var[i++];
-			}
-			if (var[i] == '\"')
-				i++;
-		}
+		if ((var[exp.i] == '$' && var[exp.i + 1] == '\"')
+			|| (var[exp.i] == '$' && var[exp.i + 1] == '\''))
+			exp.i++;
+		if (var[exp.i] == '\'')
+			ft_single_quote(&exp, var);
+		else if (var[exp.i] == '\"')
+			ft_double_quote(&exp, var);
 		else
-		{
-			if (var[i] == '$' && var[i + 1] == '$')
-				i += 2;
-			else if (var[i] == '$')
-			{
-				i++;
-				j = 0;
-				while (var[i + j] && var[i + j] != '$' && var[i + j] != ' ' && var[i + j] != '\"' && var[i + j] != '\'')
-					j++;
-				while (env)
-				{
-					if (ft_strncmp(var + i, env->key, j))
-						break;
-					env = env->next;
-				}
-				i += j;
-				j = 0;
-				while (env && env->value[j])
-					new[k++] = env->value[j++];
-				env = tmp;
-			}
-			else
-				new[k++] = var[i++];
-		}
+			ft_unquote(&exp, var);
 	}
-	new[k] = '\0';
-	free(var);
-	return (new);
+	return (exp.new[exp.k] = '\0', free(var), exp.new);
 }
 
 int	ft_expanding(t_command *cmd, t_env *env)
