@@ -30,6 +30,8 @@ int	ft_strncmp(char *s1, char *s2, int len)
 {
 	int	i;
 
+	if (!len)
+		return (0);
 	i = 0;
 	while((s1[i] || s2[i]) && i < len)
 	{
@@ -37,5 +39,7 @@ int	ft_strncmp(char *s1, char *s2, int len)
 			return (0);
 		i++;
 	}
+	if (s2[i])
+		return (0);
 	return (1);
 }

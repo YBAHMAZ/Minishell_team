@@ -117,15 +117,16 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	}
 	tmp = *command_list;
 
+	//*	Expending Part______________________________
+	if (!ft_expanding(*command_list, env))
+		return (0);	//!_____________LEAKS___________________
+
+
 	//*	if found quotes in content should skip it_________________________________
-	i = 0;
-	if (!ft_valid_cmd(tmp, &i))
+	if (!ft_valid_cmd(tmp))
 		return (0);	//!______________LEAKS________________
 
 
-	//*	Expending Part______________________________
-	if (!ft_expanding(*command_list, env, i))
-		return (0);	//!_____________LEAKS___________________
 	
 	//* Builtins : export_____________________________________
 
@@ -139,18 +140,18 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	i = 1;
     while (tmp)
     {
-        printf("______________________NODE %d_________________________\n\n", i);
+        printf("\033[1;35m______________________NODE %d_________________________\n\n", i);
 		j = 0;
         while (tmp->content[j])
         {
-            printf(" content[%d]: [%s]    ", j, tmp->content[j]);
+            printf("\033[1;32mcontent[%d]: \033[1;31m[%s]    ", j, tmp->content[j]);
             j++;
         }
 		printf("\n");
         t_redir *r = tmp->redirs;
         while (r)
         {
-            printf("  redir: type = %d, file = [%s]\n", r->type, r->file);
+            printf("\033[0mredir: type = %d, file = [%s]\n", r->type, r->file);
             r = r->next;
         }
         tmp = tmp->next;
@@ -183,10 +184,10 @@ int main(int ac, char **av, char **env)
 	cmd = NULL;
 	while (1)
 	{
-		string = readline("\033[1;33m Minishell \033[1;32m➜  \033[0m\002");
+		string = readline("\033[1;37m Minishell \033[1;34m>_  \033[0m");
 		if (!string)
 			return (0);
-		add_history(string);
+		// add_history(string);
 		if (!ft_main_parsing(string, &cmd, env_var))
 			continue;
 	}

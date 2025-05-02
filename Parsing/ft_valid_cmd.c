@@ -39,6 +39,7 @@ int	ft_cmd_len(char *str)
 	}
 	return (n);
 }
+
 int	is_contain_quote(char *str)
 {
 	int	i;
@@ -53,8 +54,7 @@ int	is_contain_quote(char *str)
 	return (0);
 }
 
-
-char	*ft_update_content(char *str, int *n)
+char	*ft_update_content(char *str)
 {
 	int		i;
 	char	quote;
@@ -68,33 +68,21 @@ char	*ft_update_content(char *str, int *n)
 		return (NULL);
 	while (str[i])
 	{
-		if ((str[i] == '$' && str[i + 1] == '\"') || (str[i] == '$' && str[i + 1] == '\''))
-			i++;
 		if (str[i] == '\"' || str[i] == '\'')
 		{
 			quote = str[i];
 			i++;
 			while (str[i] && str[i] != quote)
-			{
-				if ((quote == '\'' && str[i] == '$') || (str[i] == '$' && str[i + 1] == '\"') || (str[i] == '$' && str[i + 1] == '\''))
-					*n = 1;	//*	if n is equal 0 must expand, if doesn't mustn't expand
-				new[j] = str[i];
-				i++;
-				j++;
-			}
+				new[j++] = str[i++];
 		}
 		else
-		{
-			new[j] = str[i];
-			j++;
-		}
+			new[j++] = str[i];
 		i++;
 	}
 	return (new[j] = '\0', free(str), new);
 }
 
-
-int	ft_valid_cmd(t_command *cmd, int *n)
+int	ft_valid_cmd(t_command *cmd)
 {
 	int		i;
 	t_redir	*redir;
@@ -107,7 +95,7 @@ int	ft_valid_cmd(t_command *cmd, int *n)
 		{
 			if (is_contain_quote(cmd->content[i]))
 			{
-				cmd->content[i] = ft_update_content(cmd->content[i], n);
+				cmd->content[i] = ft_update_content(cmd->content[i]);
 				if (!cmd->content[i])
 					return (0);	//!____________LEAKS_____________
 			}
@@ -118,7 +106,7 @@ int	ft_valid_cmd(t_command *cmd, int *n)
 		{
 			if (is_contain_quote(redir->file))
 			{
-				redir->file = ft_update_content(redir->file, n);
+				redir->file = ft_update_content(redir->file);
 				if (!redir->file)
 					return (0);	//!____________LEAKS_____________
 			}

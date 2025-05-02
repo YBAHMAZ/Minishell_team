@@ -12,14 +12,14 @@
 
 #include "parsing.h"
 
-int	ft_is_env_var(char *var, int n)
+int	ft_is_env_var(char *var)
 {
 	int	i;
 
 	i = 0;
 	while (var[i])
 	{
-		if (var[i] == '$' && !n)	//*	if n is equal 0 must expand, if doesn't mustn't expand
+		if (var[i] == '$')	//*	if n is equal 0 must expand, if doesn't mustn't expand
 			return (1);
 		i++;
 	}
@@ -42,99 +42,91 @@ int	ft_count_length(char *var, char *value)
 	return (len);
 }
 
-// char	*ft_replace_it(char *var, t_env *env)
-// {
-// 	int	i;
-// 	int	j;
-// 	int	k;
-// 	char	*new;
-
-// 	i = 0;
-// 	while (var[i] && var[i] != '$')
-// 		i++;
-// 	if (var[i] == '$')
-// 		i++;
-// 	j = 0;
-// 	while (var[i + j] && var[i + j] != '\'' && var[i + j] != '\"')
-// 		j++;
-// 	while (env)
-// 	{
-// 		if (ft_strncmp(var + i, env->key, j))
-// 			break;
-// 		env = env->next;
-// 	}
-// 	if (!env)
-// 		return (NULL);
-// 	i += j;
-// 	new = malloc(ft_count_length(var, env->value) + 1);
-// 	if (!new)
-// 		return (NULL);
-// 	k = 0;
-// 	while (var[k] && var[k] != '$')
-// 	{
-// 		new[k] = var[k];
-// 		k++;
-// 	}
-// 	j = 0;
-// 	while (env->value[j])
-// 	{
-// 		new[k] = env->value[j];
-// 		k++;
-// 		j++;
-// 	}
-// 	while (var[i])
-// 	{
-// 		new[k] = var[i];
-// 		k++;
-// 		i++;
-// 	}
-// 	new[k] = '\0';
-// 	free(var);
-// 	return (new);
-// }
-
 char	*ft_replace_it(char *var, t_env *env)
 {
-	int	i;
-	int	j;
-	int	k;
-	char	*new = malloc(100);
-	
-	i = 0;
-	k = 0;
+	int		i = 0;
+	int		j;
+	int		k = 0;
+	char	*new = malloc(1000);
+	t_env	*tmp = env;
+
 	while (var[i])
 	{
-		while (var[i] && var[i] != '$')
-		{
-			new[k] = var[i];
+		if ((var[i] == '$' && var[i + 1] == '\"') || (var[i] == '$' && var[i + 1] == '\''))
 			i++;
-			k++;
-		}
-		if (var[i] == '$')
-			i++;
-		if (!var[i])
-			break;
-		j = 0;
-		while (var[i + j] && var[i + j] != '$' && var[i + j] != '\"' && var[i + j] != '\'')
-			j++;
-		while (env)
+		if (var[i] == '\'')
 		{
-			if (ft_strncmp(var + i, env->key, j))
+			i++;
+			while (var[i] && var[i] != '\'')
+				new[k++] = var[i++];
+			if (var[i] == '\'')
+				i++;
+			if (!var[i])
 				break;
-			env = env->next;
 		}
-		while (*env->value)
+		else if (var[i] == '\"')
 		{
-			new[k++] = *env->value;
-			env->value++;
+			i++;
+			while (var[i] && var[i] != '\"')
+			{
+				if (var[i] == '$' && var[i + 1] == '$')
+					i += 2;
+				else if (var[i] == '$' && var[i + 1] != '\"' && var[i + 1] != '\'')
+				{
+					i++;
+					j = 0;
+					while (var[i + j] && var[i + j] != '$' && var[i + j] != ' ' && var[i + j] != '\"' && var[i + j] != '\'')
+						j++;
+					while (env)
+					{
+						if (ft_strncmp(var + i, env->key, j))
+							break;
+						env = env->next;
+					}
+					i += j;
+					j = 0;
+					while (env && env->value[j])
+						new[k++] = env->value[j++];
+					env = tmp;
+				}
+				else
+					new[k++] = var[i++];
+			}
+			if (var[i] == '\"')
+				i++;
 		}
-		i += j;
+		else
+		{
+			if (var[i] == '$' && var[i + 1] == '$')
+				i += 2;
+			else if (var[i] == '$')
+			{
+				i++;
+				j = 0;
+				while (var[i + j] && var[i + j] != '$' && var[i + j] != ' ' && var[i + j] != '\"' && var[i + j] != '\'')
+					j++;
+				while (env)
+				{
+					if (ft_strncmp(var + i, env->key, j))
+						break;
+					env = env->next;
+				}
+				i += j;
+				j = 0;
+				while (env && env->value[j])
+					new[k++] = env->value[j++];
+				env = tmp;
+			}
+			else
+				new[k++] = var[i++];
+		}
 	}
-	return (new[k] = '\0', free(var), new);
+	new[k] = '\0';
+	free(var);
+	return (new);
 }
 
-
-int	ft_expanding(t_command *cmd, t_env *env, int n)
+int	ft_expanding(t_command *cmd, t_env *env)
 {
 	int	i;
 
@@ -143,7 +135,7 @@ int	ft_expanding(t_command *cmd, t_env *env, int n)
 		i = 0;
 		while (cmd->content[i])
 		{
-			if (ft_is_env_var(cmd->content[i], n))
+			if (ft_is_env_var(cmd->content[i]))
 			{
 				cmd->content[i] = ft_replace_it(cmd->content[i], env);
 				if (!cmd->content[i])
