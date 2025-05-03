@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/26 18:21:29 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/03 12:04:45 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ char	*ft_update_input(char *inp)
 			if (i && inp[i - 1] != ' ')
 				new[j++] = ' ';
 			new[j++] = inp[i++];
-			if (inp[i + 1] != ' ')
+			if (inp[i] && inp[i + 1] != ' ')
 				new[j++] = ' ';
 		}
 		else

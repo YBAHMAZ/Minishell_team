@@ -20,7 +20,9 @@ SRC = \
 	ft_is_separated.c \
 	ft_valid_cmd.c \
 	ft_extract_key_value.c \
-	ft_expanding.c
+	ft_expanding.c \
+	ft_replace_it.c \
+	ft_count_expand_len.c
 
 OBJ = $(SRC:.c=.o)
 

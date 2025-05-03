@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/02 18:15:01 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/03 10:58:18 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,8 @@ char		*ft_update_input(char *inp);
 int			ft_is_token_valid(char *inp);
 int			ft_valid_cmd(t_command *cmd);
 int			ft_expanding(t_command *cmd, t_env *env);
+char		*ft_replace_it(char *var, t_env *env);
+int			ft_count_expand_len(char *var, t_env *env);
 int			ft_extract_key_value(char *env, char **key, char **value);
 
 //?	____________________________________________________________________________

@@ -87,7 +87,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	{
 		token = ft_split(arr[i], ' ');
 		if (!token)
-			return (0);	//!	__________LEAKS____________
+			return (ft_free_array(arr), 0);	//!	__________LEAKS____________
 		cmd = malloc(sizeof(t_command));
 		if (!cmd)
 			return (ft_free_array(arr), 0);
@@ -118,13 +118,14 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	tmp = *command_list;
 
 	//*	Expending Part______________________________
-	if (!ft_expanding(*command_list, env))
-		return (0);	//!_____________LEAKS___________________
+	(void)env;
+	//if (!ft_expanding(*command_list, env))
+	//	return (0);	//!_____________LEAKS___________________
 
 
-	//*	if found quotes in content should skip it_________________________________
-	if (!ft_valid_cmd(tmp))
-		return (0);	//!______________LEAKS________________
+	////*	if found quotes in content should skip it_________________________________
+	//if (!ft_valid_cmd(tmp))
+	//	return (0);	//!______________LEAKS________________
 
 
 	
@@ -140,7 +141,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	i = 1;
     while (tmp)
     {
-        printf("\033[1;34m______________________NODE %d_________________________\n\n", i);
+        printf("\n\033[1;34m|______________________NODE %d_________________________|\n\n", i);
 		j = 0;
         while (tmp->content[j])
         {
@@ -159,8 +160,8 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
     }
 
 	//*	free and clean everything____________________________________
-	//ft_lstclear(command);
-	//ft_free_array(arr);
+	ft_lstclear(command_list);
+	ft_free_array(arr);
 	return (1);
 }
 
