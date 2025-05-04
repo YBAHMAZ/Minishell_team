@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/03 10:58:18 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/03 15:20:21 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,8 @@ int			ft_lstadd_back_env(t_env **lst, t_env *new);
 t_command	*ft_lstnew_command(char **content);
 t_redir		*ft_lstnew_redir(char *file, t_redir_type type);
 t_env		*ft_lstnew_env(char *env);
-void		ft_lstclear(t_command **lst);
+void		ft_lstclear_cmd(t_command **lst);
+void		ft_lstclear_env(t_env **lst);
 void		ft_print_error(char c);
 void		ft_free_array(char **arr);
 int			ft_is_separated(char *inp);
@@ -106,7 +107,7 @@ int			ft_expanding(t_command *cmd, t_env *env);
 char		*ft_replace_it(char *var, t_env *env);
 int			ft_count_expand_len(char *var, t_env *env);
 int			ft_extract_key_value(char *env, char **key, char **value);
-
+char 		*ft_readline(const char *prompt);
 //?	____________________________________________________________________________
 
 #endif

@@ -50,6 +50,8 @@ t_redir	*ft_lstnew_redir(char *file, t_redir_type type)
 	if (!new)
 		return (NULL);
 	new->file = ft_strdup(file);
+	if (!new->file)
+		return (free(new), NULL);
 	new->type = type;
 	new->next = NULL;
 	return (new);

@@ -22,7 +22,8 @@ SRC = \
 	ft_extract_key_value.c \
 	ft_expanding.c \
 	ft_replace_it.c \
-	ft_count_expand_len.c
+	ft_count_expand_len.c \
+	ft_readline.c
 
 OBJ = $(SRC:.c=.o)
 

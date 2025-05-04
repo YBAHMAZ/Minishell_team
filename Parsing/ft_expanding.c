@@ -30,6 +30,7 @@ int	ft_expanding(t_command *cmd, t_env *env)
 {
 	int	i;
 
+	(void)env;
 	while (cmd)
 	{
 		i = 0;
@@ -39,7 +40,7 @@ int	ft_expanding(t_command *cmd, t_env *env)
 			{
 				cmd->content[i] = ft_replace_it(cmd->content[i], env);
 				if (!cmd->content[i])
-					return (1);
+					return (0);
 			}
 			i++;
 		}
