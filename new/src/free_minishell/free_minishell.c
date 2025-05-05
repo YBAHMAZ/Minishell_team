@@ -33,6 +33,7 @@ void free_redirs(t_redir *redir)
 void free_command_list(t_command *cmd)
 {
 	t_command *tmp;
+	int i = 0;
 	while (cmd)
 	{
 		tmp = cmd->next;
@@ -40,8 +41,12 @@ void free_command_list(t_command *cmd)
 		// Free args
 		if (cmd->args)
 		{
-			for (int i = 0; cmd->args[i]; i++)
+			i = 0;
+			while (cmd->args[i])
+			{
 				free(cmd->args[i]);
+				i++;
+			}
 			free(cmd->args);
 		}
 		free_redirs(cmd->redirs);
@@ -52,6 +57,7 @@ void free_command_list(t_command *cmd)
 
 void free_shell(t_shell *shell)
 {
+	int i = 0;
 	if (!shell)
 		return;
 	// if (shell->env)
@@ -62,8 +68,12 @@ void free_shell(t_shell *shell)
 	// }
 	if (shell->path)
 	{
-		for (int i = 0; shell->path[i]; i++)
+		i = 0;
+		while  (shell->path[i])
+		{
 			free(shell->path[i]);
+			i++;
+		}
 		free(shell->path);
 	}
 }
