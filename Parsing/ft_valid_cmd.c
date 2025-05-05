@@ -65,7 +65,7 @@ char	*ft_update_content(char *str)
 	j = 0;
 	new = malloc(ft_cmd_len(str) + 1);
 	if (!new)
-		return (NULL);
+		return (free(str), NULL);
 	while (str[i])
 	{
 		if (str[i] == '\"' || str[i] == '\'')

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/03 15:20:21 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/05 18:15:51 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,9 @@ typedef struct s_command
 }	t_command;
 
 
-
+//!		key		➜	name of environment variable
+//!		value	➜	value of environment variable
+//!		back	➜	pointer to back node
 typedef struct s_env
 {
 	char			*key;

@@ -109,14 +109,14 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	}
 	tmp = *command_list;
 
-	//*	Expending Part______________________________
+	//*	Expending Part________________________________________
 	if (!ft_expanding(*command_list, env))
 		return (ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!_____________LEAKS___________________
 
 
-	////*	if found quotes in content should skip it_________________________________
+	//*	if found quotes in content should skip it_________________________________
 	if (!ft_valid_cmd(tmp))
-		return (0);	//!______________LEAKS________________
+		return (ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!______________LEAKS________________
 
 
 	
@@ -165,6 +165,7 @@ int main(int ac, char **av, char **env)
 	t_command	*cmd;
 	char		*inp;
 	t_env		*env_var;
+	char		*upd_inp;
 	int	i;
 
 	env_var = NULL;
@@ -180,12 +181,13 @@ int main(int ac, char **av, char **env)
 	cmd = NULL;
 	while (1)
 	{
-		inp = readline("\033[1;33m MINISHELL \033[1;34m>_  \033[0m");
+		upd_inp = NULL;
+		inp = ft_readline("\033[1;33m MINISHELL \033[1;34m>_  \033[0m");
 		if (!inp)
 			return (ft_lstclear_env(&env_var), 0);
 		if (!inp[0])
 		{
-			free(inp);
+			//free(inp);
 			continue;
 		}
 		if (!ft_check_error(inp))
@@ -194,18 +196,23 @@ int main(int ac, char **av, char **env)
 			continue;
 		if (!ft_is_separated(inp))
 		{
-			inp = ft_update_input(inp);
-			if (!inp)
+			
+			upd_inp = ft_update_input(inp);
+			if (!upd_inp)
 				continue;
-			printf("\nAfter separated : [%s]\n\n", inp);
+			printf("\nAfter separated : [%s]\n\n", upd_inp);
+			if (!ft_main_parsing(upd_inp, &cmd, env_var))
+			{
+				free(upd_inp);
+				continue;
+			}
+			free(upd_inp);
 		}
-		add_history(inp);
-		if (!ft_main_parsing(inp, &cmd, env_var))
+		//add_history(inp);
+		if (!upd_inp && !ft_main_parsing(inp, &cmd, env_var))
 		{
-			free(inp);
 			continue;
 		}
-		free(inp);
 	}
 	return(0);
 }

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/03 11:07:19 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/05 18:08:23 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,11 @@ void	ft_get_env_value(t_expand *exp, char *var)
 			l = 0;
 			while (exp->env->value[l])
 				exp->new[exp->k++] = exp->env->value[l++];
-			exp->env = exp->head;
 			break ;
 		}
 		exp->env = exp->env->next;
 	}
+	exp->env = exp->head;
 	exp->i += j;
 }
 
