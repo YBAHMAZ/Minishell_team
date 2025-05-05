@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:31:33 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/24 13:59:00 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/03 15:29:33 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,10 +93,13 @@ t_command *parse_input(char *input, t_shell *shell);
 
 // /* Execution */
 void    execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins);
-// void    handle_pipes(t_shell *shell, t_command *cmd);
 void    handle_redirections(t_command *cmd);
 // void    handle_heredoc(t_shell *shell, t_command *cmd);
 void	update_commands(t_command *cmds, t_shell *glob);
+
+
+// /* build prompt*/
+char	*build_prompt(void);
 
 // /* Builtins */
 void ft_init_builtins(t_init_builtins **builtins);
@@ -104,15 +107,8 @@ int	builtin_cd(char **args, t_shell *shell);
 int builtin_echo(char **args, t_shell *shell);
 int builtin_exit(char **args, t_shell *shell);
 int builtin_pwd(char **args, t_shell *shell);
+int ft_handel(char **args, t_shell *shell);
 
-
-// int	ft_cd(t_init_builtins **builtins);
-// int     ft_echo(t_command *cmd);
-// int     ft_cd(t_shell *shell, t_command *cmd);
-// int     ft_export(t_shell *shell, t_command *cmd);
-// int     ft_unset(t_shell *shell, t_command *cmd);
-// int     ft_env(t_shell *shell);
-// int     ft_exit(t_shell *shell, t_command *cmd);
 
 /* Utils */
 char    **ft_split(char *s, char c);
@@ -126,6 +122,14 @@ int	ft_strlen(char *str);
 // void    setup_signals(void);
 // void    handle_sigint(int sig);
 // void    handle_sigquit(int sig);
+
+
+// free 
+void free_redirs(t_redir *redir);
+void free_command_list(t_command *cmd);
+void free_shell(t_shell *shell);
+void free_builtins(t_init_builtins *builtins);
+
 
 # include "src/init/init.h"
 # include "src/utils/utils.h"

@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:16:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/24 13:04:09 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/03 15:39:09 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,25 +64,7 @@ void free_commands(t_command *cmd)
     }
 }
 
-char	*build_prompt(void)
-{
-	char cwd[1024];
-	char *prompt;
-	char *prefix = "\001\x1b[32;1m\002 ➜ \001\x1b[0m\002\001\x1b[36;1m\002[";
-	char *suffix = "] $ \001\x1b[0m\002"; // Cyan bold, then reset \001\x1b[36;1m\002
-	if (!getcwd(cwd, sizeof(cwd)))
-		return (strdup("minishell $ "));
-	size_t size = strlen(prefix) + strlen(cwd) + strlen(suffix) + 1;
-	prompt = malloc(size);
-	if (!prompt)
-		return (strdup("minishell $ "));
 
-	strcpy(prompt, prefix);
-	strcat(prompt, cwd);
-	strcat(prompt, suffix);
-
-	return (prompt);
-}
 
 void	handle_signal(int sig)
 {
@@ -203,6 +185,19 @@ void free_list_cmd(char **cmd)
 // 	new->prev = tmp;
 // }
 
+char *ft_strdup3(char *str)
+{
+	int lent1 = ft_strlen(str);
+	int i = 0;
+	char *new = (char *)malloc(sizeof(char) * (lent1 + 1));
+	while (str[i])
+	{
+		new[i] = str[i];
+		i++;
+	}
+	new[i] = '\0';
+	return (new);
+}
 
 int	main(int argc, char **argv, char **envp)
 {
@@ -246,7 +241,7 @@ int	main(int argc, char **argv, char **envp)
 		char *prompt = build_prompt();
 		input = readline(prompt);
 		free(prompt);
-
+		// input = ft_strdup3("ls | wc -l > hamza");
 		if (!input)
 			break;
 		if (input[0] == '\0')
@@ -265,12 +260,15 @@ int	main(int argc, char **argv, char **envp)
 		}
 
 		update_commands(cmds, &shell);
-		// print_command(cmds);
 		execute(&shell, cmds, builtins);
-		free_commands(cmds);
+		free_command_list(cmds);
 		free(input);
+		// break;
 	}
-
+	
+	clear_history();
+	free_builtins(builtins);
+	free_shell(&shell);
 	return (0);
 }
 

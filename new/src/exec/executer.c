@@ -6,11 +6,12 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 18:13:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/28 16:26:55 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/03 15:11:22 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
 
 
 
@@ -108,16 +109,26 @@ void	update_commands(t_command *cmds, t_shell *glob)
 	}
 }
 
-
-char *basename(char *str)
+char *basename(char *path)
 {
-    int lent = ft_strlen(str);
-    while (str[lent - 1] != '/' && str[lent - 1])
-    {
-        lent--;           
-    }
-    return str + lent;
+    if (!path)
+        return NULL;
+    char *slash = strrchr(path, '/');
+    if (slash)
+        return slash + 1;
+    return path;
 }
+
+
+// char *basename(char *str)
+// {
+//     int lent = ft_strlen(str);
+//     while (str[lent - 1] != '/' && str[lent - 1])
+//     {
+//         lent--;           
+//     }
+//     return str + lent;
+// }
 
 int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins)
 {
@@ -177,7 +188,7 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins)
 
 			execvp(cmd->args[0], cmd->args);
 			perror("execvp");
-			exit(EXIT_FAILURE);
+			exit(127);
 		}
 		else if (pid > 0)
 		{
@@ -199,7 +210,12 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins)
 		cmd = cmd->next;
 	}
 
-	while (wait(&status) > 0);
+	while (wait(&status) > 0)
+        shell->exit_status = status >> 8;
+    
+    if (prev_pipe_read != -1)
+		close(prev_pipe_read);
+
 }
 
 

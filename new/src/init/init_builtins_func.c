@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/21 15:44:32 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/24 14:05:34 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/02 13:42:50 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ void ft_init_builtins(t_init_builtins **builtins)
 	ft_lstadd_back(builtins, ft_lstnew("cd", &builtin_cd));
 	ft_lstadd_back(builtins, ft_lstnew("pwd", &builtin_pwd));
 	ft_lstadd_back(builtins, ft_lstnew("exit", &builtin_exit));
+	ft_lstadd_back(builtins, ft_lstnew("$?", &ft_handel));
 }
 
 
