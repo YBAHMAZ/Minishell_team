@@ -121,8 +121,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 
 	
 	//* Builtins Part : export_____________________________________
-
-
+	ft_built_export(tmp, env);
 
 
 	//*	Builtins Part : unset______________________________________
@@ -136,7 +135,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 		j = 0;
         while (tmp->content[j])
         {
-            printf("\033[1;32mcontent[%d]: \033[1;31m[%s]    ", j, tmp->content[j]);
+            printf("\033[1;32mcontent[%d]: \033[1;33m[%s]    ", j, tmp->content[j]);
             j++;
         }
 		printf("\n");
@@ -182,7 +181,7 @@ int main(int ac, char **av, char **env)
 	while (1)
 	{
 		upd_inp = NULL;
-		inp = ft_readline("\033[1;33m MINISHELL \033[1;34m>_  \033[0m");
+		inp = readline("\033[1;31m MINISHELL \033[1;34m>_  \033[0m");
 		if (!inp)
 			return (ft_lstclear_env(&env_var), 0);
 		if (!inp[0])
@@ -208,7 +207,7 @@ int main(int ac, char **av, char **env)
 			}
 			free(upd_inp);
 		}
-		//add_history(inp);
+		add_history(inp);
 		if (!upd_inp && !ft_main_parsing(inp, &cmd, env_var))
 		{
 			continue;

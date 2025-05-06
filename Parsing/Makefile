@@ -23,7 +23,9 @@ SRC = \
 	ft_expanding.c \
 	ft_replace_it.c \
 	ft_count_expand_len.c \
-	ft_readline.c
+	ft_is_digit_alpha.c \
+	ft_readline.c \
+	ft_built_export.c \
 
 OBJ = $(SRC:.c=.o)
 

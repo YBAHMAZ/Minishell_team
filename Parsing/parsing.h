@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/05 18:15:51 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/06 16:15:11 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,8 +108,11 @@ int			ft_valid_cmd(t_command *cmd);
 int			ft_expanding(t_command *cmd, t_env *env);
 char		*ft_replace_it(char *var, t_env *env);
 int			ft_count_expand_len(char *var, t_env *env);
+int			ft_is_digit(char c);
+int			ft_is_alpha(char c);
 int			ft_extract_key_value(char *env, char **key, char **value);
 char 		*ft_readline(const char *prompt);
+int			ft_built_export(t_command *cmd, t_env *env);
 //?	____________________________________________________________________________
 
 #endif
