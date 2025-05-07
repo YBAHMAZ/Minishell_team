@@ -6,11 +6,11 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:50:29 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/14 10:15:37 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/07 10:26:38 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./utils.h"
+#include "../../minishell.h"
 
 char	*ft_strjoin(char *s1, char *s2)
 {
@@ -38,3 +38,4 @@ char	*ft_strjoin(char *s1, char *s2)
 	new[i + j] = '\0';
 	return (new);
 }
+

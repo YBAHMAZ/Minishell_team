@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:31:33 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/03 15:29:33 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/07 10:54:53 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,31 +77,75 @@ typedef struct s_init_builtins
 	struct s_init_builtins *next;
 } t_init_builtins;
 
-// typedef struct s_init_builtins
-// {
-//     char **cmd;
-// }   t_init_builtins;
+typedef struct s_env
+{
+	char			*key;
+	char			*value;
+	struct s_env	*back;
+	struct s_env	*next;
+}	t_env;
+
+typedef struct s_expand
+{
+	int		k;
+	int		i;
+	char	*new;
+	t_env	*env;
+	t_env	*head;
+} t_expand;
 
 /*** FUNCTION PROTOTYPES ***/
 /* Main */
 void    init_shell(t_shell *shell, char **env);
 void    cleanup_shell(t_shell *shell);
 
-/* Lexer & Parser */
-t_command *parse_input(char *input, t_shell *shell);
-// t_redir    *parse_redirections(char **tokens, int *i);
+/* Parser */
+int			ft_main_parsing(char *inp, t_command **command_list, t_env *env);
+int			ft_check_error(char	*inp);
+int			ft_strstr(char *haystack, char *needle);
+int			ft_strcmp(char *s1, char *s2);
+int			ft_strncmp(char *s1, char *s2, int len);
+char		*ft_strdup(char *str);
+char		*ft_strndup(char *str, int n);
+int			ft_strlen(char *str);
+// char		**ft_split(char *s, char c);
+char		*ft_strjoin(char *s1, char *s2);
+int			ft_lstadd_back_command(t_command **lst, t_command *new);
+int			ft_lstadd_back_redir(t_redir **lst, t_redir *new);
+int			ft_lstadd_back_env(t_env **lst, t_env *new);
+t_command	*ft_lstnew_command(char **args);
+t_redir		*ft_lstnew_redir(char *file, t_redir_type type);
+t_env		*ft_lstnew_env(char *env);
+void		ft_lstclear_cmd(t_command **lst);
+void		ft_lstclear_env(t_env **lst);
+void		ft_print_error(char c);
+void		ft_free_array(char **arr);
+int			ft_is_separated(char *inp);
+char		*ft_update_input(char *inp);
+int			ft_is_token_valid(char *inp);
+int			ft_valid_cmd(t_command *cmd);
+int			ft_expanding(t_command *cmd, t_env *env);
+char		*ft_replace_it(char *var, t_env *env);
+int			ft_count_expand_len(char *var, t_env *env);
+int			ft_extract_key_value(char *env, char **key, char **value);
+char 		*ft_readline(const char *prompt);
 
-// /* Execution */
+/* Execution */
 void    execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins);
-void    handle_redirections(t_command *cmd);
-// void    handle_heredoc(t_shell *shell, t_command *cmd);
 void	update_commands(t_command *cmds, t_shell *glob);
+void handle_redirections(t_command *cmd);
+char *remove_quotes(char *str);
+void handle_heredoc(char *delimiter);
+int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins);
+int ft_is_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins);
+char *basename(char *path);
 
 
-// /* build prompt*/
+/* build prompt*/
 char	*build_prompt(void);
 
-// /* Builtins */
+
+/* Builtins */
 void ft_init_builtins(t_init_builtins **builtins);
 int	builtin_cd(char **args, t_shell *shell);
 int builtin_echo(char **args, t_shell *shell);
@@ -112,16 +156,13 @@ int ft_handel(char **args, t_shell *shell);
 
 /* Utils */
 char    **ft_split(char *s, char c);
-char    *ft_strjoin(char *s1, char *s2);
-int	ft_strlen(char *str);
-// int     ft_strcmp(const char *s1, const char *s2);
-// void    free_array(char **arr);
-// void    print_error(char *cmd, char *arg, char *msg);
+// char    *ft_strjoin(char *s1, char *s2);
+// int     ft_strlen(char *str);
 
-// /* Signals */
-// void    setup_signals(void);
-// void    handle_sigint(int sig);
-// void    handle_sigquit(int sig);
+
+
+/* Signals */
+
 
 
 // free 
@@ -132,5 +173,5 @@ void free_builtins(t_init_builtins *builtins);
 
 
 # include "src/init/init.h"
-# include "src/utils/utils.h"
+
 #endif

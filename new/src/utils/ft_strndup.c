@@ -1,23 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.h                                            :+:      :+:    :+:   */
+/*   ft_strndup.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/11 19:57:33 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/14 10:16:45 by hkhairi          ###   ########.fr       */
+/*   Created: 2025/04/17 15:00:25 by ybahmaz           #+#    #+#             */
+/*   Updated: 2025/05/07 10:08:07 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef UTILS_H
-# define UTILS_H
+#include "../../minishell.h"
 
-# include "../../minishell.h"
-
-
-char	**ft_split(char *str, char c);
-char    *ft_strjoin(char *s1, char *s2);
-int	ft_strlen(char *str);
-
-#endif
+char	*ft_strndup(char *str, int n)
+{
+	int		i;
+	char	*new;
+	
+	new = malloc(n + 1);
+	i = 0;
+	while (str[i] && i < n)
+	{
+		new[i] = str[i];
+		i++;
+	}
+	new[i] = '\0';
+	return (new);
+}

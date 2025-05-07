@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-t_init_builtins *ft_lstnew(char *name, int (*func)(char **, t_shell *))
+t_init_builtins *ft_lstnew_new(char *name, int (*func)(char **, t_shell *))
 {
 	t_init_builtins *node = malloc(sizeof(t_init_builtins));
 	if (!node)
@@ -23,7 +23,7 @@ t_init_builtins *ft_lstnew(char *name, int (*func)(char **, t_shell *))
 	return node;
 }
 
-void ft_lstadd_back(t_init_builtins **lst, t_init_builtins *new)
+void ft_lstadd_back_new(t_init_builtins **lst, t_init_builtins *new)
 {
 	if (!lst || !new)
 		return;
@@ -40,11 +40,13 @@ void ft_lstadd_back(t_init_builtins **lst, t_init_builtins *new)
 
 void ft_init_builtins(t_init_builtins **builtins)
 {
-	ft_lstadd_back(builtins, ft_lstnew("echo", &builtin_echo));
-	ft_lstadd_back(builtins, ft_lstnew("cd", &builtin_cd));
-	ft_lstadd_back(builtins, ft_lstnew("pwd", &builtin_pwd));
-	ft_lstadd_back(builtins, ft_lstnew("exit", &builtin_exit));
-	ft_lstadd_back(builtins, ft_lstnew("$?", &ft_handel));
+	ft_lstadd_back_new(builtins, ft_lstnew_new("echo", &builtin_echo));
+	ft_lstadd_back_new(builtins, ft_lstnew_new("cd", &builtin_cd));
+	ft_lstadd_back_new(builtins, ft_lstnew_new("pwd", &builtin_pwd));
+	ft_lstadd_back_new(builtins, ft_lstnew_new("exit", &builtin_exit));
+	ft_lstadd_back_new(builtins, ft_lstnew_new("$?", &ft_handel));
+	// ft_lstadd_back_new(builtins, ft_lstnew_new("env", &ft_handel));
+
 }
 
 

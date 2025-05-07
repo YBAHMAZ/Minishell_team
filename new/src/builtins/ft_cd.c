@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-char *ft_strdup2(char *str, char *str2)
+char *ft_strdup_cd_2(char *str, char *str2)
 {
 	int lent1 = ft_strlen(str);
 	int lent2 = ft_strlen(str2);
@@ -34,7 +34,7 @@ char *ft_strdup2(char *str, char *str2)
 	return (new);
 }
 
-char *ft_strdup(char *str)
+char *ft_strdup_cd_(char *str)
 {
 	int lent1 = ft_strlen(str);
 	int i = 0;
@@ -62,11 +62,11 @@ int	builtin_cd(char **args, t_shell *shell)
 	
 	//! if i enter just cd 
 	if (args[1] == NULL)
-		path = ft_strdup(getenv("HOME"));
+		path = ft_strdup_cd_(getenv("HOME"));
 	else if (args[1] || check_if(args[1]))
-		path = ft_strdup2(getenv("HOME"), args[1] + 1);
+		path = ft_strdup_cd_2(getenv("HOME"), args[1] + 1);
 	else
-		path = ft_strdup(args[1]);
+		path = ft_strdup_cd_(args[1]);
 
 	if (!path)
 	{

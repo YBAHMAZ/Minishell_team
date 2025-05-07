@@ -6,11 +6,11 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:55:02 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/14 10:16:39 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/07 10:08:07 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./utils.h"
+#include "../../minishell.h"
 
 int	ft_strlen(char *str)
 {

@@ -6,11 +6,11 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:44:48 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/19 20:15:45 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/07 10:26:31 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./utils.h"
+#include "../../minishell.h"
 
 static void	ft_freeup(char **strs, int i)
 {

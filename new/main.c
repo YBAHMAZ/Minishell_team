@@ -6,13 +6,12 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:16:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/03 15:39:09 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/07 10:46:21 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "./minishell.h"
-
 
 void free_redirections(t_redir *redir)
 {
@@ -101,19 +100,19 @@ void print_command(t_command *cmd)
     }
 }
 
-int	ft_strcmp(char *s1, char *s2, size_t n)
-{
-	size_t	i;
+// int	ft_strcmp(char *s1, char *s2, size_t n)
+// {
+// 	size_t	i;
 
-	i = 0;
-	while ((s1[i] || s2[i]) && i < n)
-	{
-		if (s1[i] != s2[i])
-			return (1);
-		i++;
-	}
-	return (0);
-}
+// 	i = 0;
+// 	while ((s1[i] || s2[i]) && i < n)
+// 	{
+// 		if (s1[i] != s2[i])
+// 			return (1);
+// 		i++;
+// 	}
+// 	return (0);
+// }
 
 void free_list_cmd(char **cmd)
 {
@@ -232,7 +231,18 @@ int	main(int argc, char **argv, char **envp)
 	// 	tmp = tmp->next;
 	// }
 
+	// filling linked list (env variable)
+	t_env		*env_var;
+	int	i;
 
+	env_var = NULL;
+	i = 0;
+	while(envp[i])
+	{
+		if (!ft_lstadd_back_env(&env_var, ft_lstnew_env(envp[i])))
+			return (ft_lstclear_env(&env_var), 1);	//!______________LEAKS______________
+		i++;
+	}
 
 	ft_init_builtins(&builtins);
 
@@ -249,17 +259,29 @@ int	main(int argc, char **argv, char **envp)
 			free(input);
 			continue;
 		}
-
+		if (!ft_check_error(input))
+			continue;
+		if (!ft_is_token_valid(input))
+			continue;
+		if (!ft_is_separated(input))
+		{
+			input = ft_update_input(input);
+			if (!input)
+				continue;
+			printf("\nAfter separated : [%s]\n\n", input);
+		}
 		add_history(input);
-		cmds = parse_input(input, &shell);
+		// cmds = parse_input(input, &shell);
 
-		if (!cmds)
+		if (!ft_main_parsing(input, &cmds, env_var))
 		{
 			free(input);
 			continue;
 		}
 
 		update_commands(cmds, &shell);
+		// printf("home !\n");
+		// print_command(cmds);
 		execute(&shell, cmds, builtins);
 		free_command_list(cmds);
 		free(input);
@@ -269,6 +291,8 @@ int	main(int argc, char **argv, char **envp)
 	clear_history();
 	free_builtins(builtins);
 	free_shell(&shell);
+	ft_lstclear_env(&env_var);
+
 	return (0);
 }
 
@@ -479,8 +503,8 @@ int	main(int argc, char **argv, char **envp)
 //     while (tmp)
 //     {
 //         printf("Command: ");
-//         for (int i = 0; tmp->content[i] != NULL; i++)
-//             printf("%s ", tmp->content[i]);
+//         for (int i = 0; tmp->args[i] != NULL; i++)
+//             printf("%s ", tmp->args[i]);
 //         printf("\n");
 //         tmp = tmp->next;
 //     }

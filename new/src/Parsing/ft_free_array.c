@@ -1,29 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   executor.h                                         :+:      :+:    :+:   */
+/*   ft_free_array.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/11 19:51:01 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/11 20:16:47 by hkhairi          ###   ########.fr       */
+/*   Created: 2025/04/14 15:16:12 by ybahmaz           #+#    #+#             */
+/*   Updated: 2025/05/07 10:08:07 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef EXECUTOR_H
-# define EXECUTOR_H
+#include "../../minishell.h"
 
-# include "../../minishell.h"
-# include "../parser/parser.h"
-
-typedef struct s_global
+void	ft_free_array(char **arr)
 {
-    char *path;   // محتويات المسار (PATH)
-    char **arr;   // مصفوفة من المسارات بعد تقسيم PATH
-} t_global;
+	int	i;
 
-void execute_command(t_command *commands, t_global *glob, char **envp);
-void redirect_output(char *filename, int append);
-
-
-#endif
+	i = 0;
+	while (arr && arr[i])
+	{
+		free(arr[i]);
+		i++;
+	}
+	free(arr);
+}
