@@ -131,7 +131,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	i = 1;
     while (tmp)
     {
-        printf("\n\033[1;34m|______________________NODE %d_________________________|\n\n", i);
+        printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
 		j = 0;
         while (tmp->content[j])
         {
@@ -185,17 +185,14 @@ int main(int ac, char **av, char **env)
 		if (!inp)
 			return (ft_lstclear_env(&env_var), 0);
 		if (!inp[0])
-		{
-			//free(inp);
 			continue;
-		}
+		add_history(inp);
 		if (!ft_check_error(inp))
 			continue;
 		if (!ft_is_token_valid(inp))
 			continue;
 		if (!ft_is_separated(inp))
 		{
-			
 			upd_inp = ft_update_input(inp);
 			if (!upd_inp)
 				continue;
@@ -207,11 +204,8 @@ int main(int ac, char **av, char **env)
 			}
 			free(upd_inp);
 		}
-		add_history(inp);
 		if (!upd_inp && !ft_main_parsing(inp, &cmd, env_var))
-		{
 			continue;
-		}
 	}
 	return(0);
 }

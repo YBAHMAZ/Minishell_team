@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/06 16:15:49 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/07 17:55:27 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,21 +25,36 @@ int	ft_is_same_key(char *content, t_env *env)
 {
 	int		i;
 	t_env	*head;
+	int		n;
 
 	head = env;
 	i = 0;
+	n = 0;
 	while (content[i] && content[i] != '=')
 	{
 		if (content[i] == '+' && content[i + 1] == '=')
-			i++;
-		else	
+		{
+			n = 1;
+			break ;
+		}
+		else
 			i++;
 	}
 	while (env)
 	{
-		if (ft_strncmp(content, env->key, i))
+		if (ft_strncmp(content, env->key, i) && n)
 		{
-			(free(env->value), env->value = ft_strdup(content + i + 1));
+			write(1, content, i);
+			i += 2;
+			env->value = ft_strjoin(env->value, content + i);
+			if (!env->value)
+				return (0);
+			return (env = head, 1);
+		}
+		else if (ft_strncmp(content, env->key, i))
+		{
+			i++;
+			(free(env->value), env->value = ft_strdup(content + i));
 			return (env = head, 1);
 		}
 		env = env->next;
@@ -72,7 +87,6 @@ int	is_valid(char **content)
 	i = 0;
 	while (content[i])
 	{
-		printf("content = %s\n", content[i]);
 		if (ft_is_digit(content[i][0]))
 			return (0);
 		j = 0;
