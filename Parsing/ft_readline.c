@@ -10,7 +10,7 @@ char	*ft_readline(const char *prompt)
 	printf("%s", prompt);
 	if (fgets(buffer, sizeof(buffer), stdin))
 	{
-		len = strlen(buffer);
+		len = ft_strlen(buffer);
 		if (len > 0 && buffer[len - 1] == '\n')
 			buffer[len - 1] = '\0';
 		return (buffer);

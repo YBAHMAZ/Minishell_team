@@ -21,16 +21,71 @@ void	print_env_var(t_env *env)
 	}
 }
 
+int	ft_is_same_key(char *content, t_env *env)
+{
+	int		i;
+	t_env	*head;
+
+	head = env;
+	i = 0;
+	while (content[i] && content[i] != '=')
+	{
+		if (content[i] == '+' && content[i + 1] == '=')
+			i++;
+		else	
+			i++;
+	}
+	while (env)
+	{
+		if (ft_strncmp(content, env->key, i))
+		{
+			(free(env->value), env->value = ft_strdup(content + i + 1));
+			return (env = head, 1);
+		}
+		env = env->next;
+	}
+	return (env = head, 0);
+}
+
 int	add_variables_in_env(char **content, t_env *env)
 {
 	int	i;
 
-	(void)env;
 	i = 0;
 	while (content[i])
 	{
-		if (!ft_lstadd_back_env(&env, ft_lstnew_env(content[i])))
-			return (ft_lstclear_env(&env), 0);
+		if (!ft_is_same_key(content[i], env))
+		{
+			if (!ft_lstadd_back_env(&env, ft_lstnew_env(content[i])))
+				return (ft_lstclear_env(&env), 0);
+		}
+		i++;
+	}
+	return (1);
+}
+
+int	is_valid(char **content)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (content[i])
+	{
+		printf("content = %s\n", content[i]);
+		if (ft_is_digit(content[i][0]))
+			return (0);
+		j = 0;
+		while (content[i][j] && content[i][j] != '=')
+		{
+			if ((content[i][j] == '+' && content[i][j + 1] == '=')
+				|| content[i][j] == '_')
+				j++;
+			else if (!ft_is_alpha(content[i][j]))
+				return (0);
+			else
+				j++;
+		}
 		i++;
 	}
 	return (1);
@@ -42,7 +97,8 @@ int	ft_built_export(t_command *cmd, t_env *env)
 		print_env_var(env);
 	else if (ft_strcmp(cmd->content[0], "export"))
 	{
-		
+		if (!is_valid(cmd->content + 1))
+			return (ft_print_error('v'), 0);
 		if (!add_variables_in_env(cmd->content + 1, env))
 			return (0);
 	}
