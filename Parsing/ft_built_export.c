@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/07 17:55:27 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 11:12:15 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int	ft_is_same_key(char *content, t_env *env)
 	{
 		if (content[i] == '+' && content[i + 1] == '=')
 		{
+			printf("here\n");
 			n = 1;
 			break ;
 		}
@@ -44,7 +45,7 @@ int	ft_is_same_key(char *content, t_env *env)
 	{
 		if (ft_strncmp(content, env->key, i) && n)
 		{
-			write(1, content, i);
+			printf("has entered\n");
 			i += 2;
 			env->value = ft_strjoin(env->value, content + i);
 			if (!env->value)
@@ -53,6 +54,8 @@ int	ft_is_same_key(char *content, t_env *env)
 		}
 		else if (ft_strncmp(content, env->key, i))
 		{
+			if (!content[i])
+				return (1);
 			i++;
 			(free(env->value), env->value = ft_strdup(content + i));
 			return (env = head, 1);

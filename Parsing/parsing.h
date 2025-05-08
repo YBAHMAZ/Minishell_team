@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 13:15:44 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/06 16:15:11 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 08:21:00 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,8 @@ typedef enum s_redir_type
 	REDIR_HEREDOC
 }	t_redir_type;
 
-//!		file ➜ store name file after found redirection
-//!		type ➜ type of redirection
+//!		file ➜	store name file after found redirection
+//!		type ➜	type of redirection
 typedef struct s_redir
 {
 	char			*file;

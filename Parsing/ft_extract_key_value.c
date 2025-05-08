@@ -6,38 +6,54 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 10:02:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/07 18:01:43 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 12:03:48 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-int	ft_extract_key_value(char *env, char **key, char **value)
+void	filling_key_value(char *env, char **key, char **value)
 {
-	int		i;
-	int		j;
+	int	i;
+	int	j;
 
 	i = 0;
-	while (env[i] && env[i] != '=')
-		i++;
-	*key = malloc(i + 1);
-	*value = malloc(ft_strlen(env + i + 1) + 1);
-	if (!*key || !*value)
-		return (0);
-	i = 0;
-	while (env[i] && env[i] != '=')
+	while (env[i] && env[i] != '=' && env[i] != '+')
 	{
 		(*key)[i] = env[i];
 		i++;
 	}
 	(*key)[i] = '\0';
 	j = 0;
-	i++;
+	if (env[i] == '+')
+		i++;
+	if (env[i] == '=')
+		i++;
 	while (env[i])
 	{
 		(*value)[j] = env[i];
 		i++;
 		j++;
 	}
-	return ((*value)[j] = '\0', 1);
+	(*value)[j] = '\0';
+}
+
+int	ft_extract_key_value(char *env, char **key, char **value)
+{
+	int		i;
+
+	i = 0;
+	while (env[i] && env[i] != '=' && env[i] != '+')
+		i++;
+	*key = malloc(i + 1);
+	if (!env[i])
+		return ((*value) = NULL, 1);	
+	if (env[i] == '+')
+		i++;
+	if (env[i] == '=')
+		i++;
+	*value = malloc(ft_strlen(env + i) + 1);
+	if (!*key || !*value)
+		return (0);
+	return (filling_key_value(env, key, value), 1);
 }

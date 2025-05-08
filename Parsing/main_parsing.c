@@ -128,26 +128,26 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 
 
 	//?___________________________PRINT____________________________
-	i = 1;
-    while (tmp)
-    {
-        printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
-		j = 0;
-        while (tmp->content[j])
-        {
-            printf("\033[1;32mcontent[%d]: \033[1;33m[%s]    ", j, tmp->content[j]);
-            j++;
-        }
-		printf("\n");
-        t_redir *r = tmp->redirs;
-        while (r)
-        {
-            printf("\033[1;36mredir: type = %d, file = [%s]\n", r->type, r->file);
-            r = r->next;
-        }
-        tmp = tmp->next;
-		i++;
-    }
+	//i = 1;
+    //while (tmp)
+    //{
+    //    printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
+	//	j = 0;
+    //    while (tmp->content[j])
+    //    {
+    //        printf("\033[1;32mcontent[%d]: \033[1;33m[%s]    ", j, tmp->content[j]);
+    //        j++;
+    //    }
+	//	printf("\n");
+    //    t_redir *r = tmp->redirs;
+    //    while (r)
+    //    {
+    //        printf("\033[1;36mredir: type = %d, file = [%s]\n", r->type, r->file);
+    //        r = r->next;
+    //    }
+    //    tmp = tmp->next;
+	//	i++;
+    //}
 
 	//*	free and clean everything____________________________________
 	ft_free_array(arr);
