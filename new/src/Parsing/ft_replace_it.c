@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_replace_it.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/07 10:19:25 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/06 11:50:52 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../minishell.h"
+#include "parsing.h"
 
 void	ft_single_quote(t_expand *exp, char *var)
 {
@@ -28,8 +28,8 @@ void	ft_get_env_value(t_expand *exp, char *var)
 
 	exp->i++;
 	j = 0;
-	while (var[exp->i + j] && var[exp->i + j] != '$' && var[exp->i + j] != ' '
-		&& var[exp->i + j] != '\"' && var[exp->i + j] != '\'')
+	while (var[exp->i + j]
+		&& (ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
 		j++;
 	while (exp->env)
 	{
@@ -38,11 +38,11 @@ void	ft_get_env_value(t_expand *exp, char *var)
 			l = 0;
 			while (exp->env->value[l])
 				exp->new[exp->k++] = exp->env->value[l++];
-			exp->env = exp->head;
 			break ;
 		}
 		exp->env = exp->env->next;
 	}
+	exp->env = exp->head;
 	exp->i += j;
 }
 
@@ -51,9 +51,10 @@ void	ft_double_quote(t_expand *exp, char *var)
 	exp->new[exp->k++] = var[exp->i++];
 	while (var[exp->i] && var[exp->i] != '\"')
 	{
-		if (var[exp->i] == '$' && var[exp->i + 1] == '$')
+		if (var[exp->i] == '$'
+			&& (var[exp->i + 1] == '$' || ft_is_digit(var[exp->i + 1])))
 			exp->i += 2;
-		else if (var[exp->i] == '$'
+		else if (var[exp->i] == '$' && ft_is_alpha(var[exp->i + 1])
 			&& var[exp->i + 1] != '\"' && var[exp->i + 1] != '\'')
 			ft_get_env_value(exp, var);
 		else
@@ -65,9 +66,11 @@ void	ft_double_quote(t_expand *exp, char *var)
 
 void	ft_unquote(t_expand *exp, char *var)
 {
-	if (var[exp->i] == '$' && var[exp->i + 1] == '$')
+	if (var[exp->i] == '$'
+		&& (var[exp->i + 1] == '$' || ft_is_digit(var[exp->i + 1])))
 		exp->i += 2;
-	else if (var[exp->i] == '$' && var[exp->i + 1])
+	else if (var[exp->i] == '$'
+		&& var[exp->i + 1] && ft_is_alpha(var[exp->i + 1]))
 		ft_get_env_value(exp, var);
 	else
 		exp->new[exp->k++] = var[exp->i++];

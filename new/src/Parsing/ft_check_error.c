@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_check_error.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/07 10:08:07 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/07 13:25:25 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../minishell.h"
+#include "parsing.h"
 
 int	check_quote(char *inp, char t, int *i)
 {
@@ -80,9 +80,11 @@ int	ft_is_token_valid(char *inp)
 		if (inp[i] == '>' || inp[i] == '<')
 		{
 			i++;
-			while (inp[i] && inp[i] == ' ')
+			if (inp[i] == '>' || inp[i] == '<')
 				i++;
-			if (!inp[i])
+			while (inp[i] && inp[i] == ' ' && inp[i] != '>' && inp[i] != '<' && inp[i] != '|')
+				i++;
+			if (!inp[i] || inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
 				return (ft_print_error('s') ,0);
 		}
 		else

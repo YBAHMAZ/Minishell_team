@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../minishell.h"
+#include "parsing.h"
 
 int	ft_is_env_var(char *var)
 {
@@ -26,23 +26,38 @@ int	ft_is_env_var(char *var)
 	return (0);
 }
 
+int	ft_check_env_var(char **str, t_env *env)
+{
+	if (ft_is_env_var(*str))
+	{
+		*str = ft_replace_it(*str, env);
+		if (!*str)
+			return (0);		
+	}
+	return (1);
+}
+
 int	ft_expanding(t_command *cmd, t_env *env)
 {
-	int	i;
+	int		i;
+	t_redir	*redir;
 
-	(void)env;
+	redir = NULL;
 	while (cmd)
 	{
 		i = 0;
 		while (cmd->args[i])
 		{
-			if (ft_is_env_var(cmd->args[i]))
-			{
-				cmd->args[i] = ft_replace_it(cmd->args[i], env);
-				if (!cmd->args[i])
-					return (0);
-			}
+			if (!ft_check_env_var(&cmd->args[i], env))
+				return (0);
 			i++;
+		}
+		redir = cmd->redirs;
+		while (redir)
+		{
+			if (!ft_check_env_var(&redir->file, env))
+				return (0);
+			redir = redir->next;
 		}
 		cmd = cmd->next;
 	}

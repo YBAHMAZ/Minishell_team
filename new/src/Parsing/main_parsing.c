@@ -10,7 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../minishell.h"
+#include "parsing.h"
+
+
 
 int	parse_redirections(t_redir **redir, char **token, int *i)
 {
@@ -80,8 +82,6 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 		cmd->next = NULL;
 		cmd->redirs = NULL;
 		cmd->args = malloc(sizeof(char *) * (count_arr(token) + 1));
-		cmd->fd_in = STDIN_FILENO;
-		cmd->fd_out = STDOUT_FILENO;
 		if (!cmd->args)
 			return (ft_free_array(token), ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!	__________LEAKS____________
 		j = 0;
@@ -111,50 +111,49 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 	}
 	tmp = *command_list;
 
-	//*	Expending Part______________________________
+	//*	Expending Part________________________________________
 	if (!ft_expanding(*command_list, env))
 		return (ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!_____________LEAKS___________________
 
 
-	////*	if found quotes in args should skip it_________________________________
+	//*	if found quotes in args should skip it_________________________________
 	if (!ft_valid_cmd(tmp))
-		return (0);	//!______________LEAKS________________
+		return (ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!______________LEAKS________________
 
 
 	
 	//* Builtins Part : export_____________________________________
-
-
+	ft_built_export(tmp, env);
 
 
 	//*	Builtins Part : unset______________________________________
 
 
 	//?___________________________PRINT____________________________
-	// i = 1;
-    // while (tmp)
-    // {
-    //     printf("\n\033[1;34m|______________________NODE %d_________________________|\n\n", i);
-	// 	j = 0;
-    //     while (tmp->args[j])
-    //     {
-    //         printf("\033[1;32margs[%d]: \033[1;31m[%s]    ", j, tmp->args[j]);
-    //         j++;
-    //     }
-	// 	printf("\n");
-    //     t_redir *r = tmp->redirs;
-    //     while (r)
-    //     {
-    //         printf("\033[1;36mredir: type = %d, file = [%s]\n", r->type, r->file);
-    //         r = r->next;
-    //     }
-    //     tmp = tmp->next;
-	// 	i++;
-    // }
+	i = 1;
+    while (tmp)
+    {
+        printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
+		j = 0;
+        while (tmp->args[j])
+        {
+            printf("\033[1;32margs[%d]: \033[1;33m[%s]    ", j, tmp->args[j]);
+            j++;
+        }
+		printf("\n");
+        t_redir *r = tmp->redirs;
+        while (r)
+        {
+            printf("\033[1;36mredir: type = %d, file = [%s]\n", r->type, r->file);
+            r = r->next;
+        }
+        tmp = tmp->next;
+		i++;
+    }
 
 	//*	free and clean everything____________________________________
 	ft_free_array(arr);
-	// ft_lstclear_cmd(command_list);
+	ft_lstclear_cmd(command_list);
 	return (1);
 }
 
@@ -162,52 +161,53 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 
 
 
-// int main(int ac, char **av, char **env)
-// {
-// 	t_command	*cmd;
-// 	char		*inp;
-// 	t_env		*env_var;
-// 	int	i;
+int main(int ac, char **av, char **env)
+{
+	t_command	*cmd;
+	char		*inp;
+	t_env		*env_var;
+	char		*upd_inp;
+	int	i;
 
-// 	env_var = NULL;
-// 	i = 0;
-// 	while(env[i])
-// 	{
-// 		if (!ft_lstadd_back_env(&env_var, ft_lstnew_env(env[i])))
-// 			return (ft_lstclear_env(&env_var), 1);	//!______________LEAKS______________
-// 		i++;
-// 	}
-// 	(void)ac;
-// 	(void)av;
-// 	cmd = NULL;
-// 	while (1)
-// 	{
-// 		inp = readline("\033[1;33m MINISHELL \033[1;34m>_  \033[0m");
-// 		if (!inp)
-// 			return (ft_lstclear_env(&env_var), 0);
-// 		if (!inp[0])
-// 		{
-// 			free(inp);
-// 			continue;
-// 		}
-// 		if (!ft_check_error(inp))
-// 			continue;
-// 		if (!ft_is_token_valid(inp))
-// 			continue;
-// 		if (!ft_is_separated(inp))
-// 		{
-// 			inp = ft_update_input(inp);
-// 			if (!inp)
-// 				continue;
-// 			printf("\nAfter separated : [%s]\n\n", inp);
-// 		}
-// 		add_history(inp);
-// 		if (!ft_main_parsing(inp, &cmd, env_var))
-// 		{
-// 			free(inp);
-// 			continue;
-// 		}
-// 		free(inp);
-// 	}
-// 	return(0);
-// }
+	env_var = NULL;
+	i = 0;
+	while(env[i])
+	{
+		if (!ft_lstadd_back_env(&env_var, ft_lstnew_env(env[i])))
+			return (ft_lstclear_env(&env_var), 1);	//!______________LEAKS______________
+		i++;
+	}
+	(void)ac;
+	(void)av;
+	cmd = NULL;
+	while (1)
+	{
+		upd_inp = NULL;
+		inp = readline("\033[1;31m MINISHELL \033[1;34m>_  \033[0m");
+		if (!inp)
+			return (ft_lstclear_env(&env_var), 0);
+		if (!inp[0])
+			continue;
+		add_history(inp);
+		if (!ft_check_error(inp))
+			continue;
+		if (!ft_is_token_valid(inp))
+			continue;
+		if (!ft_is_separated(inp))
+		{
+			upd_inp = ft_update_input(inp);
+			if (!upd_inp)
+				continue;
+			printf("\nAfter separated : [%s]\n\n", upd_inp);
+			if (!ft_main_parsing(upd_inp, &cmd, env_var))
+			{
+				free(upd_inp);
+				continue;
+			}
+			free(upd_inp);
+		}
+		if (!upd_inp && !ft_main_parsing(inp, &cmd, env_var))
+			continue;
+	}
+	return(0);
+}

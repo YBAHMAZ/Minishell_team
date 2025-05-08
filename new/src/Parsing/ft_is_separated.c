@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_is_separated.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/07 10:08:07 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/05 08:57:08 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../minishell.h"
+#include "parsing.h"
 
 int	ft_count_inp_len(char *inp)
 {
