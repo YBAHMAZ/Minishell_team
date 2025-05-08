@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstclear.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:25:01 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 15:46:06 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../../minishell.h"
 
 void	ft_lstclear_redirs(t_redir **lst)
 {

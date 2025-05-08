@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_replace_it.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/06 11:50:52 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../../minishell.h"
 
 void	ft_single_quote(t_expand *exp, char *var)
 {

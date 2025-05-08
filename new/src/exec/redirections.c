@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 20:02:28 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/06 20:34:20 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 14:45:42 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,10 @@ char *remove_quotes(char *str)
 void handle_redirections(t_command *cmd)
 {
     t_redir *redir = cmd->redirs;
+    int i = 0;
+    char *str_1;
+    char *str_2;
+    
     while (redir)
     {
         char *filename = remove_quotes(strdup(redir->file));
@@ -39,8 +43,14 @@ void handle_redirections(t_command *cmd)
             fd = open(filename, O_RDONLY);
         else if (redir->type == REDIR_HEREDOC) // <<
         {
-            handle_heredoc(redir->file);
-            fd = open(".heredoc_tmp", O_RDONLY);
+            str_1 = ft_itoa(i);
+            str_2 = ft_strjoin("/home/hkhairi/Desktop/Minishell_team/new/tmp/heredoc_tmp", str_1);
+            handle_heredoc(redir->file, str_2);
+            fd = open(str_2, O_RDONLY);
+            printf("file : %s\n", redir->file);
+            free(str_1);
+            free(str_2);
+            i++;
         }
         else if (redir->type == REDIR_OUT) // >
             fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);

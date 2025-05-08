@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:50:29 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/07 10:26:38 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 14:49:21 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	int		i;
 	int		j;
 
-	new = malloc(ft_strlen(s1) + ft_strlen(s2) + 2);
+	new = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!new)
 		return (NULL);
 	i = 0;
@@ -28,8 +28,6 @@ char	*ft_strjoin(char *s1, char *s2)
 		i++;
 	}
 	j = 0;
-	new[i] = '/';
-	i++;
 	while (s2[j])
 	{
 		new[i + j] = s2[j];

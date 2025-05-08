@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../../minishell.h"
 
 int	ft_is_env_var(char *var)
 {

@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 20:19:35 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/07 10:20:53 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:29:16 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ char	*ft_strjoin_update_commands(char *s1, char *s2)
 	return (new);
 }
 
-void	update_commands(t_command *cmds, t_shell *glob)
+void	update_commands(t_command *cmds, t_shell *glob ,t_init_builtins *builtins)
 {
 	t_command *tmp = cmds;
 	char *full_path = NULL;
@@ -53,8 +53,8 @@ void	update_commands(t_command *cmds, t_shell *glob)
 			while (glob->path[i])
 			{
 				size_t len = strlen(glob->path[i]) + strlen(tmp->args[0]) + 2;
-                full_path = ft_strjoin_update_commands(glob->path[i], tmp->args[0]);
-
+				full_path = ft_strjoin_update_commands(glob->path[i], tmp->args[0]);
+				
 				if (access(full_path, X_OK) == 0)
 				{
 					free(tmp->args[0]);

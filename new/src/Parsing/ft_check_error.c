@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_check_error.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/07 13:25:25 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../../minishell.h"
 
 int	check_quote(char *inp, char t, int *i)
 {

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_free_array.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:16:12 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/05 14:12:18 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../../minishell.h"
 
 void	ft_free_array(char **arr)
 {

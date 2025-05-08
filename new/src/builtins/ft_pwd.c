@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 17:01:41 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/02 13:52:59 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:42:33 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 
 
-int builtin_pwd(char **args, t_shell *shell)
+int builtin_pwd(char **args, t_shell *shell , t_env *env)
 {
 	(void)args;
 	(void)shell;

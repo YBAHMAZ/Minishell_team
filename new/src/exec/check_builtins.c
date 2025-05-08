@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 20:17:47 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/06 20:18:47 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:46:18 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ char *basename(char *path)
     return path;
 }
 
-int ft_is_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins)
+int ft_is_builtins(t_command *cmd, t_init_builtins *builtins)
 {
     if (!cmd->args || !cmd->args[0])
         return 0;
@@ -39,7 +39,7 @@ int ft_is_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins)
 	return 0;
 }
 
-int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins)
+int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_env *env)
 {
     if (!cmd->args || !cmd->args[0])
         return 0;
@@ -49,7 +49,7 @@ int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins)
 	{
 		if (strcmp(cmd_name, cur->name) == 0)
 		{
-			int status = cur->func(cmd->args, shell);
+			int status = cur->func(cmd->args, shell, env);
 			shell->exit_status = status;
 			return (1);
 		}

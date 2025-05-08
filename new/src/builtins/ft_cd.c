@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 18:24:53 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/02 13:52:15 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:42:48 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,10 +56,10 @@ int check_if(char *str)
 	return 0;
 }
 
-int	builtin_cd(char **args, t_shell *shell)
+int	builtin_cd(char **args, t_shell *shell , t_env *env)
 {
 	char *path;
-	
+
 	//! if i enter just cd 
 	if (args[1] == NULL)
 		path = ft_strdup_cd_(getenv("HOME"));

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../../minishell.h"
 
 
 
@@ -123,37 +123,37 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 
 	
 	//* Builtins Part : export_____________________________________
-	ft_built_export(tmp, env);
+	// ft_built_export(tmp, env);
 
 
 	//*	Builtins Part : unset______________________________________
 
 
 	//?___________________________PRINT____________________________
-	i = 1;
-    while (tmp)
-    {
-        printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
-		j = 0;
-        while (tmp->args[j])
-        {
-            printf("\033[1;32margs[%d]: \033[1;33m[%s]    ", j, tmp->args[j]);
-            j++;
-        }
-		printf("\n");
-        t_redir *r = tmp->redirs;
-        while (r)
-        {
-            printf("\033[1;36mredir: type = %d, file = [%s]\n", r->type, r->file);
-            r = r->next;
-        }
-        tmp = tmp->next;
-		i++;
-    }
+	// i = 1;
+    // while (tmp)
+    // {
+    //     printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
+	// 	j = 0;
+    //     while (tmp->args[j])
+    //     {
+    //         printf("\033[1;32margs[%d]: \033[1;33m[%s]    ", j, tmp->args[j]);
+    //         j++;
+    //     }
+	// 	printf("\n");
+    //     t_redir *r = tmp->redirs;
+    //     while (r)
+    //     {
+    //         printf("\033[1;36mredir: type = %d, file = [%s]\n", r->type, r->file);
+    //         r = r->next;
+    //     }
+    //     tmp = tmp->next;
+	// 	i++;
+    // }
 
 	//*	free and clean everything____________________________________
 	ft_free_array(arr);
-	ft_lstclear_cmd(command_list);
+	// ft_lstclear_cmd(command_list);
 	return (1);
 }
 
@@ -161,53 +161,53 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 
 
 
-int main(int ac, char **av, char **env)
-{
-	t_command	*cmd;
-	char		*inp;
-	t_env		*env_var;
-	char		*upd_inp;
-	int	i;
+// int main(int ac, char **av, char **env)
+// {
+// 	t_command	*cmd;
+// 	char		*inp;
+// 	t_env		*env_var;
+// 	char		*upd_inp;
+// 	int	i;
 
-	env_var = NULL;
-	i = 0;
-	while(env[i])
-	{
-		if (!ft_lstadd_back_env(&env_var, ft_lstnew_env(env[i])))
-			return (ft_lstclear_env(&env_var), 1);	//!______________LEAKS______________
-		i++;
-	}
-	(void)ac;
-	(void)av;
-	cmd = NULL;
-	while (1)
-	{
-		upd_inp = NULL;
-		inp = readline("\033[1;31m MINISHELL \033[1;34m>_  \033[0m");
-		if (!inp)
-			return (ft_lstclear_env(&env_var), 0);
-		if (!inp[0])
-			continue;
-		add_history(inp);
-		if (!ft_check_error(inp))
-			continue;
-		if (!ft_is_token_valid(inp))
-			continue;
-		if (!ft_is_separated(inp))
-		{
-			upd_inp = ft_update_input(inp);
-			if (!upd_inp)
-				continue;
-			printf("\nAfter separated : [%s]\n\n", upd_inp);
-			if (!ft_main_parsing(upd_inp, &cmd, env_var))
-			{
-				free(upd_inp);
-				continue;
-			}
-			free(upd_inp);
-		}
-		if (!upd_inp && !ft_main_parsing(inp, &cmd, env_var))
-			continue;
-	}
-	return(0);
-}
+// 	env_var = NULL;
+// 	i = 0;
+// 	while(env[i])
+// 	{
+// 		if (!ft_lstadd_back_env(&env_var, ft_lstnew_env(env[i])))
+// 			return (ft_lstclear_env(&env_var), 1);	//!______________LEAKS______________
+// 		i++;
+// 	}
+// 	(void)ac;
+// 	(void)av;
+// 	cmd = NULL;
+// 	while (1)
+// 	{
+// 		upd_inp = NULL;
+// 		inp = readline("\033[1;31m MINISHELL \033[1;34m>_  \033[0m");
+// 		if (!inp)
+// 			return (ft_lstclear_env(&env_var), 0);
+// 		if (!inp[0])
+// 			continue;
+// 		add_history(inp);
+// 		if (!ft_check_error(inp))
+// 			continue;
+// 		if (!ft_is_token_valid(inp))
+// 			continue;
+// 		if (!ft_is_separated(inp))
+// 		{
+// 			upd_inp = ft_update_input(inp);
+// 			if (!upd_inp)
+// 				continue;
+// 			printf("\nAfter separated : [%s]\n\n", upd_inp);
+// 			if (!ft_main_parsing(upd_inp, &cmd, env_var))
+// 			{
+// 				free(upd_inp);
+// 				continue;
+// 			}
+// 			free(upd_inp);
+// 		}
+// 		if (!upd_inp && !ft_main_parsing(inp, &cmd, env_var))
+// 			continue;
+// 	}
+// 	return(0);
+// }

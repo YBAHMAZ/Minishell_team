@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_count_expand_len.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/03 11:08:35 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../../minishell.h"
 
 int	single_quote_len(char *var, int *i)
 {

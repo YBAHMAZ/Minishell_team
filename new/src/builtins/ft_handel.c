@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 12:52:42 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/02 13:41:30 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:42:33 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 
 
-int ft_handel(char **args, t_shell *shell)
+int ft_handel(char **args, t_shell *shell , t_env *env)
 {
     int  i = 0;
 

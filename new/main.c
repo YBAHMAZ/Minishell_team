@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:16:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/07 10:46:21 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:47:26 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -279,10 +279,10 @@ int	main(int argc, char **argv, char **envp)
 			continue;
 		}
 
-		update_commands(cmds, &shell);
+		update_commands(cmds, &shell, builtins);
 		// printf("home !\n");
 		// print_command(cmds);
-		execute(&shell, cmds, builtins);
+		execute(&shell, cmds, builtins, env_var);
 		free_command_list(cmds);
 		free(input);
 		// break;

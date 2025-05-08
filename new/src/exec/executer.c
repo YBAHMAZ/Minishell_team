@@ -6,14 +6,14 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 18:13:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/06 20:32:02 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:47:52 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
 
-void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins)
+void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins , t_env *env)
 {
 	t_command *cmd = cmds;
 	int prev_pipe_read = -1;
@@ -21,15 +21,14 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins)
     
 	while (cmd)
 	{
-
-        if (!cmd->next && ft_is_builtins(cmd, shell, builtins))
+        if (!cmd->next && ft_is_builtins(cmd, builtins))
         {
             int saved_stdin = dup(STDIN_FILENO);
             int saved_stdout = dup(STDOUT_FILENO);
 
             handle_redirections(cmd);
 
-            handle_builtins(cmd, shell, builtins);
+            handle_builtins(cmd, shell, builtins, env);
 
             dup2(saved_stdin, STDIN_FILENO);
             dup2(saved_stdout, STDOUT_FILENO);
@@ -67,7 +66,7 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins)
 			// if (handle_builtins(cmd, shell, builtins))
 			// 	exit(shell->exit_status);
 
-
+			
 			execvp(cmd->args[0], cmd->args);
 			perror("execvp");
 			exit(127);

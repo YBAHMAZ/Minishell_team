@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:31:33 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/07 10:54:53 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 16:48:54 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,15 +51,27 @@ typedef struct s_redir
     struct s_redir *next;
 } t_redir;
 
+// typedef struct s_command
+// {
+//     char    **args;
+//     int     fd_in;
+//     int     fd_out;
+//     int     pipe[2];
+//     t_redir *redirs;
+//     struct s_command *next;
+// } t_command;
+
 typedef struct s_command
 {
-    char    **args;
-    int     fd_in;
-    int     fd_out;
-    int     pipe[2];
-    t_redir *redirs;
-    struct s_command *next;
-} t_command;
+	char				**args;
+	int					fd_in;
+	int					fd_out;
+	int					pipe[2];
+	t_redir				*redirs;
+	int					type_spec;
+	char				**str_spec;
+	struct s_command	*next;
+}	t_command;
 
 typedef struct s_shell
 {
@@ -69,13 +81,6 @@ typedef struct s_shell
     pid_t   pid;
     char **path;
 } t_shell;
-
-typedef struct s_init_builtins
-{
-	char *name;
-	int (*func)(char **args, t_shell *shell);
-	struct s_init_builtins *next;
-} t_init_builtins;
 
 typedef struct s_env
 {
@@ -93,6 +98,15 @@ typedef struct s_expand
 	t_env	*env;
 	t_env	*head;
 } t_expand;
+
+typedef struct s_init_builtins
+{
+	char *name;
+	int (*func)(char **args, t_shell *shell , t_env *env);
+	struct s_init_builtins *next;
+} t_init_builtins;
+
+
 
 /*** FUNCTION PROTOTYPES ***/
 /* Main */
@@ -127,17 +141,20 @@ int			ft_valid_cmd(t_command *cmd);
 int			ft_expanding(t_command *cmd, t_env *env);
 char		*ft_replace_it(char *var, t_env *env);
 int			ft_count_expand_len(char *var, t_env *env);
+int			ft_is_digit(char c);
+int			ft_is_alpha(char c);
 int			ft_extract_key_value(char *env, char **key, char **value);
 char 		*ft_readline(const char *prompt);
 
+
 /* Execution */
-void    execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins);
-void	update_commands(t_command *cmds, t_shell *glob);
+void    execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins, t_env *env);
+void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
 void handle_redirections(t_command *cmd);
 char *remove_quotes(char *str);
-void handle_heredoc(char *delimiter);
-int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins);
-int ft_is_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins);
+void handle_heredoc(char *delimiter, char *name_file);
+int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_env *env);
+int ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char *basename(char *path);
 
 
@@ -147,15 +164,16 @@ char	*build_prompt(void);
 
 /* Builtins */
 void ft_init_builtins(t_init_builtins **builtins);
-int	builtin_cd(char **args, t_shell *shell);
-int builtin_echo(char **args, t_shell *shell);
-int builtin_exit(char **args, t_shell *shell);
-int builtin_pwd(char **args, t_shell *shell);
-int ft_handel(char **args, t_shell *shell);
-
+int	builtin_cd(char **args, t_shell *shell , t_env *env);
+int builtin_echo(char **args, t_shell *shell , t_env *env);
+int builtin_exit(char **args, t_shell *shell , t_env *env);
+int builtin_pwd(char **args, t_shell *shell , t_env *env);
+int ft_handel(char **args, t_shell *shell , t_env *env);
+int			ft_built_export(char **args, t_shell *shell , t_env *env);
 
 /* Utils */
 char    **ft_split(char *s, char c);
+char	*ft_itoa(int n);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 
