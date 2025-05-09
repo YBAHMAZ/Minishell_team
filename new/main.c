@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:16:14 by hkhairi           #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/05/09 11:10:19 by hkhairi          ###   ########.fr       */
+=======
+/*   Updated: 2025/05/09 08:55:28 by ybahmaz          ###   ########.fr       */
+>>>>>>> 56a36a2384fb42b6cfac9b3513ce17339ae2f6a4
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -259,7 +263,11 @@ int	main(int argc, char **argv, char **envp)
 			free(input);
 			continue;
 		}
+<<<<<<< HEAD
 		
+=======
+		add_history(input);
+>>>>>>> 56a36a2384fb42b6cfac9b3513ce17339ae2f6a4
 		if (!ft_check_error(input))
 			continue;
 		if (!ft_is_token_valid(input))
@@ -269,9 +277,8 @@ int	main(int argc, char **argv, char **envp)
 			input = ft_update_input(input);
 			if (!input)
 				continue;
-			printf("\nAfter separated : [%s]\n\n", input);
+			//printf("\nAfter separated : [%s]\n\n", input);
 		}
-		add_history(input);
 		// cmds = parse_input(input, &shell);
 
 		if (!ft_main_parsing(input, &cmds, env_var))

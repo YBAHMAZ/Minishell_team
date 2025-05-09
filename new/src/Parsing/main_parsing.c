@@ -81,6 +81,8 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 			return (ft_free_array(arr), ft_free_array(token), ft_lstclear_cmd(command_list), 0);
 		cmd->next = NULL;
 		cmd->redirs = NULL;
+		cmd->str_spec = NULL;
+		cmd->type_spec = 0;
 		cmd->args = malloc(sizeof(char *) * (count_arr(token) + 1));
 		if (!cmd->args)
 			return (ft_free_array(token), ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!	__________LEAKS____________
@@ -189,7 +191,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 // 		if (!inp[0])
 // 			continue;
 // 		add_history(inp);
-// 		if (!ft_check_error(inp))
+ 		//if (!ft_check_error(inp))
 // 			continue;
 // 		if (!ft_is_token_valid(inp))
 // 			continue;
