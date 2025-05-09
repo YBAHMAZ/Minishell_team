@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_print_error.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 11:09:45 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 15:31:32 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 10:32:53 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,12 @@
 
 void	ft_print_error(char c)
 {
-	if (c == 'c')			//!	Maybe delete it
-		write(2, "Command not found\n", 18);
-	else if (c == 's')
+	if (c == 's')
 		write(2, "Syntax Error\n", 13);
+	else if (c == 'v')
+		write(2, "export: Not valid identifier\n", 29);
 }
+
 
 
 void	ft_print_error_command(char c, char *str)

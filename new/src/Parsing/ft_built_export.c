@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_built_export.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 16:53:50 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 10:35:37 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,21 +105,6 @@ int	is_valid(char **args)
 	}
 	return (1);
 }
-
-// int	ft_built_export(t_command *cmd, t_env *env)
-// {
-// 	if (ft_strcmp(cmd->args[0], "export") && !cmd->args[1])
-// 		print_env_var(env);
-// 	else if (ft_strcmp(cmd->args[0], "export"))
-// 	{
-// 		if (!is_valid(cmd->args + 1))
-// 			return (ft_print_error('v'), 0);
-// 		if (!add_variables_in_env(cmd->args + 1, env))
-// 			return (0);
-// 	}
-// 	return (1);
-// }
-
 
 int	ft_built_export(char **args, t_shell *shell , t_env *env)
 {
