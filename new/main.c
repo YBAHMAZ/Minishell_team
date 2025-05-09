@@ -3,17 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:16:14 by hkhairi           #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/05/09 11:10:19 by hkhairi          ###   ########.fr       */
-=======
-/*   Updated: 2025/05/09 08:55:28 by ybahmaz          ###   ########.fr       */
->>>>>>> 56a36a2384fb42b6cfac9b3513ce17339ae2f6a4
+/*   Updated: 2025/05/09 11:45:34 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "./minishell.h"
 
@@ -263,11 +258,7 @@ int	main(int argc, char **argv, char **envp)
 			free(input);
 			continue;
 		}
-<<<<<<< HEAD
-		
-=======
 		add_history(input);
->>>>>>> 56a36a2384fb42b6cfac9b3513ce17339ae2f6a4
 		if (!ft_check_error(input))
 			continue;
 		if (!ft_is_token_valid(input))
@@ -293,9 +284,8 @@ int	main(int argc, char **argv, char **envp)
 		// printf("home !\n");
 		// print_command(cmds);
 		execute(&shell, cmds, builtins, env_var);
-
-
-		
+		free_old_shell(&shell);
+		update_shell(&shell, env_var);
 		free_command_list(cmds);
 		free(input);
 		// break;

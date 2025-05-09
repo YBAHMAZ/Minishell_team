@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 18:13:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/09 10:44:14 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 11:38:54 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins , t_env 
 				exit(shell->exit_status);
 			}
 
-			if (execve(cmd->args[0], cmd->args, NULL) == -1)
+			if (execve(cmd->args[0], cmd->args, shell->env) == -1)
 			{
 				if (false)
 					ft_print_error_command('b', cmd->args[0]);

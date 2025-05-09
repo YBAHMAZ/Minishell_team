@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:31:33 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/09 11:09:56 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 11:42:15 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -178,7 +178,8 @@ char	*ft_itoa(int n);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 
-
+void free_old_shell(t_shell *shell);
+void update_shell(t_shell *shell, t_env *env);
 
 /* Signals */
 

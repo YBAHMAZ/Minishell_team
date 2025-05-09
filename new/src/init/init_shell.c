@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 16:22:17 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/09 11:09:32 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 11:41:49 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,27 +73,95 @@
 // }
 
 
-// char **str_envp(t_env *env)
-// {
-//     t_env *tmp = env;
-//     t_env *head = env;
-//     int i = 0;
-//     while (tmp)
-//     {
-//         i++;
-//         tmp = tmp->next;
-//     }
-//     char **str = malloc();    
+char **str_envp(t_env *env)
+{
+    t_env *tmp = env;
+    t_env *head = env;
+    char *str_tmp;
+    int i = 0;
+    while (tmp)
+    {
+        i++;
+        tmp = tmp->next;
+    }
+    char **str = (char **)malloc((i + 1) * sizeof(char *));    
+    if (!str)
+        NULL;
+    i = 0;
+    while (head)
+    {
+        str_tmp = ft_strjoin(head->key, "=");
+        str[i] = ft_strjoin(str_tmp ,head->value);
+        free(str_tmp);
+        i++;
+        head = head->next;
+    }
+    str[i] = NULL;
+    return str;
+}
+
+char *ft_getenv(t_env *env, char *str)
+{
+    t_env *tmp = env;
 
     
-// }
+    while (tmp)
+    {
+        if(ft_strcmp(tmp->key, str))
+            return tmp->value;
+        tmp = tmp->next;
+    }
+    return NULL;
+}
 
 
 void init_shell(t_shell *shell, t_env *env)
 {
-    // shell->env = env;
+    shell->env = str_envp(env);
     shell->exit_status = 0;
     shell->heredoc_fd = -1;
     shell->pid = -1;
-    shell->path = ft_split(getenv("PATH"), ':');
+    char *path_value = ft_getenv(env, "PATH");
+    if (path_value)
+    {
+        shell->path = ft_split(path_value, ':');
+    }
+    else
+    {
+        printf("{{PATH not found}}\n");
+        shell->path = NULL;
+    }
+}
+
+void free_old_shell(t_shell *shell)
+{
+    int i = 0;
+    while (shell->env[i])
+    {
+        free(shell->env[i]);
+        i++;
+    }
+    free(shell->env);
+    i = 0;
+    while (shell->path[i])
+    {
+        free(shell->path[i]);
+        i++;
+    }
+    free(shell->path);
+}
+
+void update_shell(t_shell *shell, t_env *env)
+{
+    shell->env = str_envp(env);
+    char *path_value = ft_getenv(env, "PATH");
+    if (path_value)
+    {
+        shell->path = ft_split(path_value, ':');
+    }
+    else
+    {
+        printf("{{PATH not found}}\n");
+        shell->path = NULL;
+    }
 }
