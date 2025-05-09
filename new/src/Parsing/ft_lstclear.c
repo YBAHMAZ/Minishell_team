@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstclear.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:25:01 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 15:24:48 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ void	ft_lstclear_cmd(t_command **lst)
 	{
 		ft_free_array(tmp->args);
 		ft_lstclear_redirs(&tmp->redirs);
+		if (tmp->str_spec)
+			ft_free_array(tmp->str_spec);
 		tmp = (*lst)->next;
 		free(*lst);
 		*lst = tmp;

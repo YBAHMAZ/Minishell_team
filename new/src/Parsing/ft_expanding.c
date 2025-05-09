@@ -44,13 +44,6 @@ int	ft_check_env_var(t_command *cmd, char **str, t_env *env)
 			cmd->str_spec = ft_split(*str, ' ');
 			if (!cmd->str_spec)
 				return (0);	//!_______________LEAKS______________
-			i = 0;
-			while (cmd->str_spec[i])
-			{
-				printf("tsr_spec[%d]: %s\n", i, cmd->str_spec[i]);
-				i++;
-			}
-			printf("type_spec = %d\n", cmd->type_spec);
 		}
 	}
 	return (1);
