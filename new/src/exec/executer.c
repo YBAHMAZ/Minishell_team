@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 18:13:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/08 16:47:52 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 10:44:14 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,21 +21,22 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins , t_env 
     
 	while (cmd)
 	{
-        if (!cmd->next && ft_is_builtins(cmd, builtins))
+		// printf("-{%s}\n", cmd->args[0]);
+		if (!cmd->next && ft_is_builtins(cmd, builtins))
         {
-            int saved_stdin = dup(STDIN_FILENO);
+			int saved_stdin = dup(STDIN_FILENO);
             int saved_stdout = dup(STDOUT_FILENO);
-
+			
             handle_redirections(cmd);
-
+			
             handle_builtins(cmd, shell, builtins, env);
-
+			
             dup2(saved_stdin, STDIN_FILENO);
             dup2(saved_stdout, STDOUT_FILENO);
-
+			
             close(saved_stdin);
             close(saved_stdout);
-
+			
             cmd = cmd->next;
             continue;
         }
@@ -63,12 +64,19 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins , t_env 
 
 			handle_redirections(cmd);
 
-			// if (handle_builtins(cmd, shell, builtins))
-			// 	exit(shell->exit_status);
+			if (ft_is_builtins(cmd, builtins))
+			{
+				handle_builtins(cmd, shell, builtins, env);
+				exit(shell->exit_status);
+			}
 
-			
-			execvp(cmd->args[0], cmd->args);
-			perror("execvp");
+			if (execve(cmd->args[0], cmd->args, NULL) == -1)
+			{
+				if (false)
+					ft_print_error_command('b', cmd->args[0]);
+				else
+					ft_print_error_command('c', cmd->args[0]);
+			}
 			exit(127);
 		}
 		else if (pid > 0)

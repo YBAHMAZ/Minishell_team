@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:16:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/08 16:47:26 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 11:10:19 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -223,27 +223,27 @@ int	main(int argc, char **argv, char **envp)
 	// 	i++;
 	// }
 	
-	init_shell(&shell, envp);
 	// t_env *tmp = shell.env;
 	// while (tmp)
 	// {
-	// 	printf("key: %s, value: %s\n", tmp->key, tmp->value);
-	// 	tmp = tmp->next;
-	// }
-
-	// filling linked list (env variable)
+		// 	printf("key: %s, value: %s\n", tmp->key, tmp->value);
+		// 	tmp = tmp->next;
+		// }
+		
+		// filling linked list (env variable)
 	t_env		*env_var;
 	int	i;
-
+	
 	env_var = NULL;
 	i = 0;
 	while(envp[i])
 	{
 		if (!ft_lstadd_back_env(&env_var, ft_lstnew_env(envp[i])))
-			return (ft_lstclear_env(&env_var), 1);	//!______________LEAKS______________
+			return (ft_lstclear_env(&env_var), 1);
 		i++;
 	}
-
+		
+	init_shell(&shell, env_var);
 	ft_init_builtins(&builtins);
 
 	while (1)
@@ -259,6 +259,7 @@ int	main(int argc, char **argv, char **envp)
 			free(input);
 			continue;
 		}
+		
 		if (!ft_check_error(input))
 			continue;
 		if (!ft_is_token_valid(input))
@@ -280,9 +281,14 @@ int	main(int argc, char **argv, char **envp)
 		}
 
 		update_commands(cmds, &shell, builtins);
+		
+		
 		// printf("home !\n");
 		// print_command(cmds);
 		execute(&shell, cmds, builtins, env_var);
+
+
+		
 		free_command_list(cmds);
 		free(input);
 		// break;

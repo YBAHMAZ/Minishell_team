@@ -1,0 +1,11 @@
+Makefile
+README.md
+file.txt
+hamza
+main.c
+main.o
+minishell
+minishell.h
+src
+test
+tmp

@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:31:33 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/08 16:48:54 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 11:09:56 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,9 +110,10 @@ typedef struct s_init_builtins
 
 /*** FUNCTION PROTOTYPES ***/
 /* Main */
-void    init_shell(t_shell *shell, char **env);
+void    init_shell(t_shell *shell, t_env *env);
 void    cleanup_shell(t_shell *shell);
 
+void	ft_print_error_command(char c, char *str);
 /* Parser */
 int			ft_main_parsing(char *inp, t_command **command_list, t_env *env);
 int			ft_check_error(char	*inp);
@@ -190,6 +191,6 @@ void free_shell(t_shell *shell);
 void free_builtins(t_init_builtins *builtins);
 
 
-# include "src/init/init.h"
+// # include "src/init/init.h"
 
 #endif

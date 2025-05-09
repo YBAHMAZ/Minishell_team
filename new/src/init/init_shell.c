@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 16:22:17 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/08 16:49:55 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/09 11:09:32 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,23 @@
 // }
 
 
+// char **str_envp(t_env *env)
+// {
+//     t_env *tmp = env;
+//     t_env *head = env;
+//     int i = 0;
+//     while (tmp)
+//     {
+//         i++;
+//         tmp = tmp->next;
+//     }
+//     char **str = malloc();    
 
-void init_shell(t_shell *shell, char **env)
+    
+// }
+
+
+void init_shell(t_shell *shell, t_env *env)
 {
     // shell->env = env;
     shell->exit_status = 0;

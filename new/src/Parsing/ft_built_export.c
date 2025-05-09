@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 16:53:50 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 18:30:04 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,9 @@ int	is_valid(char **args)
 int	ft_built_export(char **args, t_shell *shell , t_env *env)
 {
 	if (ft_strcmp(args[0], "export") && !args[1])
+	{
 		print_env_var(env);
+	}
 	else if (ft_strcmp(args[0], "export"))
 	{
 		if (!is_valid(args + 1))
