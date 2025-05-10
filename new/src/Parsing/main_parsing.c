@@ -83,6 +83,8 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_env *env)
 		cmd->redirs = NULL;
 		cmd->str_spec = NULL;
 		cmd->type_spec = 0;
+		cmd->fd_in = STDIN_FILENO;
+		cmd->fd_out = STDOUT_FILENO;
 		cmd->args = malloc(sizeof(char *) * (count_arr(token) + 1));
 		if (!cmd->args)
 			return (ft_free_array(token), ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!	__________LEAKS____________
