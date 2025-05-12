@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_check_error.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/11 20:52:42 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/12 09:30:21 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	ft_is_token_valid(char *inp)
 	i = 0;
 	while (inp[i])
 	{
-		if (inp[i] =='\"' || inp[i] == '\'')
+		if (inp[i] == '\"' || inp[i] == '\'')
 		{
 			q = inp[i++];
 			while (inp[i] && inp[i] != q)
@@ -91,7 +91,7 @@ int	ft_is_token_valid(char *inp)
 			while (inp[i] && inp[i] == ' ' && inp[i] != '>' && inp[i] != '<' && inp[i] != '|')
 				i++;
 			if (!inp[i] || inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
-				return (printf("hi\n"), ft_print_error('s') ,0);
+				return (ft_print_error('s') ,0);
 		}
 		else
 			i++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_is_separated.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/12 09:20:35 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,18 +86,19 @@ char	*ft_update_input(char *inp)
 
 int	ft_is_separated(char *inp)
 {
-	int	i;
+	int		i;
+	char	q;
 
 	i = 0;
 	while (inp[i])
 	{
 		if (inp[i] == '\"' || inp[i] == '\'')
 		{
-			i++;
-			while (inp[i] && inp[i] != '\"' && inp[i] != '\'')
+			q = inp[i++];
+			while (inp[i] && inp[i] != q)
 				i++;
 		}
-		if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
+		else if ((inp[i] == '>' && inp[i + 1] == '>') || (inp[i] == '<' && inp[i + 1] == '<'))
 		{
 			if ((i > 0 && inp[i - 1] != ' ') || inp[i + 2] != ' ')
 				return (0);
@@ -108,7 +109,8 @@ int	ft_is_separated(char *inp)
 			if ((i > 0 && inp[i - 1] != ' ') || inp[i + 1] != ' ')
 				return (0);
 		}
-		i++;
+		if (inp[i] == '\"' || inp[i] == '\'' || inp[i])
+			i++;
 	}
 	return (1);
 }
