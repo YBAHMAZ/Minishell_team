@@ -1,0 +1,199 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/11 19:31:33 by hkhairi           #+#    #+#             */
+/*   Updated: 2025/05/09 16:59:22 by ybahmaz          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
+/*** LIBRARIES ***/
+# include <stdio.h>
+# include <unistd.h>
+# include <stdlib.h>
+# include <fcntl.h>
+# include <sys/wait.h>
+# include <sys/stat.h>
+# include <signal.h>
+# include <dirent.h>
+# include <string.h>
+# include <errno.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+# include <stdbool.h>
+
+/*** DEFINES ***/
+# define STDIN 0
+# define STDOUT 1
+# define STDERR 2
+
+/*** ENUMS ***/
+typedef enum e_redir_type
+{
+    REDIR_IN,
+    REDIR_OUT,
+    REDIR_APPEND,
+    REDIR_HEREDOC
+}   t_redir_type;
+
+/*** STRUCTURES ***/
+typedef struct s_redir
+{
+    char            *file;
+    t_redir_type    type;
+    struct s_redir *next;
+} t_redir;
+
+// typedef struct s_command
+// {
+//     char    **args;
+//     int     fd_in;
+//     int     fd_out;
+//     int     pipe[2];
+//     t_redir *redirs;
+//     struct s_command *next;
+// } t_command;
+
+typedef struct s_command
+{
+	char				**args;
+	int					fd_in;
+	int					fd_out;
+	int					pipe[2];
+	t_redir				*redirs;
+	int					type_spec;
+	char				**str_spec;
+	struct s_command	*next;
+}	t_command;
+
+typedef struct s_shell
+{
+    char    **env;
+    int     exit_status;
+    int     heredoc_fd;
+    pid_t   pid;
+    char **path;
+} t_shell;
+
+typedef struct s_env
+{
+	char			*key;
+	char			*value;
+	struct s_env	*back;
+	struct s_env	*next;
+}	t_env;
+
+typedef struct s_expand
+{
+	int		k;
+	int		i;
+	char	*new;
+	t_env	*env;
+	t_env	*head;
+} t_expand;
+
+typedef struct s_init_builtins
+{
+	char *name;
+	int (*func)(char **args, t_shell *shell , t_expand *exp);
+	struct s_init_builtins *next;
+} t_init_builtins;
+
+
+
+/*** FUNCTION PROTOTYPES ***/
+/* Main */
+void    init_shell(t_shell *shell, t_env *env);
+int		init_expand(char **env, t_expand *exp);
+void    cleanup_shell(t_shell *shell);
+
+void	ft_print_error_command(char c, char *str);
+/* Parser */
+int			ft_main_parsing(char *inp, t_command **command_list, t_expand *exp);
+int			ft_check_error(char	*inp);
+int			ft_strstr(char *haystack, char *needle);
+int			ft_strcmp(char *s1, char *s2);
+int			ft_strncmp(char *s1, char *s2, int len);
+char		*ft_strdup(char *str);
+char		*ft_strndup(char *str, int n);
+int			ft_strlen(char *str);
+// char		**ft_split(char *s, char c);
+char		*ft_strjoin(char *s1, char *s2);
+int			ft_lstadd_back_command(t_command **lst, t_command *new);
+int			ft_lstadd_back_redir(t_redir **lst, t_redir *new);
+int			ft_lstadd_back_env(t_env **lst, t_env *new);
+t_command	*ft_lstnew_command(char **args);
+t_redir		*ft_lstnew_redir(char *file, t_redir_type type);
+t_env		*ft_lstnew_env(char *env);
+void		ft_lstclear_cmd(t_command **lst);
+void		ft_lstclear_env(t_env **lst);
+void		ft_print_error(char c);
+void		ft_free_array(char **arr);
+int			ft_is_separated(char *inp);
+char		*ft_update_input(char *inp);
+int			ft_is_token_valid(char *inp);
+int			ft_valid_cmd(t_command *cmd);
+int			ft_expanding(t_command *cmd, t_expand *exp);
+char		*ft_replace_it(char *var, t_expand *exp);
+int			ft_count_expand_len(char *var, t_env *env);
+int			ft_is_digit(char c);
+int			ft_is_alpha(char c);
+int			ft_extract_key_value(char *env, char **key, char **value);
+char 		*ft_readline(const char *prompt);
+
+
+/* Execution */
+void    execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins, t_expand *exp);
+void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
+void handle_redirections(t_command *cmd);
+char *remove_quotes(char *str);
+void handle_heredoc(char *delimiter, char *name_file);
+int handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
+int ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
+char *basename(char *path);
+
+
+/* build prompt*/
+char	*build_prompt(void);
+
+
+/* Builtins */
+void ft_init_builtins(t_init_builtins **builtins);
+int	builtin_cd(char **args, t_shell *shell , t_expand *exp);
+int builtin_echo(char **args, t_shell *shell , t_expand *exp);
+int builtin_exit(char **args, t_shell *shell , t_expand *exp);
+int builtin_pwd(char **args, t_shell *shell , t_expand *exp);
+int ft_handel(char **args, t_shell *shell , t_expand *exp);
+int			ft_built_export(char **args, t_shell *shell , t_expand *exp);
+int	ft_built_unset(char **args, t_shell *shell , t_env **env);
+
+/* Utils */
+char    **ft_split(char *s, char c);
+char	*ft_itoa(int n);
+// char    *ft_strjoin(char *s1, char *s2);
+// int     ft_strlen(char *str);
+
+void free_old_shell(t_shell *shell);
+void update_shell(t_shell *shell, t_env *env);
+
+/* Signals */
+
+
+
+// free 
+void free_redirs(t_redir *redir);
+void free_command_list(t_command *cmd);
+void free_shell(t_shell *shell);
+void free_builtins(t_init_builtins *builtins);
+
+
+// # include "src/init/init.h"
+
+#endif
