@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_replace_it.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/10 09:46:59 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,15 @@ void	ft_get_env_value(t_expand *exp, char *var)
 		{
 			l = 0;
 			while (exp->env->value[l])
-				exp->new[exp->k++] = exp->env->value[l++];
+			{
+				if (exp->env->value[l] == '\"')
+					exp->new[exp->k++] = 14;
+				else if (exp->env->value[l] == '\'')
+					exp->new[exp->k++] = 15;
+				else
+					exp->new[exp->k++] = exp->env->value[l];
+				l++;
+			}
 			break ;
 		}
 		exp->env = exp->env->next;

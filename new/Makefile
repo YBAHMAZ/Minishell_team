@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+         #
+#    By: ybahmaz <ybahmaz@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/11 19:19:02 by hkhairi           #+#    #+#              #
-#    Updated: 2025/05/08 16:24:40 by hkhairi          ###   ########.fr        #
+#    Updated: 2025/05/11 20:01:14 by ybahmaz          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -68,7 +68,7 @@ EXEC = minishell
 all: $(EXEC)
 
 $(EXEC): $(OBJ) 
-	$(CC) $(CFLAGS) -lreadline $(OBJ) -o $(EXEC)
+	$(CC) $(CFLAGS) $(OBJ) -o $(EXEC) -lreadline
 
 %.o: %.c $(HEADER_FILE)
 	$(CC) $(CFLAGS) -c $< -o $@

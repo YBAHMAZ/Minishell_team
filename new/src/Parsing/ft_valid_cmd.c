@@ -12,7 +12,6 @@
 
 #include "../../minishell.h"
 
-
 int	ft_cmd_len(char *str)
 {
 	int		i;
@@ -47,7 +46,7 @@ int	is_contain_quote(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] == '\"' || str[i] == '\'')
+		if (str[i] == '\"' || str[i] == '\'' || str[i] == 14 || str[i] == 15)
 			return (1);
 		i++;
 	}
@@ -76,7 +75,14 @@ char	*ft_update_args(char *str)
 				new[j++] = str[i++];
 		}
 		else
-			new[j++] = str[i];
+		{
+			if (str[i] == 14)
+				new[j++] = '\"';
+			else if (str[i] == 15)
+				new[j++] = '\'';
+			else
+				new[j++] = str[i];
+		}
 		i++;
 	}
 	return (new[j] = '\0', free(str), new);
@@ -86,7 +92,7 @@ int	ft_valid_cmd(t_command *cmd)
 {
 	int		i;
 	t_redir	*redir;
-	
+
 	redir = NULL;
 	while (cmd)
 	{
@@ -97,7 +103,7 @@ int	ft_valid_cmd(t_command *cmd)
 			{
 				cmd->args[i] = ft_update_args(cmd->args[i]);
 				if (!cmd->args[i])
-					return (0);	//!____________LEAKS_____________
+					return (0);
 			}
 			i++;
 		}
@@ -108,7 +114,7 @@ int	ft_valid_cmd(t_command *cmd)
 			{
 				redir->file = ft_update_args(redir->file);
 				if (!redir->file)
-					return (0);	//!____________LEAKS_____________
+					return (0);
 			}
 			redir = redir->next;
 		}

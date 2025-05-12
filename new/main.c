@@ -261,14 +261,14 @@ int	main(int argc, char **argv, char **envp)
 		add_history(input);
 		if (!ft_check_error(input))
 			continue;
-		if (!ft_is_token_valid(input))
-			continue;
+		// if (!ft_is_token_valid(input))
+		// 	continue;
 		if (!ft_is_separated(input))
 		{
 			input = ft_update_input(input);
 			if (!input)
 				continue;
-			//printf("\nAfter separated : [%s]\n\n", input);
+			printf("\nAfter separated : [%s]\n\n", input);
 		}
 		// cmds = parse_input(input, &shell);
 
