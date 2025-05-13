@@ -32,9 +32,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp)
 
 	if (ft_is_env_var(*str))
 	{
-		printf("before = %s\n", *str);
 		*str = ft_replace_it(*str, exp);
-		printf("after = %s\n", *str);
 		if (!*str)
 			return (0);
 		i = 0;
@@ -47,6 +45,8 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp)
 			if (!cmd->str_spec)
 				return (0);	//!_______________LEAKS______________
 		}
+		exp->k = 0;
+		exp->i = 0;
 	}
 	return (1);
 }

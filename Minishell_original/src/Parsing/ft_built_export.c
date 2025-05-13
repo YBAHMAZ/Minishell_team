@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/12 15:47:33 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/13 08:22:53 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int	is_valid(char *args)
 	int	i;
 
 	i = 0;
-	if (ft_is_digit(args[0]))
+	if (ft_is_digit(args[0]) || args[0] == '+' || args[0] == '=')
 		return (0);
 	while (args[i] && args[i] != '=')
 	{

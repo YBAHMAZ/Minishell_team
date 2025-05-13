@@ -38,7 +38,6 @@ void handle_heredoc(char *delimiter, char *name_file)
 		}
 		write(fd, line, strlen(line));
 		write(fd, "\n", 1);
-        add_history(line);
 		free(line);
 	}
 	close(fd);

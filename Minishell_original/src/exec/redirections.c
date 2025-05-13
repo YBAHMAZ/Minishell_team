@@ -44,7 +44,7 @@ void handle_redirections(t_command *cmd)
         else if (redir->type == REDIR_HEREDOC) // <<
         {
             str_1 = ft_itoa(i);
-            str_2 = ft_strjoin("/home/hkhairi/Desktop/Minishell_team/new/tmp/heredoc_tmp", str_1);
+            str_2 = ft_strjoin("/home/ybahmaz/MINI/Minishell_original/tmp/heredoc_tmp", str_1);
             handle_heredoc(redir->file, str_2);
             fd = open(str_2, O_RDONLY);
             printf("file : %s\n", redir->file);

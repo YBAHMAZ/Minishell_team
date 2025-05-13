@@ -237,7 +237,6 @@ int	main(int argc, char **argv, char **envp)
 		return (0);
 	if (!init_expand(envp, exp))
 		return (0);
-	printf("look = [%s]\n", exp->env->value);
 	init_shell(&shell, exp->env);
 	ft_init_builtins(&builtins);
 	while (1)
@@ -263,7 +262,7 @@ int	main(int argc, char **argv, char **envp)
 			input = ft_update_input(input);
 			if (!input)
 				continue;
-			printf("\nAfter separated : [%s]\n\n", input);
+			//printf("\nAfter separated : [%s]\n\n", input);
 		}
 		// cmds = parse_input(input, &shell);
 

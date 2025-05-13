@@ -131,7 +131,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_expand *exp)
 
 
 	//*	Builtins Part : unset______________________________________
-	ft_built_unset(tmp->args, NULL, &exp->env);
+	//ft_built_unset(tmp->args, NULL, &exp->env);
 
 	//?___________________________PRINT____________________________
 	// i = 1;

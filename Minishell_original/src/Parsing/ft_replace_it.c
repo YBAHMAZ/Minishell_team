@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/12 17:59:16 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/13 11:14:19 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,34 +25,33 @@ void	ft_get_env_value(t_expand *exp, char *var)
 {
 	int	j;
 	int	l;
+	t_env *tmp;
 
 	exp->i++;
 	j = 0;
 	while (var[exp->i + j]
 		&& (ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
 		j++;
-	while (exp->env)
+	tmp = exp->env;
+	while (tmp)
 	{
-		if (ft_strncmp(var + exp->i, exp->env->key, j))
+		if (ft_strncmp(var + exp->i, tmp->key, j))
 		{
 			l = 0;
-			while (exp->env->value[l])
+			while (tmp->value[l])
 			{
-				if (exp->env->value[l] == '\"')
+				if (tmp->value[l] == '\"')
 					exp->new[exp->k++] = 14;
-				else if (exp->env->value[l] == '\'')
+				else if (tmp->value[l] == '\'')
 					exp->new[exp->k++] = 15;
 				else
-					exp->new[exp->k++] = exp->env->value[l];
+					exp->new[exp->k++] = tmp->value[l];
 				l++;
 			}
 			break ;
 		}
-		exp->env = exp->env->next;
+		tmp = tmp->next;
 	}
-	printf("1- env->key = %s\nenv->value = %s\n", exp->env->key, exp->env->value);
-	exp->env = exp->head;
-	printf("2- env->key = %s\nenv->value = %s\n", exp->env->key, exp->env->value);
 	exp->i += j;
 }
 
@@ -92,7 +91,6 @@ char	*ft_replace_it(char *var, t_expand *exp)
 	exp->new = malloc(ft_count_expand_len(var, exp->env) + 1);
 	if (!exp->new)
 		return (NULL);
-	exp->head = exp->env;
 	while (var[exp->i])
 	{
 		if ((var[exp->i] == '$' && var[exp->i + 1] == '\"')

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/12 18:10:23 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/13 10:34:06 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ int	init_expand(char **env, t_expand *exp)
 
 	exp->i = 0;
 	exp->k = 0;
-	exp->head = NULL;
 	j = 0;
+	exp->env = NULL;
 	while (env[j])
 	{
 		if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(env[j])))
