@@ -12,25 +12,36 @@
 
 #include "../../minishell.h"
 
-int	ft_is_env_var(char *var)
+int	ft_is_env_var(char *var, t_command *cmd, int n)
 {
 	int	i;
 
 	i = 0;
+	//printf("var : %s\tn : %d\n", var, n);
 	while (var[i])
 	{
 		if (var[i] == '$')
+		{
+			if (n == 1)
+			{
+				if (!is_contain_quote(var))
+					return (0);
+				return (1);
+			}
+			else if ((cmd->redirs && cmd->redirs->type == REDIR_HEREDOC))
+				return (0);
 			return (1);
+		}
 		i++;
 	}
 	return (0);
 }
 
-int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp)
+int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 {
 	int	i;
 
-	if (ft_is_env_var(*str))
+	if (ft_is_env_var(*str, cmd, n))
 	{
 		*str = ft_replace_it(*str, exp);
 		if (!*str)
@@ -38,7 +49,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp)
 		i = 0;
 		while ((*str)[i] && (*str)[i] != ' ')
 			i++;
-		if ((*str)[i] == ' ')
+		if (cmd && (*str)[i] == ' ')
 		{
 			cmd->type_spec = 1;
 			cmd->str_spec = ft_split(*str, ' ');
@@ -51,7 +62,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp)
 	return (1);
 }
 
-int	ft_expanding(t_command *cmd, t_expand *exp)
+int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 {
 	int		i;
 	t_redir	*redir;
@@ -59,21 +70,23 @@ int	ft_expanding(t_command *cmd, t_expand *exp)
 	redir = NULL;
 	while (cmd)
 	{
-		i = 0;
-		while (cmd->args[i])
+		i = -1;
+		while (cmd->args[++i])
 		{
-			if (!ft_check_env_var(cmd, &cmd->args[i], exp))
+			if (!ft_check_env_var(cmd, &cmd->args[i], exp, n))
 				return (0);
-			i++;
 		}
 		redir = cmd->redirs;
 		while (redir)
 		{
-			if (!ft_check_env_var(cmd, &redir->file, exp))
+			if (!ft_check_env_var(cmd, &redir->file, exp, n))
 				return (0);
 			redir = redir->next;
 		}
 		cmd = cmd->next;
 	}
+	if (heredoc)
+		if (!ft_check_env_var(NULL, heredoc, exp, n))
+			return (0);
 	return (1);
 }

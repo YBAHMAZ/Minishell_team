@@ -139,21 +139,22 @@ int			ft_is_separated(char *inp);
 char		*ft_update_input(char *inp);
 int			ft_is_token_valid(char *inp);
 int			ft_valid_cmd(t_command *cmd);
-int			ft_expanding(t_command *cmd, t_expand *exp);
+int			ft_expanding(t_command *cmd, t_expand *exp, int n, char **heredoc);
 char		*ft_replace_it(char *var, t_expand *exp);
 int			ft_count_expand_len(char *var, t_env *env);
 int			ft_is_digit(char c);
 int			ft_is_alpha(char c);
 int			ft_extract_key_value(char *env, char **key, char **value);
 char 		*ft_readline(const char *prompt);
+int			is_contain_quote(char *str);
 
 
 /* Execution */
 void	execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
-void	handle_redirections(t_command *cmd);
+void	handle_redirections(t_command *cmd, t_expand *exp);
 char	*remove_quotes(char *str);
-void	handle_heredoc(char *delimiter, char *name_file);
+void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
 int		handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);

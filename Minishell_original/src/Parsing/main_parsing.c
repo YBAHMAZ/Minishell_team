@@ -116,7 +116,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_expand *exp)
 	tmp = *command_list;
 
 	//*	Expending Part________________________________________
-	if (!ft_expanding(*command_list, exp))
+	if (!ft_expanding(*command_list, exp, 0, NULL))
 		return (ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!_____________LEAKS___________________
 
 

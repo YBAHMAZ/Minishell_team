@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-void handle_heredoc(char *delimiter, char *name_file)
+void handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp)
 {
 	// int fd = open("/home/hkhairi/Desktop/new/tmp/.heredoc_tmp", O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	int fd = open(name_file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
@@ -36,6 +36,8 @@ void handle_heredoc(char *delimiter, char *name_file)
 			free(line);
 			break;
 		}
+		if (!ft_expanding(NULL, exp, 1, &line))
+			break ;	//!________LEAK_________
 		write(fd, line, strlen(line));
 		write(fd, "\n", 1);
 		free(line);

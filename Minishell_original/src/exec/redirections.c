@@ -27,7 +27,7 @@ char *remove_quotes(char *str)
     return str;
 }
 
-void handle_redirections(t_command *cmd)
+void handle_redirections(t_command *cmd, t_expand *exp)
 {
     t_redir *redir = cmd->redirs;
     int i = 0;
@@ -36,26 +36,26 @@ void handle_redirections(t_command *cmd)
     
     while (redir)
     {
-        char *filename = remove_quotes(strdup(redir->file));
+        //char *filename = remove_quotes(strdup(redir->file));
         
         int fd;
         if (redir->type == REDIR_IN) // <
-            fd = open(filename, O_RDONLY);
+            fd = open(redir->file, O_RDONLY);
         else if (redir->type == REDIR_HEREDOC) // <<
         {
             str_1 = ft_itoa(i);
             str_2 = ft_strjoin("/home/ybahmaz/MINI/Minishell_original/tmp/heredoc_tmp", str_1);
-            handle_heredoc(redir->file, str_2);
+            handle_heredoc(redir->file, str_2, cmd, exp);
             fd = open(str_2, O_RDONLY);
-            printf("file : %s\n", redir->file);
+            //printf("file : %s\n", redir->file);
             free(str_1);
             free(str_2);
             i++;
         }
         else if (redir->type == REDIR_OUT) // >
-            fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+            fd = open(redir->file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
         else if (redir->type == REDIR_APPEND) // >>
-            fd = open(filename, O_WRONLY | O_CREAT | O_APPEND, 0644);
+            fd = open(redir->file, O_WRONLY | O_CREAT | O_APPEND, 0644);
         else
             fd = -1;
 
@@ -80,7 +80,7 @@ void handle_redirections(t_command *cmd)
             dup2(fd, STDOUT_FILENO);
         }
         
-        free(filename);
+        //free(filename);
         redir = redir->next;
     }
 }

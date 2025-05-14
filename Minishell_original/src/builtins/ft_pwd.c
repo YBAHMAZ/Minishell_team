@@ -19,9 +19,10 @@ int builtin_pwd(char **args, t_shell *shell , t_expand *exp)
 	(void)args;
 	(void)shell;
 	(void)exp;
-	char cwd[PATH_MAX];
-	if (getcwd(cwd, sizeof(cwd)))
-		printf("path is : %s\n", cwd);
+	char *str;
+	str = getcwd(0, 0);
+	if (str)
+		printf("path is : %s\n", str);
 	else
 	{
 		perror("pwd");

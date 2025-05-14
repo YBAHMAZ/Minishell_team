@@ -27,7 +27,7 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins , t_expa
 			int saved_stdin = dup(STDIN_FILENO);
             int saved_stdout = dup(STDOUT_FILENO);
 			
-            handle_redirections(cmd);
+            handle_redirections(cmd, exp);
 			
             handle_builtins(cmd, shell, builtins, exp);
 			
@@ -62,7 +62,7 @@ void execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins , t_expa
 				close(cmd->pipe[1]);
 			}
 
-			handle_redirections(cmd);
+			handle_redirections(cmd, exp);
 
 			if (ft_is_builtins(cmd, builtins))
 			{
