@@ -11,3 +11,17 @@
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
+int builtin_env(char **args, t_shell *shell , t_expand *exp)
+{
+    if (!exp->env)
+        return (127);
+    t_env *tmp = exp->env;
+    while (tmp)
+    {
+        printf("%s=%s\n", tmp->key, tmp->value);
+        tmp = tmp->next;
+    }
+    return 0;
+}
+

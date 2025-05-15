@@ -21,20 +21,31 @@ void	ft_print_error(char c)
 }
 
 
+char *ft_check_error_execve(char *str)
+{
+	if (ft_strchr(str, '/'))
+		return "No such file or directory";
+	else
+		return "command not found";
+}
 
-void	ft_print_error_command(char c, char *str)
+
+void	ft_print_error_command(char c, char *str, char *str2)
 {
 	if (c == 'c')
 	{
+		write(2, "minishell: ", ft_strlen("minishell: "));
 		write(2, str, ft_strlen(str));
 		write(2, ": ", 2);
-		perror(NULL);
+		write(2, str2, ft_strlen(str2));
+		write(2, "\n", 2);
 	}
 	if (c == 'b')
 	{
 		write(2, str, ft_strlen(str));
 		write(2, ": ", 2);
-		perror(NULL);
+		write(2, str, ft_strlen(str2));
+		write(2, "\n", 1);
 	}
 }
 

@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 20:19:35 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/08 16:29:16 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/12 23:42:21 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,34 +39,82 @@ char	*ft_strjoin_update_commands(char *s1, char *s2)
 	return (new);
 }
 
-void	update_commands(t_command *cmds, t_shell *glob ,t_init_builtins *builtins)
+int	ft_check_access(const char *full_path)
 {
-	t_command *tmp = cmds;
-	char *full_path = NULL;
-	int i = 0;
+	return (access(full_path, X_OK) == 0);
+}
 
+char	*get_valid_command_path(char **paths, char *cmd)
+{
+	char	*full_path;
+	int		i;
+
+	i = 0;
+	while (paths && paths[i])
+	{
+		full_path = ft_strjoin_update_commands(paths[i], cmd);
+		if (ft_check_access(full_path))
+			return (full_path);
+		free(full_path);
+		i++;
+	}
+	return (cmd);
+}
+
+void	update_commands(t_command *cmds, t_shell *glob,
+		t_init_builtins *builtins)
+{
+	t_command	*tmp;
+	char		*full_path;
+	char *tmp_str;
+	int i;
+
+	tmp = cmds;
+	(void)builtins;
 	while (tmp)
 	{
-		if (tmp->args && tmp->args[0])
+		if (tmp->type_spec == 1)
 		{
-			i = 0;
-			while (glob->path[i])
+			if (tmp->str_spec && tmp->str_spec[0])
 			{
-				size_t len = strlen(glob->path[i]) + strlen(tmp->args[0]) + 2;
-				full_path = ft_strjoin_update_commands(glob->path[i], tmp->args[0]);
-				
-				if (access(full_path, X_OK) == 0)
+				i = 0;
+				while (glob->path[i])
 				{
-					free(tmp->args[0]);
-					tmp->args[0] = full_path;
-					break ;
+					full_path = ft_strjoin_update_commands(glob->path[i], tmp->str_spec[0]);
+					
+					if (access(full_path, X_OK) == 0)
+					{
+						free(tmp->str_spec[0]);
+						tmp->str_spec[0] = full_path;
+						break ;
+					}
+					free(full_path);
+					full_path = NULL;
+					i++;
 				}
-				free(full_path);
-				full_path = NULL;
-				i++;
+			}
+		}
+		else
+		{
+			if (tmp->args && tmp->args[0])
+			{
+				i = 0;
+				while (glob->path[i])
+				{
+					full_path = ft_strjoin_update_commands(glob->path[i], tmp->args[0]);
+					
+					if (access(full_path, X_OK) == 0)
+					{
+						free(tmp->args[0]);
+						tmp->args[0] = full_path;
+						break ;
+					}
+					free(full_path);
+					full_path = NULL;
+					i++;
+				}
 			}
 		}
 		tmp = tmp->next;
 	}
 }
-

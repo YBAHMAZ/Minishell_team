@@ -12,11 +12,34 @@
 
 #include "../../minishell.h"
 
-/*
+void	ft_lstclear_env(t_env **lst)
+{
+	t_env	*tmp;
 
-code for free
+	tmp = *lst;
+	while (tmp)
+	{
+		free(tmp->key);
+		free(tmp->value);
+		tmp = (*lst)->next;
+		free(*lst);
+		*lst = tmp;
+	}
+}
 
-*/
+void	ft_free_expand(t_expand *expand)
+{
+	if (!expand)
+		return;
+	
+	if (expand->new)
+		free(expand->new);
+	
+	if (expand->env)
+		ft_lstclear_env(&expand->env);
+
+	free(expand);
+}
 
 void free_redirs(t_redir *redir)
 {
@@ -37,17 +60,13 @@ void free_command_list(t_command *cmd)
 	while (cmd)
 	{
 		tmp = cmd->next;
-
-		// Free args
+		if (cmd->type_spec == 1)
+		{
+			ft_free_array(cmd->str_spec);
+		}
 		if (cmd->args)
 		{
-			i = 0;
-			while (cmd->args[i])
-			{
-				free(cmd->args[i]);
-				i++;
-			}
-			free(cmd->args);
+			ft_free_array(cmd->args);
 		}
 		free_redirs(cmd->redirs);
 		free(cmd);
@@ -60,12 +79,15 @@ void free_shell(t_shell *shell)
 	int i = 0;
 	if (!shell)
 		return;
-	// if (shell->env)
-	// {
-	// 	for (int i = 0; shell->env[i]; i++)
-	// 		free(shell->env[i]);
-	// 	free(shell->env);
-	// }
+	if (shell->env)
+	{
+		while (shell->env[i])
+    	{
+		    free(shell->env[i]);
+    	    i++;
+    	}
+    	free(shell->env);
+	}
 	if (shell->path)
 	{
 		i = 0;

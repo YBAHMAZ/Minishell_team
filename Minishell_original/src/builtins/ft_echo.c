@@ -12,22 +12,6 @@
 
 #include "../../minishell.h"
 
-void handel_dollar(char *str, t_shell *shell)
-{
-	int i = 0;
-	while (str[i])
-	{
-		if (str[i] == '$' && str[i + 1] == '?')
-		{
-			printf("%d", shell->exit_status);
-			i += 2;
-		}
-		else
-			printf("%c", str[i]);	
-		i++;
-	}
-}
-
 int builtin_echo(char **args, t_shell *shell , t_expand *exp)
 {
 	(void)exp;
@@ -41,10 +25,7 @@ int builtin_echo(char **args, t_shell *shell , t_expand *exp)
 	}
 	while (args[i])
 	{
-		if (strcmp(args[i], "$?") == 0)
-			printf("%d", shell->exit_status);
-		else
-			handel_dollar(args[i], shell);
+		printf("%s", args[i]);
 		if (args[i + 1])
 			printf(" ");
 		i++;

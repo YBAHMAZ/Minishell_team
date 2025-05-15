@@ -22,12 +22,13 @@ int builtin_pwd(char **args, t_shell *shell , t_expand *exp)
 	char *str;
 	str = getcwd(0, 0);
 	if (str)
-		printf("path is : %s\n", str);
+		printf("%s\n", str);
 	else
 	{
 		perror("pwd");
 		return (127);
 	}
+	free(str);
 	return 0;
 }
 

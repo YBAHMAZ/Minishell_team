@@ -104,7 +104,6 @@ char *ft_getenv(t_env *env, char *str)
 {
     t_env *tmp = env;
 
-    
     while (tmp)
     {
         if(ft_strcmp(tmp->key, str))
@@ -128,8 +127,7 @@ void init_shell(t_shell *shell, t_env *env)
     }
     else
     {
-        printf("{{PATH not found}}\n");
-        shell->path = NULL;
+        shell->path = ft_split("/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.", ':');
     }
 }
 
@@ -161,7 +159,6 @@ void update_shell(t_shell *shell, t_env *env)
     }
     else
     {
-        printf("{{PATH not found}}\n");
-        shell->path = NULL;
+        shell->path = ft_split("/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.", ':');
     }
 }

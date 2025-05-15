@@ -63,7 +63,7 @@ typedef struct s_redir
 
 typedef struct s_command
 {
-	char				**args;
+	char				**args; //{"usr/bin/ls","a"} 
 	int					fd_in;
 	int					fd_out;
 	int					pipe[2];
@@ -95,6 +95,7 @@ typedef struct s_expand
 	int		k;
 	int		i;
 	char	*new;
+	char	*delimiter;
 	t_env	*env;
 } t_expand;
 
@@ -111,9 +112,15 @@ typedef struct s_init_builtins
 /* Main */
 void	init_shell(t_shell *shell, t_env *env);
 int		init_expand(char **env, t_expand *exp);
-void	cleanup_shell(t_shell *shell);
+int		init_all(t_expand **exp, t_shell *shell, t_init_builtins **builtins, char **envp);
+int		function_parsing(char *input, t_shell *shell);
+void	function_execute(t_command *cmds, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
+void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins);
+void	clean_exit(t_shell *shell, t_init_builtins *builtins, t_expand *exp);
 
-void	ft_print_error_command(char c, char *str);
+
+void	ft_print_error_command(char c, char *str, char *str2);
+
 /* Parser */
 int			ft_main_parsing(char *inp, t_command **command_list, t_expand *exp);
 int			ft_check_error(char	*inp);
@@ -153,12 +160,11 @@ int			is_contain_quote(char *str);
 void	execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
 void	handle_redirections(t_command *cmd, t_expand *exp);
-char	*remove_quotes(char *str);
-void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
+void	handle_heredoc(char *delimiter, char *name_file, t_expand *exp);
 int		handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);
-
+char *ft_check_error_execve(char *str);
 
 /* build prompt*/
 char	*build_prompt(void);
@@ -173,10 +179,12 @@ int		builtin_pwd(char **args, t_shell *shell , t_expand *exp);
 int		ft_handel(char **args, t_shell *shell , t_expand *exp);
 int		ft_built_export(char **args, t_shell *shell , t_expand *exp);
 int		ft_built_unset(char **args, t_shell *shell , t_expand *exp);
+int builtin_env(char **args, t_shell *shell , t_expand *exp);
 
 /* Utils */
 char	**ft_split(char *s, char c);
 char	*ft_itoa(int n);
+char *ft_strchr(char *s, int c);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 
@@ -184,8 +192,8 @@ void	free_old_shell(t_shell *shell);
 void	update_shell(t_shell *shell, t_env *env);
 
 /* Signals */
-
-
+void	handle_signal(int sig);
+void	setup_signals();
 
 // free 
 void	free_redirs(t_redir *redir);
