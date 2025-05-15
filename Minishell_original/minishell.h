@@ -160,7 +160,7 @@ int			is_contain_quote(char *str);
 void	execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
 void	handle_redirections(t_command *cmd, t_expand *exp);
-void	handle_heredoc(char *delimiter, char *name_file, t_expand *exp);
+void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
 int		handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);

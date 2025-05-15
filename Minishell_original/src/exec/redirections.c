@@ -12,31 +12,34 @@
 
 #include "../../minishell.h"
 
-int	open_redirection_file(t_redir *redir, int index, t_expand *exp)
+int	open_redirection_file(t_redir *redir, int index, t_command *cmd, t_expand *exp)
 {
 	int		fd;
 	char	*filename;
 	char	*tmp_num;
 	char	*heredoc_path;
 
+	filename = ft_strdup(redir->file);
+	if (!filename)
+		return (0);
 	if (redir->type == REDIR_IN)
-		fd = open(redir->file, O_RDONLY);
+		fd = open(filename, O_RDONLY);
 	else if (redir->type == REDIR_HEREDOC)
 	{
 		tmp_num = ft_itoa(index);
-		heredoc_path = ft_strjoin("/home/hkhairi/Desktop/Minishell_team/new/tmp/heredoc_tmp", tmp_num);
-		handle_heredoc(redir->file, heredoc_path, exp);
+		heredoc_path = ft_strjoin("/tmp/heredoc_tmp", tmp_num);
+		handle_heredoc(filename, heredoc_path, cmd, exp);
 		fd = open(heredoc_path, O_RDONLY);
 		free(tmp_num);
 		free(heredoc_path);
 	}
 	else if (redir->type == REDIR_OUT)
-		fd = open(redir->file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	else if (redir->type == REDIR_APPEND)
-		fd = open(redir->file, O_WRONLY | O_CREAT | O_APPEND, 0644);
+		fd = open(filename, O_WRONLY | O_CREAT | O_APPEND, 0644);
 	else
 		fd = -1;
-	return (fd);
+	return (free(filename), fd);
 }
 
 void	set_redirection(int *cmd_fd, int std_fd, int new_fd)
@@ -58,7 +61,7 @@ void	handle_redirections(t_command *cmd, t_expand *exp)
     i = 0;
 	while (redir)
 	{
-		fd = open_redirection_file(redir, i, exp);
+		fd = open_redirection_file(redir, i, cmd, exp);
 		if (fd < 0)
 		{
 			perror("open");

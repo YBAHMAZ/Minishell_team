@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-void handle_heredoc(char *delimiter, char *name_file, t_expand *exp)
+void handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp)
 {
 	int		fd;
 	char	*line;
@@ -37,7 +37,7 @@ void handle_heredoc(char *delimiter, char *name_file, t_expand *exp)
 			free(line);
 			break ;
 		}
-		if (!ft_expanding(NULL, exp, 1, &line))
+		if (!ft_expanding(cmd, exp, 1, &line))
 			break ;	//!________LEAK_________
 		write(fd, line, strlen(line));
 		write(fd, "\n", 1);

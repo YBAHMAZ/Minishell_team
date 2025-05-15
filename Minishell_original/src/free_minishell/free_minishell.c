@@ -31,14 +31,13 @@ void	ft_free_expand(t_expand *expand)
 {
 	if (!expand)
 		return;
-	
 	if (expand->new)
 		free(expand->new);
-	
+	if (expand->delimiter)
+		free(expand->delimiter);
 	if (expand->env)
 		ft_lstclear_env(&expand->env);
-
-	free(expand);
+	(free(expand), expand = NULL);
 }
 
 void free_redirs(t_redir *redir)

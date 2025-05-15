@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-int	ft_is_env_var(char *var, t_command *cmd, int n)
+int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 {
 	int	i;
 
@@ -24,12 +24,15 @@ int	ft_is_env_var(char *var, t_command *cmd, int n)
 		{
 			if (n == 1)
 			{
-				if (!is_contain_quote(var))
+				if (exp->delimiter && is_contain_quote(exp->delimiter))
 					return (0);
 				return (1);
 			}
 			else if ((cmd->redirs && cmd->redirs->type == REDIR_HEREDOC))
+			{
+				exp->delimiter = ft_strdup(cmd->redirs->file);
 				return (0);
+			}
 			return (1);
 		}
 		i++;
@@ -41,7 +44,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 {
 	int	i;
 
-	if (ft_is_env_var(*str, cmd, n))
+	if (ft_is_env_var(*str, cmd, n, exp))
 	{
 		*str = ft_replace_it(*str, exp);
 		if (!*str)
@@ -81,12 +84,14 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 		{
 			if (!ft_check_env_var(cmd, &redir->file, exp, n))
 				return (0);
-			redir = redir->next;
+				redir = redir->next;
 		}
 		cmd = cmd->next;
 	}
 	if (heredoc)
-		if (!ft_check_env_var(NULL, heredoc, exp, n))
+	{
+		if (!ft_check_env_var(cmd, heredoc, exp, n))
 			return (0);
+	}
 	return (1);
 }
