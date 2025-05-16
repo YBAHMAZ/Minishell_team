@@ -16,7 +16,7 @@ char *basename(char *path)
 {
     if (!path)
         return NULL;
-    char *slash = strrchr(path, '/');
+    char *slash = ft_strrchr(path, '/');
     if (slash)
         return slash + 1;
     return path;
@@ -27,8 +27,6 @@ int ft_is_builtins(t_command *cmd, t_init_builtins *builtins)
     if (!cmd->args || !cmd->args[0])
         return 0;
 	t_init_builtins *cur = builtins;
-	// printf("NULL HEAR {%s}\n", cmd->args[0]);
-	// return 0;
     char *cmd_name = basename(cmd->args[0]);
 	while (cur)
 	{

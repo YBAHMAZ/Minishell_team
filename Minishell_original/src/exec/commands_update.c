@@ -61,6 +61,30 @@ char	*get_valid_command_path(char **paths, char *cmd)
 	return (cmd);
 }
 
+int lent_of_list(char **list)
+{
+    int i = 0;
+    while (list && list[i])
+        i++;
+    return i;
+}
+
+void copy_strs_shifted(char **src, char **dest, int start_src, int start_dest)
+{
+	int i = start_src;
+	int j = start_dest;
+
+	while (src && src[i])
+	{
+		dest[j] = ft_strdup(src[i]);
+		i++;
+		j++;
+	}
+	dest[j] = NULL;
+}
+
+
+
 void	update_commands(t_command *cmds, t_shell *glob,
 		t_init_builtins *builtins)
 {
@@ -77,27 +101,34 @@ void	update_commands(t_command *cmds, t_shell *glob,
 		{
 			if (tmp->str_spec && tmp->str_spec[0])
 			{
+				tmp->new_arg = (char **)malloc((lent_of_list(tmp->str_spec) + 2) * sizeof(char *));
+				tmp->new_arg[0] = ft_strdup(tmp->str_spec[0]);
+				tmp->new_arg[1] = NULL;
 				i = 0;
 				while (glob->path[i])
 				{
 					full_path = ft_strjoin_update_commands(glob->path[i], tmp->str_spec[0]);
-					
 					if (access(full_path, X_OK) == 0)
 					{
-						free(tmp->str_spec[0]);
-						tmp->str_spec[0] = full_path;
+						tmp->new_arg[1] = full_path;
 						break ;
 					}
 					free(full_path);
 					full_path = NULL;
 					i++;
 				}
+				if (!tmp->new_arg)
+					tmp->new_arg[1] = ft_strdup(tmp->str_spec[0]);
+				copy_strs_shifted(tmp->str_spec, tmp->new_arg, 1, 2);
 			}
 		}
 		else
 		{
 			if (tmp->args && tmp->args[0])
 			{
+				tmp->new_arg = (char **)malloc((lent_of_list(tmp->args) + 2) * sizeof(char *));
+				tmp->new_arg[0] = ft_strdup(tmp->args[0]);
+				tmp->new_arg[1] = NULL;
 				i = 0;
 				while (glob->path[i])
 				{
@@ -105,14 +136,16 @@ void	update_commands(t_command *cmds, t_shell *glob,
 					
 					if (access(full_path, X_OK) == 0)
 					{
-						free(tmp->args[0]);
-						tmp->args[0] = full_path;
+						tmp->new_arg[1] = full_path;
 						break ;
 					}
 					free(full_path);
 					full_path = NULL;
 					i++;
 				}
+				if (!tmp->new_arg)
+					tmp->new_arg[1] = ft_strdup(tmp->args[0]);
+				copy_strs_shifted(tmp->args, tmp->new_arg, 1, 2);
 			}
 		}
 		tmp = tmp->next;

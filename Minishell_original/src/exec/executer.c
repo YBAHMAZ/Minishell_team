@@ -50,17 +50,16 @@ void	execute_child(t_command *cmd, t_shell *shell,
 		handle_builtins(cmd, shell, builtins, exp);
 		exit(shell->exit_status);
 	}
-	// usr bin ls , ls a
-	if (cmd->type_spec == 1)
-	{
-		execve(cmd->str_spec[0], cmd->str_spec, shell->env);
-		ft_print_error_command('c', cmd->str_spec[0], ft_check_error_execve(cmd->str_spec[0]));
-	}
-	else
-	{
-		execve(cmd->args[0], cmd->args, shell->env);
-		ft_print_error_command('c', cmd->args[0], ft_check_error_execve(cmd->args[0]));
-	}
+	// if (cmd->type_spec == 1)
+	// {
+	// 	execve(cmd->str_spec[0], cmd->str_spec, shell->env);
+	// 	ft_print_error_command('c', cmd->str_spec[0], ft_check_error_execve(cmd->str_spec[0]));
+	// }
+	// else
+	// {
+	execve(cmd->new_arg[1], cmd->new_arg + 1, shell->env);
+	ft_print_error_command('c', cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[2]));
+	// }
 	exit(127);
 }
 

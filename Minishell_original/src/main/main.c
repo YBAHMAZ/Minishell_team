@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/15 15:51:36 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/16 17:44:49 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,21 @@ void print_command(t_command *cmd)
             printf("  args[%d]: %s\n", i, cmd->args[i]);
             i++;
         }
-
-        t_redir *r = cmd->redirs;
+		i = 0;
+		printf(" - New Command: \n");
+		while (cmd->new_arg && cmd->new_arg[i])
+        {
+            printf("  args[%d]: %s\n", i, cmd->new_arg[i]);
+            i++;
+        }
+		printf(" - Expand: \n");
+		i = 0;
+		while (cmd->str_spec && cmd->str_spec[i])
+        {
+            printf("  args[%d]: %s\n", i, cmd->str_spec[i]);
+            i++;
+        }
+		t_redir *r = cmd->redirs;
         while (r)
         {
             printf("  redir: type=%d, file=%s\n", r->type, r->file);
@@ -59,14 +72,14 @@ int	function_parsing(char *input, t_shell *shell)
 		input = ft_update_input(input);
 		if (!input)
 			return 0;
-	}	
+	}
 	return 1;
 }
 
 void	function_execute(t_command *cmds, t_shell *shell, t_init_builtins *builtins, t_expand *exp)
 {
 	update_commands(cmds, shell, builtins);
-	// print_command(cmds);
+	print_command(cmds);
 	execute(shell, cmds, builtins, exp);
 }
 

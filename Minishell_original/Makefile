@@ -6,19 +6,18 @@
 #    By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/11 19:19:02 by hkhairi           #+#    #+#              #
-#    Updated: 2025/05/15 14:47:04 by hkhairi          ###   ########.fr        #
+#    Updated: 2025/05/16 15:42:19 by hkhairi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC = cc
 CFLAGS = -I. -fsanitize=address -g #-Wall -Wextra -Werror 
 
-SRC_MAIN = ./src/main/main.c \
-			layout.c 
+SRC_MAIN = ./src/main/main.c layout.c 
 SRC_BUILTINS = ./src/builtins/ft_cd.c  ./src/builtins/ft_echo.c   ./src/builtins/ft_exit.c   ./src/builtins/ft_handel.c  ./src/builtins/ft_pwd.c ./src/builtins/ft_env.c 
 SRC_EXEC = ./src/exec/check_builtins.c  ./src/exec/commands_update.c  ./src/exec/executer.c    ./src/exec/heredoc.c   ./src/exec/redirections.c
 SRC_FREE = ./src/free_minishell/free_minishell.c
-SRC_INIT = ./src/init/fd_utils.c ./src/init/init_shell.c ./src/init/init_builtins_func.c ./src/init/init_expand.c
+SRC_INIT = ./src/init/init_shell.c ./src/init/init_builtins_func.c ./src/init/init_expand.c
 SRC_PARSING = 	./src/Parsing/main_parsing.c 	./src/Parsing/ft_check_error.c \
 				src/Parsing/ft_lstclear.c src/Parsing/ft_free_array.c src/Parsing/ft_is_separated.c \
 				src/Parsing/ft_valid_cmd.c src/Parsing/ft_extract_key_value.c \
@@ -28,7 +27,7 @@ SRC_PROMPT = ./src/prompt/prompt.c
 SRC_SIGNALS = ./src/signals/handel_ctl_c.c
 SRC_UTILS = ./src/utils/ft_lstadd_back.c  ./src/utils/ft_lstnew.c  ./src/utils/ft_split_advance.c  ./src/utils/ft_strcmp.c  ./src/utils/ft_strdup.c  \
 			./src/utils/ft_strjoin.c  ./src/utils/ft_strlen.c  ./src/utils/ft_strndup.c  ./src/utils/ft_strstr.c \
-			./src/utils/ft_print_error.c ./src/utils/ft_itoa.c ./src/utils/ft_strchr.c
+			./src/utils/ft_print_error.c ./src/utils/ft_itoa.c ./src/utils/ft_strchr.c ./src/utils/ft_strrchr.c
 
 HEADER_FILE = minishell.h
 

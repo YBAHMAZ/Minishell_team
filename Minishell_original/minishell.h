@@ -29,11 +29,6 @@
 # include <readline/history.h>
 # include <stdbool.h>
 
-/*** DEFINES ***/
-# define STDIN 0
-# define STDOUT 1
-# define STDERR 2
-
 /*** ENUMS ***/
 typedef enum e_redir_type
 {
@@ -51,19 +46,10 @@ typedef struct s_redir
     struct s_redir *next;
 } t_redir;
 
-// typedef struct s_command
-// {
-//     char    **args;
-//     int     fd_in;
-//     int     fd_out;
-//     int     pipe[2];
-//     t_redir *redirs;
-//     struct s_command *next;
-// } t_command;
-
 typedef struct s_command
 {
-	char				**args; //{"usr/bin/ls","a"} 
+	char				**args;
+	char				**new_arg;
 	int					fd_in;
 	int					fd_out;
 	int					pipe[2];
@@ -185,6 +171,7 @@ int builtin_env(char **args, t_shell *shell , t_expand *exp);
 char	**ft_split(char *s, char c);
 char	*ft_itoa(int n);
 char *ft_strchr(char *s, int c);
+char *ft_strrchr(char *s, int c);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 
@@ -202,6 +189,5 @@ void	free_shell(t_shell *shell);
 void	free_builtins(t_init_builtins *builtins);
 
 
-// # include "src/init/init.h"
 
 #endif

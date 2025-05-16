@@ -67,6 +67,8 @@ void free_command_list(t_command *cmd)
 		{
 			ft_free_array(cmd->args);
 		}
+		if (cmd->new_arg)
+			ft_free_array(cmd->new_arg);
 		free_redirs(cmd->redirs);
 		free(cmd);
 		cmd = tmp;
