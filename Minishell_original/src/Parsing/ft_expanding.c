@@ -17,36 +17,24 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	int	i;
 
 	i = 0;
-	//printf("var : %s\tn : %d\n", var, n);
+	if (!n && cmd->redirs && cmd->redirs->type == REDIR_HEREDOC)
+		return (exp->delimiter = ft_strdup(cmd->redirs->file), 0);
 	while (var[i])
 	{
 		if (var[i] == '$')
-		{
-			if (n == 1)
-			{
-				if (exp->delimiter && is_contain_quote(exp->delimiter))
-					return (0);
-				return (1);
-			}
-			else if ((cmd->redirs && cmd->redirs->type == REDIR_HEREDOC))
-			{
-				exp->delimiter = ft_strdup(cmd->redirs->file);
-				return (0);
-			}
 			return (1);
-		}
 		i++;
 	}
 	return (0);
 }
 
-int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
+int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n, t_shell *shell)
 {
 	int	i;
 
 	if (ft_is_env_var(*str, cmd, n, exp))
 	{
-		*str = ft_replace_it(*str, exp);
+		*str = ft_replace_it(*str, exp, shell);
 		if (!*str)
 			return (0);
 		i = 0;
@@ -65,7 +53,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 	return (1);
 }
 
-int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
+int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc, t_shell *shell)
 {
 	int		i;
 	t_redir	*redir;
@@ -76,13 +64,13 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 		i = -1;
 		while (cmd->args[++i])
 		{
-			if (!ft_check_env_var(cmd, &cmd->args[i], exp, n))
+			if (!ft_check_env_var(cmd, &cmd->args[i], exp, n, shell))
 				return (0);
 		}
 		redir = cmd->redirs;
 		while (redir)
 		{
-			if (!ft_check_env_var(cmd, &redir->file, exp, n))
+			if (!ft_check_env_var(cmd, &redir->file, exp, n, shell))
 				return (0);
 				redir = redir->next;
 		}
@@ -90,7 +78,7 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 	}
 	if (heredoc)
 	{
-		if (!ft_check_env_var(cmd, heredoc, exp, n))
+		if (!ft_check_env_var(cmd, heredoc, exp, n, shell))
 			return (0);
 	}
 	return (1);

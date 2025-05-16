@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/15 15:51:36 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/16 09:25:58 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins)
 		add_history(input);
 		if (!function_parsing(input, shell))
 			continue;
-		if (!ft_main_parsing(input, &cmds, exp))
+		if (!ft_main_parsing(input, &cmds, exp, shell))
 			{ free(input); continue; }
 		free_old_shell(shell);
 		update_shell(shell, exp->env);

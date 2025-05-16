@@ -12,14 +12,26 @@
 
 #include "../../minishell.h"
 
-int	len_word(char *s, int i, char c)
+int	check_is_seperate(char c, char *sep)
+{
+	int	i;
+
+	i = -1;
+	while (sep[++i])
+	{
+		if (sep[i] == c)
+			return (1);
+	}
+	return (0);
+}
+int	len_word(char *s, int i, char *sep)
 {
 	int		len;
 	char	q;
 
 	len = 0;
 	q = 0;
-	while (s[i] && s[i] != c)
+	while (s[i] && !check_is_seperate(s[i], sep))
 	{
 		if (s[i] == '\'' || s[i] == '\"')
 		{
@@ -41,7 +53,9 @@ int	len_word(char *s, int i, char c)
 	return (len);
 }
 
-int	count_w(char *s, char c)
+
+
+int	count_w(char *s, char *sep)
 {
 	int		count;
 	int		nb;
@@ -59,12 +73,12 @@ int	count_w(char *s, char c)
 			while (*s && *s != q)
 					s++;
 		}
-		if (*s != c && count == 0)
+		if (!check_is_seperate(*s, sep) && count == 0)
 		{
 			count = 1;
 			nb++;
 		}
-		else if (*s == c)
+		else if (check_is_seperate(*s, sep))
 			count = 0;
 		s++;
 	}
@@ -78,7 +92,7 @@ void	ft_free(char **split, int i)
 	free(split);
 }
 
-int	ft_tret(char **split, char *s, char c, int n)
+int	ft_tret(char **split, char *s, char *sep, int n)
 {
 	int		i;
 	int		j;
@@ -92,15 +106,15 @@ int	ft_tret(char **split, char *s, char c, int n)
 	while (i < n)
 	{
 		k = 0;
-		while (s[j] && s[j] == c)
+		while (s[j] && check_is_seperate(s[j], sep))
 			j++;
-		str = (char *)malloc(len_word(s, j, c) + 1);
+		str = (char *)malloc(len_word(s, j, sep) + 1);
 		if (!str)
 		{
 			ft_free(split, i);
 			return (0);
 		}
-		while (s[j] && s[j] != c)
+		while (s[j] && !check_is_seperate(s[j], sep))
 		{
 			if (s[j] == '\'' || s[j] == '\"')
 			{
@@ -121,18 +135,18 @@ int	ft_tret(char **split, char *s, char c, int n)
 	return (1);
 }
 
-char	**ft_split(char *s, char c)
+char	**ft_split(char *s, char *sep)
 {
 	char	**split;
 	int		cw;
 
 	if (!s)
 		return (0);
-	cw = count_w(s, c);
+	cw = count_w(s, sep);
 	split = (char **)malloc((cw + 1) * sizeof(char *));
 	if (!split)
 		return (0);
-	if (!ft_tret(split, s, c, cw))
+	if (!ft_tret(split, s, sep, cw))
 		return (0);
 	return (split);
 }
