@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/13 11:14:19 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/16 09:52:30 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,21 @@ void	ft_get_env_value(t_expand *exp, char *var)
 	exp->i += j;
 }
 
-void	ft_double_quote(t_expand *exp, char *var)
+int	ft_exit_status(t_expand *exp, t_shell *shell)
+{
+	char	*str;
+	int		i;
+
+	str = ft_itoa(shell->exit_status);
+	if (!str)
+		return (0);
+	i = -1;
+	while (str[++i])
+		exp->new[exp->k++] = str[i];
+	return (1);
+}
+
+int	ft_double_quote(t_expand *exp, char *var, t_shell *shell)
 {
 	exp->new[exp->k++] = var[exp->i++];
 	while (var[exp->i] && var[exp->i] != '\"')
@@ -63,6 +77,12 @@ void	ft_double_quote(t_expand *exp, char *var)
 		if (var[exp->i] == '$'
 			&& (var[exp->i + 1] == '$' || ft_is_digit(var[exp->i + 1])))
 			exp->i += 2;
+		else if (var[exp->i] == '$' && var[exp->i + 1] == '?')
+		{
+			if (!ft_exit_status(exp, shell))
+				return (0);
+			exp->i += 2;
+		}
 		else if (var[exp->i] == '$' && ft_is_alpha(var[exp->i + 1])
 			&& var[exp->i + 1] != '\"' && var[exp->i + 1] != '\'')
 			ft_get_env_value(exp, var);
@@ -71,21 +91,29 @@ void	ft_double_quote(t_expand *exp, char *var)
 	}
 	if (var[exp->i] == '\"')
 		exp->new[exp->k++] = var[exp->i++];
+	return (1);
 }
 
-void	ft_unquote(t_expand *exp, char *var)
+int	ft_unquote(t_expand *exp, char *var, t_shell *shell)
 {
 	if (var[exp->i] == '$'
 		&& (var[exp->i + 1] == '$' || ft_is_digit(var[exp->i + 1])))
 		exp->i += 2;
+	else if (var[exp->i] == '$' && var[exp->i + 1] == '?')
+	{
+		if (!ft_exit_status(exp, shell))
+			return (0);
+		exp->i += 2;
+	}
 	else if (var[exp->i] == '$'
 		&& var[exp->i + 1] && ft_is_alpha(var[exp->i + 1]))
 		ft_get_env_value(exp, var);
 	else
 		exp->new[exp->k++] = var[exp->i++];
+	return (1);
 }
 
-char	*ft_replace_it(char *var, t_expand *exp)
+char	*ft_replace_it(char *var, t_expand *exp, t_shell *shell)
 {
 
 	exp->new = malloc(ft_count_expand_len(var, exp->env) + 1);
@@ -99,9 +127,15 @@ char	*ft_replace_it(char *var, t_expand *exp)
 		if (var[exp->i] == '\'')
 			ft_single_quote(exp, var);
 		else if (var[exp->i] == '\"')
-			ft_double_quote(exp, var);
+		{
+			if (!ft_double_quote(exp, var, shell))
+				return (NULL);
+		}
 		else
-			ft_unquote(exp, var);
+		{
+			if (!ft_unquote(exp, var, shell))
+				return (NULL);
+		}
 	}
 	return (exp->new[exp->k] = '\0', free(var), exp->new);
 }

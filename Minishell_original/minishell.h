@@ -66,6 +66,7 @@ typedef struct s_shell
     int     heredoc_fd;
     pid_t   pid;
     char **path;
+	char *cwd;
 } t_shell;
 
 typedef struct s_env
@@ -108,7 +109,7 @@ void	clean_exit(t_shell *shell, t_init_builtins *builtins, t_expand *exp);
 void	ft_print_error_command(char c, char *str, char *str2);
 
 /* Parser */
-int			ft_main_parsing(char *inp, t_command **command_list, t_expand *exp);
+int			ft_main_parsing(char *inp, t_command **command_list, t_expand *exp, t_shell *shell);
 int			ft_check_error(char	*inp);
 int			ft_strstr(char *haystack, char *needle);
 int			ft_strcmp(char *s1, char *s2);
@@ -132,8 +133,8 @@ int			ft_is_separated(char *inp);
 char		*ft_update_input(char *inp);
 int			ft_is_token_valid(char *inp);
 int			ft_valid_cmd(t_command *cmd);
-int			ft_expanding(t_command *cmd, t_expand *exp, int n, char **heredoc);
-char		*ft_replace_it(char *var, t_expand *exp);
+int			ft_expanding(t_command *cmd, t_expand *exp, int n, char **heredoc, t_shell *shell);
+char		*ft_replace_it(char *var, t_expand *exp, t_shell *shell);
 int			ft_count_expand_len(char *var, t_env *env);
 int			ft_is_digit(char c);
 int			ft_is_alpha(char c);
@@ -145,16 +146,15 @@ int			is_contain_quote(char *str);
 /* Execution */
 void	execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
-void	handle_redirections(t_command *cmd, t_expand *exp);
-void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
+void	handle_redirections(t_command *cmd, t_expand *exp, t_shell *shell);
+void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp, t_shell *shell);
 int		handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);
 char *ft_check_error_execve(char *str);
 
 /* build prompt*/
-char	*build_prompt(void);
-
+char	*build_prompt(char *env_cwd);
 
 /* Builtins */
 void	ft_init_builtins(t_init_builtins **builtins);
@@ -168,10 +168,12 @@ int		ft_built_unset(char **args, t_shell *shell , t_expand *exp);
 int builtin_env(char **args, t_shell *shell , t_expand *exp);
 
 /* Utils */
-char	**ft_split(char *s, char c);
+char	**ft_split(char *s, char *sep);
 char	*ft_itoa(int n);
 char *ft_strchr(char *s, int c);
 char *ft_strrchr(char *s, int c);
+void update_cwd(t_shell *shell);
+char *ft_getenv(t_env *env, char *str);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 

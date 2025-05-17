@@ -13,22 +13,49 @@
 #include "../../minishell.h"
 
 
-
-int builtin_pwd(char **args, t_shell *shell , t_expand *exp)
+int builtin_pwd(char **args, t_shell *shell, t_expand *exp)
 {
-	(void)args;
-	(void)shell;
-	(void)exp;
-	char *str;
-	str = getcwd(0, 0);
-	if (str)
-		printf("%s\n", str);
-	else
-	{
-		perror("pwd");
-		return (127);
-	}
-	free(str);
-	return 0;
+    char *str;
+    (void)args;
+    (void)exp;
+
+    str = getcwd(NULL, 0);
+    if (str)
+    {
+        printf("%s\n", str);
+        free(shell->cwd);
+        shell->cwd = str;
+    }
+    else
+    {
+        printf("%s\n", shell->cwd);
+    }
+    return (0);
 }
+
+// int builtin_pwd(char **args, t_shell *shell , t_expand *exp)
+// {
+// 	(void)args;
+// 	(void)shell;
+// 	(void)exp;
+// 	char *str;
+// 	char *old;
+
+// 	str = getcwd(0, 0);
+// 	if (str)
+// 	{
+// 		printf("{%s}\n", str);
+// 		old = shell->cwd;
+// 		shell->cwd = str;
+// 		free(old);
+// 	}
+// 	else
+// 	{
+// 		printf("[%s]", shell->cwd);
+// 		// perror("pwd");
+// 		// return (127);
+// 	}
+// 	free(str);
+// 	return 0;
+// }
 

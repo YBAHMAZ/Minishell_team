@@ -117,7 +117,7 @@ void	update_commands(t_command *cmds, t_shell *glob,
 					full_path = NULL;
 					i++;
 				}
-				if (!tmp->new_arg)
+				if (!tmp->new_arg[1])
 					tmp->new_arg[1] = ft_strdup(tmp->str_spec[0]);
 				copy_strs_shifted(tmp->str_spec, tmp->new_arg, 1, 2);
 			}
@@ -143,7 +143,7 @@ void	update_commands(t_command *cmds, t_shell *glob,
 					full_path = NULL;
 					i++;
 				}
-				if (!tmp->new_arg)
+				if (!tmp->new_arg[1])
 					tmp->new_arg[1] = ft_strdup(tmp->args[0]);
 				copy_strs_shifted(tmp->args, tmp->new_arg, 1, 2);
 			}

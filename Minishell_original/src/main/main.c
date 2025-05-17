@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/16 17:44:49 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/17 11:36:09 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int	function_parsing(char *input, t_shell *shell)
 void	function_execute(t_command *cmds, t_shell *shell, t_init_builtins *builtins, t_expand *exp)
 {
 	update_commands(cmds, shell, builtins);
-	print_command(cmds);
+	// print_command(cmds);
 	execute(shell, cmds, builtins, exp);
 }
 
@@ -92,7 +92,7 @@ void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins)
 
 	while (1)
 	{
-		prompt = build_prompt();
+		prompt = build_prompt(shell->cwd);
 		input = readline(prompt);
 		free(prompt);
 		if (!input)
@@ -105,7 +105,7 @@ void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins)
 		add_history(input);
 		if (!function_parsing(input, shell))
 			continue;
-		if (!ft_main_parsing(input, &cmds, exp))
+		if (!ft_main_parsing(input, &cmds, exp, shell))
 			{ free(input); continue; }
 		free_old_shell(shell);
 		update_shell(shell, exp->env);

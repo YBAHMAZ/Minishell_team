@@ -13,21 +13,20 @@
 #include "../../minishell.h"
 
 
-char	*build_prompt(void)
+char	*build_prompt(char *env_cwd)
 {
-	char cwd[1024];
+
 	char *prompt;
 	char *prefix = "\001\x1b[32;1m\002 ➜ \001\x1b[0m\002\001\x1b[36;1m\002[";
-	char *suffix = "] $ \001\x1b[0m\002"; // Cyan bold, then reset \001\x1b[36;1m\002
-	if (!getcwd(cwd, sizeof(cwd)))
-		return (strdup("minishell $ "));
-	size_t size = strlen(prefix) + strlen(cwd) + strlen(suffix) + 1;
+	char *suffix = "] $ \001\x1b[0m\002";
+
+	size_t size = strlen(prefix) + ft_strlen(env_cwd) + strlen(suffix) + 1;
 	prompt = malloc(size);
 	if (!prompt)
 		return (strdup("minishell $ "));
 
 	strcpy(prompt, prefix);
-	strcat(prompt, cwd);
+	strcat(prompt, ft_strdup(env_cwd));
 	strcat(prompt, suffix);
 
 	return (prompt);

@@ -56,31 +56,64 @@ int check_if(char *str)
 	return 0;
 }
 
-int	builtin_cd(char **args, t_shell *shell , t_expand *exp)
+int builtin_cd(char **args, t_shell *shell, t_expand *exp)
 {
-	char *path;
+    char *path;
+    (void)exp;
 
-	(void)exp;
-	(void)shell;
-	//! if i enter just cd 
-	if (args[1] == NULL)
-		path = ft_strdup_cd_(getenv("HOME"));
-	else if (args[1] && check_if(args[1]))
-		path = ft_strdup_cd_2(getenv("HOME"), args[1] + 1);
-	else
-		path = ft_strdup_cd_(args[1]);
+    if (args[1] == NULL)
+        path = ft_strdup_cd_(ft_getenv(exp->env, "HOME"));
+    else if (check_if(args[1]))
+        path = ft_strdup_cd_2(ft_getenv(exp->env, "HOME"), args[1] + 1);
+    else
+        path = ft_strdup_cd_(args[1]);
 
-	if (!path)
-	{
-		write(2, "cd: HOME not set\n", 17);
-		return (127);
-	}
-	if (chdir(path) != 0)
-	{
-		perror("cd");
-		return (127);
-	}
-	free(path);
-	return (0);
+    if (!path)
+    {
+        write(2, "cd: HOME not set\n", 17);
+        return (127);
+    }
+    if (chdir(path) != 0)
+    {
+        perror("cd");
+        free(path);
+        return (127);
+    }
+    free(path);
+    update_cwd(shell);
+    return (0);
 }
+
+
+// int	builtin_cd(char **args, t_shell *shell , t_expand *exp)
+// {
+// 	char *path;
+// 	char *cwd;
+// 	(void)exp;
+// 	(void)shell;
+// 	char *old;
+// 	//! if i enter just cd
+
+// 	if (args[1] == NULL)
+// 		path = ft_strdup_cd_(getenv("HOME"));
+// 	else if (args[1] && check_if(args[1]))
+// 		path = ft_strdup_cd_2(getenv("HOME"), args[1] + 1);
+// 	else
+// 		path = ft_strdup_cd_(args[1]);
+// 	if (!path)
+// 	{
+// 		write(2, "cd: HOME not set\n", 17);
+// 		old = shell->cwd;
+// 		shell->cwd = ft_strjoin(old, "..");
+// 		free(old);
+// 		return (127);
+// 	}
+// 	if (chdir(path) != 0)
+// 	{
+// 		perror("cd");
+// 		return (127);
+// 	}
+// 	free(path);
+// 	return (0);
+// }
 

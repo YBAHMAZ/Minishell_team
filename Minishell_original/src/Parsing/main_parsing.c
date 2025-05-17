@@ -55,7 +55,7 @@ int	count_arr(char **token)
 	return (n);
 }
 
-int	ft_main_parsing(char *inp, t_command **command_list, t_expand *exp)
+int	ft_main_parsing(char *inp, t_command **command_list, t_expand *exp, t_shell *shell)
 {
 	t_command 	*tmp;
 	t_command 	*cmd;
@@ -67,13 +67,13 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_expand *exp)
 
 	*command_list = NULL;
 	i = 0;
-	arr = ft_split(inp, '|');
+	arr = ft_split(inp, "|");
 	if (!arr)
 		return (0);
 	//*	Filling Part_______________________________________
 	while (arr[i])
 	{
-		token = ft_split(arr[i], ' ');
+		token = ft_split(arr[i], " \t");
 		if (!token)
 			return (ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!	__________LEAKS____________
 		cmd = malloc(sizeof(t_command));
@@ -81,11 +81,11 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_expand *exp)
 			return (ft_free_array(arr), ft_free_array(token), ft_lstclear_cmd(command_list), 0);
 		cmd->next = NULL;
 		cmd->redirs = NULL;
+		cmd->new_arg = NULL;
 		cmd->str_spec = NULL;
 		cmd->type_spec = 0;
 		cmd->fd_in = STDIN_FILENO;
 		cmd->fd_out = STDOUT_FILENO;
-		cmd->new_arg = NULL;
 		cmd->args = malloc(sizeof(char *) * (count_arr(token) + 1));
 		if (!cmd->args)
 			return (ft_free_array(token), ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!	__________LEAKS____________
@@ -117,7 +117,7 @@ int	ft_main_parsing(char *inp, t_command **command_list, t_expand *exp)
 	tmp = *command_list;
 
 	//*	Expending Part________________________________________
-	if (!ft_expanding(*command_list, exp, 0, NULL))
+	if (!ft_expanding(*command_list, exp, 0, NULL, shell))
 		return (ft_free_array(arr), ft_lstclear_cmd(command_list), 0);	//!_____________LEAKS___________________
 
 
