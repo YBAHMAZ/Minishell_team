@@ -18,6 +18,8 @@ int	main(int argc, char **argv, char **envp)
 	t_expand		*exp;
 	t_init_builtins	*builtins = NULL;
 
+	if (!isatty(STDIN_FILENO))
+		return 0;
 	(void)argc;
 	(void)argv;
 	setup_signals();
