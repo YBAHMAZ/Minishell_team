@@ -84,7 +84,7 @@ void	execute(t_shell *shell, t_command *cmds, t_init_builtins *builtins, t_expan
 
 	while (cmd)
 	{
-		if (!cmd->next && ft_is_builtins(cmd, builtins))
+		if (!cmd->next && prev_pipe_read == -1 && ft_is_builtins(cmd, builtins))
 		{
 			execute_builtin(cmd, shell, builtins, exp);
 			break ;
