@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/12 11:58:18 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/19 16:06:46 by ybahmaz          ###   ########.fr       */
+/*   Created: 2025/05/19 16:54:53 by ybahmaz           #+#    #+#             */
+/*   Updated: 2025/05/19 16:54:59 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ int	check_pipe(char *inp)
 		else
 			i++;
 	}
+	return (1);
 }
 
 int	ft_check_error(char	*inp)
@@ -81,10 +82,12 @@ int	check_redirection(char *inp, int *i)
 	(*i)++;
 	if (inp[*i] == '>' || inp[*i] == '<')
 		(*i)++;
-	while (inp[*i] && inp[*i] == ' ' && inp[*i] != '>' && inp[*i] != '<' && inp[*i] != '|')
+	while (inp[*i] && inp[*i] == ' ' && inp[*i] != '>'
+		&& inp[*i] != '<' && inp[*i] != '|')
 		(*i)++;
 	if (!inp[*i] || inp[*i] == '>' || inp[*i] == '<' || inp[*i] == '|')
-		return (ft_print_error('s') ,0);
+		return (ft_print_error('s'), 0);
+	return (1);
 }
 
 int	ft_is_token_valid(char *inp)
@@ -100,18 +103,13 @@ int	ft_is_token_valid(char *inp)
 			q = inp[i++];
 			while (inp[i] && inp[i] != q)
 				i++;
-			if (inp[i] =='\"' || inp[i] == '\'')
+			if (inp[i] == '\"' || inp[i] == '\'')
 				i++;
 		}
 		else if (inp[i] == '>' || inp[i] == '<')
 		{
-			i++;
-			if (inp[i] == '>' || inp[i] == '<')
-				i++;
-			while (inp[i] && inp[i] == ' ' && inp[i] != '>' && inp[i] != '<' && inp[i] != '|')
-				i++;
-			if (!inp[i] || inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
-				return (ft_print_error('s') ,0);
+			if (!check_redirection(inp, &i))
+				return (0);
 		}
 		else
 			i++;
