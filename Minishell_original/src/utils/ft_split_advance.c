@@ -24,6 +24,7 @@ int	check_is_seperate(char c, char *sep)
 	}
 	return (0);
 }
+
 int	len_word(char *s, int i, char *sep)
 {
 	int		len;
@@ -53,8 +54,6 @@ int	len_word(char *s, int i, char *sep)
 	return (len);
 }
 
-
-
 int	count_w(char *s, char *sep)
 {
 	int		count;
@@ -63,7 +62,6 @@ int	count_w(char *s, char *sep)
 
 	count = 0;
 	nb = 0;
-	q = 0;
 	while (*s)
 	{
 		if (*s == '\'' || *s == '\"')
@@ -71,7 +69,7 @@ int	count_w(char *s, char *sep)
 			q = *s;
 			s++;
 			while (*s && *s != q)
-					s++;
+				s++;
 		}
 		if (!check_is_seperate(*s, sep) && count == 0)
 		{
@@ -92,47 +90,48 @@ void	ft_free(char **split, int i)
 	free(split);
 }
 
+void	filling_array(char *str, char *s, char *sep, int *j)
+{
+	char	q;
+	int		k;
+
+	k = 0;
+	while (s[*j] && !check_is_seperate(s[*j], sep))
+	{
+		if (s[*j] == '\'' || s[*j] == '\"')
+		{
+			q = s[*j];
+			str[k++] = s[(*j)++];
+			while (s[*j] && s[*j] != q)
+				str[k++] = s[(*j)++];
+			if (s[*j] == q)
+				str[k++] = s[(*j)++];
+		}
+		else
+			str[k++] = s[(*j)++];
+	}
+	str[k] = '\0';
+}
+
 int	ft_tret(char **split, char *s, char *sep, int n)
 {
 	int		i;
 	int		j;
-	int		k;
 	char	*str;
-	char	q;
 
 	i = 0;
 	j = 0;
-	q = 0;
 	while (i < n)
 	{
-		k = 0;
 		while (s[j] && check_is_seperate(s[j], sep))
 			j++;
 		str = (char *)malloc(len_word(s, j, sep) + 1);
 		if (!str)
-		{
-			ft_free(split, i);
-			return (0);
-		}
-		while (s[j] && !check_is_seperate(s[j], sep))
-		{
-			if (s[j] == '\'' || s[j] == '\"')
-			{
-				q = s[j];
-				str[k++] = s[j++];
-				while (s[j] && s[j] != q)
-					str[k++] = s[j++];
-				if (s[j] == q)
-					str[k++] = s[j++];
-			}
-			else
-				str[k++] = s[j++];
-		}
-		str[k] = '\0';
+			return (ft_free(split, i), 0);
+		filling_array(str, s, sep, &j);
 		split[i++] = str;
 	}
-	split[i] = NULL;
-	return (1);
+	return (split[i] = NULL, 1);
 }
 
 char	**ft_split(char *s, char *sep)
@@ -153,11 +152,11 @@ char	**ft_split(char *s, char *sep)
 
 // int main()
 // {
-// 	char c = ' ';
-// 	char cmd[] = "ls >";
-// 	char **arr = ft_split(cmd, c);
+// 	char *sep = " \t";
+// 	char cmd[] = "ls\t\t    -la   \' wc\t\t\t-la\'           cat -e";
+// 	char **arr = ft_split(cmd, sep);
 // 	int	i = 0;
-// 	printf("count word = %d\n", count_w(cmd, c));
+// 	printf("count word = %d\n", count_w(cmd, sep));
 // 	while (arr[i])
 // 	{
 // 		printf("arr[%d] = [%s]\n", i, arr[i]);

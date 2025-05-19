@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/16 09:52:30 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/19 12:00:25 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,11 @@ void	ft_single_quote(t_expand *exp, char *var)
 		exp->new[exp->k++] = var[exp->i++];
 }
 
-void	ft_get_env_value(t_expand *exp, char *var)
+void	ft_search_in_env(t_expand *exp, char *var, int j)
 {
-	int	j;
-	int	l;
-	t_env *tmp;
+	t_env	*tmp;
+	int		l;
 
-	exp->i++;
-	j = 0;
-	while (var[exp->i + j]
-		&& (ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
-		j++;
 	tmp = exp->env;
 	while (tmp)
 	{
@@ -52,6 +46,20 @@ void	ft_get_env_value(t_expand *exp, char *var)
 		}
 		tmp = tmp->next;
 	}
+}
+
+void	ft_get_env_value(t_expand *exp, char *var)
+{
+	int		j;
+	int		l;
+	t_env	*tmp;
+
+	exp->i++;
+	j = 0;
+	while (var[exp->i + j]
+		&& (ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
+		j++;
+	ft_search_in_env(exp, var, j);
 	exp->i += j;
 }
 
@@ -115,7 +123,6 @@ int	ft_unquote(t_expand *exp, char *var, t_shell *shell)
 
 char	*ft_replace_it(char *var, t_expand *exp, t_shell *shell)
 {
-
 	exp->new = malloc(ft_count_expand_len(var, exp->env) + 1);
 	if (!exp->new)
 		return (NULL);
