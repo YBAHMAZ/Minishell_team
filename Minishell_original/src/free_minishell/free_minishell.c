@@ -80,6 +80,8 @@ void free_shell(t_shell *shell)
 	int i = 0;
 	if (!shell)
 		return;
+	if (shell->cwd)
+		free(shell->cwd);
 	if (shell->env)
 	{
 		while (shell->env[i])

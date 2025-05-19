@@ -26,7 +26,8 @@ char	*build_prompt(char *env_cwd)
 		return (strdup("minishell $ "));
 
 	strcpy(prompt, prefix);
-	strcat(prompt, ft_strdup(env_cwd));
+	// strcat(prompt, ft_strdup(env_cwd));
+	strcat(prompt, env_cwd);
 	strcat(prompt, suffix);
 
 	return (prompt);

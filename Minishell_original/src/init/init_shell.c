@@ -135,22 +135,12 @@ void init_shell(t_shell *shell, t_env *env)
 
 void free_old_shell(t_shell *shell)
 {
-    int i = 0;
-    while (shell->env[i])
-    {
-        free(shell->env[i]);
-        i++;
-    }
-    free(shell->env);
-    i = 0;
-    while (shell->path[i])
-    {
-        free(shell->path[i]);
-        i++;
-    }
-    free(shell->path);
-    // if (!shell->cwd)
-    //     free(shell->cwd);
+    ft_free_array(shell->env);
+    shell->env = NULL;
+    ft_free_array(shell->path);
+    shell->path = NULL;
+    if (shell->cwd)
+		free(shell->cwd);
 }
 
 void update_shell(t_shell *shell, t_env *env)
