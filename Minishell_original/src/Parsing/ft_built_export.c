@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/13 08:22:53 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/19 08:37:26 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,10 @@ void	print_env_var(t_env *env)
 {
 	while (env)
 	{
-		printf("declare -x %s=\"%s\"\n", env->key, env->value);
+		printf("declare -x %s", env->key);
+		if (env->value)
+			printf("=\"%s\"", env->value);
+		printf("\n");
 		env = env->next;
 	}
 }

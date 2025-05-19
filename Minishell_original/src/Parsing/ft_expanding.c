@@ -45,7 +45,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n, t_shell *
 			cmd->type_spec = 1;
 			cmd->str_spec = ft_split(*str, " \t");
 			if (!cmd->str_spec)
-				return (0);	//!_______________LEAKS______________
+				return (0);
 		}
 		exp->k = 0;
 		exp->i = 0;
@@ -72,14 +72,12 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc, t_shell *
 		{
 			if (!ft_check_env_var(cmd, &redir->file, exp, n, shell))
 				return (0);
-				redir = redir->next;
+			redir = redir->next;
 		}
 		cmd = cmd->next;
 	}
 	if (heredoc)
-	{
 		if (!ft_check_env_var(cmd, heredoc, exp, n, shell))
 			return (0);
-	}
 	return (1);
 }
