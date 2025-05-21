@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/13 14:16:44 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/21 08:44:07 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,10 @@ void	remove_var_in_env(char *arg, t_env **env)
 	{
 		if (ft_strcmp(arg, cur->key))
 		{
-			if (!cur->back)	//!	First node
+			if (!cur->back)
 				*env = cur->next;
 			else
 				cur->back->next = cur->next;
-
 			if (cur->next)
 				cur->next->back = cur->back;
 			free(cur);
@@ -35,7 +34,7 @@ void	remove_var_in_env(char *arg, t_env **env)
 	}
 }
 
-int	ft_built_unset(char **args, t_shell *shell , t_expand *exp)
+int	ft_built_unset(char **args, t_shell *shell, t_expand *exp)
 {
 	int		i;
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_replace_it.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/21 10:23:03 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/21 18:09:24 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ int	ft_exit_status(t_expand *exp, t_shell *shell)
 	i = -1;
 	while (str[++i])
 		exp->new[exp->k++] = str[i];
-	return (1);
+	return (free(str), 1);
 }
 
 int	ft_double_quote(t_expand *exp, char *var, t_shell *shell)
@@ -91,8 +91,7 @@ int	ft_double_quote(t_expand *exp, char *var, t_shell *shell)
 				return (0);
 			exp->i += 2;
 		}
-		else if (var[exp->i] == '$' && ft_is_alpha(var[exp->i + 1])
-			&& var[exp->i + 1] != '\"' && var[exp->i + 1] != '\'')
+		else if (var[exp->i] == '$' && ft_is_alpha(var[exp->i + 1]))
 			ft_get_env_value(exp, var);
 		else
 			exp->new[exp->k++] = var[exp->i++];
@@ -123,6 +122,7 @@ int	ft_unquote(t_expand *exp, char *var, t_shell *shell)
 
 char	*ft_replace_it(char *var, t_expand *exp, t_shell *shell)
 {
+	//printf("len :  %d\n", ft_count_expand_len(var, exp->env));
 	exp->new = malloc(ft_count_expand_len(var, exp->env) + 1);
 	if (!exp->new)
 		return (NULL);
