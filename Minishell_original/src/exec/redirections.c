@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-int	open_redirection_file(t_redir *redir, int index, t_command *cmd, t_expand *exp, t_shell *shell)
+int	open_redirection_file(t_redir *redir, int index, t_command *cmd, t_expand *exp)
 {
 	int		fd;
 	char	*filename;
@@ -28,7 +28,7 @@ int	open_redirection_file(t_redir *redir, int index, t_command *cmd, t_expand *e
 	{
 		tmp_num = ft_itoa(index);
 		heredoc_path = ft_strjoin("/tmp/heredoc_tmp", tmp_num);
-		handle_heredoc(filename, heredoc_path, cmd, exp, shell);
+		handle_heredoc(filename, heredoc_path, cmd, exp);
 		fd = open(heredoc_path, O_RDONLY);
 		free(tmp_num);
 		free(heredoc_path);
@@ -51,7 +51,7 @@ void	set_redirection(int *cmd_fd, int std_fd, int new_fd)
 }
 
 
-void	handle_redirections(t_command *cmd, t_expand *exp, t_shell *shell)
+void	handle_redirections(t_command *cmd, t_expand *exp)
 {
 	t_redir	*redir;
 	int		i;
@@ -61,7 +61,7 @@ void	handle_redirections(t_command *cmd, t_expand *exp, t_shell *shell)
     i = 0;
 	while (redir)
 	{
-		fd = open_redirection_file(redir, i, cmd, exp, shell);
+		fd = open_redirection_file(redir, i, cmd, exp);
 		if (fd < 0)
 		{
 			perror("open");

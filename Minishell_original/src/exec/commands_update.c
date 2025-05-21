@@ -85,7 +85,7 @@ void copy_strs_shifted(char **src, char **dest, int start_src, int start_dest)
 
 
 
-void	update_commands(t_command *cmds, t_shell *glob,
+void	update_commands(t_command *cmds, t_shell *shell,
 		t_init_builtins *builtins)
 {
 	t_command	*tmp;
@@ -95,6 +95,7 @@ void	update_commands(t_command *cmds, t_shell *glob,
 
 	tmp = cmds;
 	(void)builtins;
+
 	while (tmp)
 	{
 		if (tmp->type_spec == 1)
@@ -105,9 +106,9 @@ void	update_commands(t_command *cmds, t_shell *glob,
 				tmp->new_arg[0] = ft_strdup(tmp->str_spec[0]);
 				tmp->new_arg[1] = NULL;
 				i = 0;
-				while (glob->path[i])
+				while (shell->path[i])
 				{
-					full_path = ft_strjoin_update_commands(glob->path[i], tmp->str_spec[0]);
+					full_path = ft_strjoin_update_commands(shell->path[i], tmp->str_spec[0]);
 					if (access(full_path, X_OK) == 0)
 					{
 						tmp->new_arg[1] = full_path;
@@ -130,9 +131,9 @@ void	update_commands(t_command *cmds, t_shell *glob,
 				tmp->new_arg[0] = ft_strdup(tmp->args[0]);
 				tmp->new_arg[1] = NULL;
 				i = 0;
-				while (glob->path[i])
+				while (shell->path[i])
 				{
-					full_path = ft_strjoin_update_commands(glob->path[i], tmp->args[0]);
+					full_path = ft_strjoin_update_commands(shell->path[i], tmp->args[0]);
 					
 					if (access(full_path, X_OK) == 0)
 					{

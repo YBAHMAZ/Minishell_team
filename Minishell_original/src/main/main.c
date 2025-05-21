@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/19 18:22:51 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/21 10:07:59 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,15 @@ void print_command(t_command *cmd)
     }
 }
 
-int	init_all(t_expand **exp, t_shell *shell, t_init_builtins **builtins, char **envp)
+int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
 {
 	*exp = malloc(sizeof(t_expand));
+	
 	if (!(*exp))
 		return (0);
 	if (!init_expand(envp, *exp))
-		return (free(exp), 0);
-	init_shell(shell, (*exp)->env);
+		return (free(*exp), 0);
+	init_shell((*exp)->shell, (*exp)->env);
 	ft_init_builtins(builtins);
 	return (1);
 }
@@ -76,15 +77,15 @@ int	function_parsing(char *input, t_shell *shell)
 	return 1;
 }
 
-void	function_execute(t_command *cmds, t_shell *shell, t_init_builtins *builtins, t_expand *exp)
+void	function_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
-	update_commands(cmds, shell, builtins);
+	update_commands(cmds, exp->shell, builtins);
 	// print_command(cmds);
-	execute(shell, cmds, builtins, exp);
+	execute(cmds, builtins, exp);
 }
 
 
-void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins)
+void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 {
 	char		*input;
 	char		*prompt;
@@ -92,7 +93,7 @@ void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins)
 
 	while (1)
 	{
-		prompt = build_prompt(shell->cwd);
+		prompt = build_prompt(exp->shell->cwd);
 		input = readline(prompt);
 		free(prompt);
 		if (!input)
@@ -103,22 +104,22 @@ void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins)
 		if (input[0] == '\0')
 			{ free(input); continue; }
 		add_history(input);
-		if (!function_parsing(input, shell))
+		if (!function_parsing(input, exp->shell))
 			continue;
-		if (!ft_main_parsing(input, &cmds, exp, shell))
+		if (!ft_main_parsing(input, &cmds, exp, exp->shell))
 			{ free(input); continue; }
-		free_old_shell(shell);
-		update_shell(shell, exp->env);
-		function_execute(cmds, shell, builtins, exp);
+		free_old_shell(exp->shell);
+		update_shell(exp->shell, exp->env);
+		function_execute(cmds, builtins, exp);
 		free_command_list(cmds);
 		free(input);
 	}
 }
 
-void	clean_exit(t_shell *shell, t_init_builtins *builtins, t_expand *exp)
+void	clean_exit(t_init_builtins *builtins, t_expand *exp)
 {
 	clear_history();
 	free_builtins(builtins);
-	free_shell(shell);
-	ft_lstclear_env(&exp->env);
+	// free_shell(shell);
+	ft_free_expand(exp);
 }

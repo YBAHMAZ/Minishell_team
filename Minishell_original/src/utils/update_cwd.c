@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 11:29:50 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/17 11:30:03 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/20 20:47:55 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void update_cwd(t_shell *shell)
     }
     else if (old)
     {
+        perror("cd: error retrieving current directory: getcwd: cannot access parent directories");
         shell->cwd = ft_strjoin(old, "/..");
     }
     else

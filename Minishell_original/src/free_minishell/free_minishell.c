@@ -12,69 +12,6 @@
 
 #include "../../minishell.h"
 
-void	ft_lstclear_env(t_env **lst)
-{
-	t_env	*tmp;
-
-	tmp = *lst;
-	while (tmp)
-	{
-		free(tmp->key);
-		free(tmp->value);
-		tmp = (*lst)->next;
-		free(*lst);
-		*lst = tmp;
-	}
-}
-
-void	ft_free_expand(t_expand *expand)
-{
-	if (!expand)
-		return;
-	if (expand->new)
-		free(expand->new);
-	if (expand->delimiter)
-		free(expand->delimiter);
-	if (expand->env)
-		ft_lstclear_env(&expand->env);
-	(free(expand), expand = NULL);
-}
-
-void free_redirs(t_redir *redir)
-{
-	t_redir *tmp;
-	while (redir)
-	{
-		tmp = redir->next;
-		free(redir->file);
-		free(redir);
-		redir = tmp;
-	}
-}
-
-void free_command_list(t_command *cmd)
-{
-	t_command *tmp;
-	int i = 0;
-	while (cmd)
-	{
-		tmp = cmd->next;
-		if (cmd->type_spec == 1)
-		{
-			ft_free_array(cmd->str_spec);
-		}
-		if (cmd->args)
-		{
-			ft_free_array(cmd->args);
-		}
-		if (cmd->new_arg)
-			ft_free_array(cmd->new_arg);
-		free_redirs(cmd->redirs);
-		free(cmd);
-		cmd = tmp;
-	}
-}
-
 void free_shell(t_shell *shell)
 {
 	int i = 0;
@@ -101,7 +38,69 @@ void free_shell(t_shell *shell)
 		}
 		free(shell->path);
 	}
+	free(shell);
 }
+
+void	ft_lstclear_env(t_env **lst)
+{
+	t_env	*tmp;
+
+	tmp = *lst;
+	while (tmp)
+	{
+		free(tmp->key);
+		free(tmp->value);
+		tmp = (*lst)->next;
+		free(*lst);
+		*lst = tmp;
+	}
+}
+
+void	ft_free_expand(t_expand *exp)
+{
+	if (!exp)
+		return;
+	if (exp->delimiter)
+		free(exp->delimiter);
+	if (exp->env)
+		ft_lstclear_env(&exp->env);
+	if (exp->shell)
+		free_shell(exp->shell);
+	(free(exp), exp = NULL);
+}
+
+void free_redirs(t_redir *redir)
+{
+	t_redir *tmp;
+	while (redir)
+	{
+		tmp = redir->next;
+		free(redir->file);
+		free(redir);
+		redir = tmp;
+	}
+}
+
+void free_command_list(t_command *cmd)
+{
+	t_command *tmp;
+	int i = 0;
+	while (cmd)
+	{
+		tmp = cmd->next;
+		if (cmd->type_spec == 1)
+			ft_free_array(cmd->str_spec);
+		if (cmd->args)
+			ft_free_array(cmd->args);
+		if (cmd->new_arg)
+			ft_free_array(cmd->new_arg);
+		free_redirs(cmd->redirs);
+		free(cmd);
+		cmd = tmp;
+	}
+}
+
+
 
 void free_builtins(t_init_builtins *builtins)
 {

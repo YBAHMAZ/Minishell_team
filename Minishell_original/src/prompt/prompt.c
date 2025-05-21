@@ -29,7 +29,7 @@ char	*build_prompt(char *env_cwd)
 	// strcat(prompt, ft_strdup(env_cwd));
 	strcat(prompt, env_cwd);
 	strcat(prompt, suffix);
-
+	// free(env_cwd);
 	return (prompt);
 }
 

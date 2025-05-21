@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-void handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp, t_shell *shell)
+void handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp)
 {
 	int		fd;
 	char	*line;
@@ -39,7 +39,7 @@ void handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *
 		}
 		if (!is_contain_quote(exp->delimiter))
 		{
-			if (!ft_expanding(cmd, exp, 1, &line, shell))
+			if (!ft_expanding(cmd, exp, 1, &line, exp->shell))
 			{
 				free(line);
 				break ;	//!________LEAK_________

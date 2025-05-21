@@ -83,6 +83,7 @@ typedef struct s_expand
 	int		i;
 	char	*new;
 	char	*delimiter;
+	t_shell *shell;
 	t_env	*env;
 } t_expand;
 
@@ -99,11 +100,11 @@ typedef struct s_init_builtins
 /* Main */
 void	init_shell(t_shell *shell, t_env *env);
 int		init_expand(char **env, t_expand *exp);
-int		init_all(t_expand **exp, t_shell *shell, t_init_builtins **builtins, char **envp);
+int		init_all(t_expand **exp, t_init_builtins **builtins, char **envp);
 int		function_parsing(char *input, t_shell *shell);
-void	function_execute(t_command *cmds, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
-void	handle_input_loop(t_shell *shell, t_expand *exp, t_init_builtins *builtins);
-void	clean_exit(t_shell *shell, t_init_builtins *builtins, t_expand *exp);
+void	function_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp);
+void	handle_input_loop(t_expand *exp, t_init_builtins *builtins);
+void	clean_exit(t_init_builtins *builtins, t_expand *exp);
 
 
 void	ft_print_error_command(char c, char *str, char *str2);
@@ -144,11 +145,11 @@ int			is_contain_quote(char *str);
 
 
 /* Execution */
-void	execute(t_shell *shell, t_command *cmd, t_init_builtins *builtins, t_expand *exp);
+void	execute(t_command *cmd, t_init_builtins *builtins, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
-void	handle_redirections(t_command *cmd, t_expand *exp, t_shell *shell);
-void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp, t_shell *shell);
-int		handle_builtins(t_command *cmd, t_shell *shell, t_init_builtins *builtins, t_expand *exp);
+void	handle_redirections(t_command *cmd, t_expand *exp);
+void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
+int		handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);
 char *ft_check_error_execve(char *str);
@@ -189,7 +190,7 @@ void	free_redirs(t_redir *redir);
 void	free_command_list(t_command *cmd);
 void	free_shell(t_shell *shell);
 void	free_builtins(t_init_builtins *builtins);
-
+void	ft_free_expand(t_expand *expand);
 
 
 #endif

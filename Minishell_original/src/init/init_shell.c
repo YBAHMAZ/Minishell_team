@@ -122,15 +122,14 @@ void init_shell(t_shell *shell, t_env *env)
     shell->exit_status = 0;
     shell->heredoc_fd = -1;
     shell->pid = -1;
+
     char *path_value = ft_getenv(env, "PATH");
     if (path_value)
     {
         shell->path = ft_split(path_value, ":");
     }
-    else
-    {
-        shell->path = ft_split("/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.", ":");
-    }
+
+	return ;
 }
 
 void free_old_shell(t_shell *shell)
@@ -139,21 +138,19 @@ void free_old_shell(t_shell *shell)
     shell->env = NULL;
     ft_free_array(shell->path);
     shell->path = NULL;
-    if (shell->cwd)
-		free(shell->cwd);
+    // if (shell->cwd)
+	// 	free(shell->cwd);
+    // shell->cwd = NULL;
 }
 
 void update_shell(t_shell *shell, t_env *env)
 {
     // shell->cwd = ft_getenv(env, "PWD");
+    // update_cwd(shell);
     shell->env = str_envp(env);
     char *path_value = ft_getenv(env, "PATH");
     if (path_value)
     {
         shell->path = ft_split(path_value, ":");
-    }
-    else
-    {
-        shell->path = ft_split("/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.", ":");
     }
 }

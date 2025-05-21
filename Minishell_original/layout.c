@@ -14,19 +14,19 @@
 
 int	main(int argc, char **argv, char **envp)
 {
-	t_shell			shell;
+	// t_shell			shell;
 	t_expand		*exp;
 	t_init_builtins	*builtins = NULL;
 
 	if (!isatty(STDIN_FILENO))
-		return 0;
+		return 1;
 	(void)argc;
 	(void)argv;
 	setup_signals();
-	if (!init_all(&exp, &shell, &builtins, envp))
-		return (0);
-	handle_input_loop(&shell, exp, builtins);
-	clean_exit(&shell, builtins, exp);
+	if (!init_all(&exp, &builtins, envp))
+		return (1);
+	handle_input_loop(exp, builtins);
+	clean_exit(builtins, exp);
 	return (0);
 }
 

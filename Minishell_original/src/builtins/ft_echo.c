@@ -15,6 +15,7 @@
 int builtin_echo(char **args, t_shell *shell , t_expand *exp)
 {
 	(void)exp;
+	(void)shell;
 	int i = 1;
 	int yes = 1;
 
