@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/21 18:09:24 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/22 09:18:59 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,11 +120,13 @@ int	ft_unquote(t_expand *exp, char *var, t_shell *shell)
 	return (1);
 }
 
-char	*ft_replace_it(char *var, t_expand *exp, t_shell *shell)
+char	*ft_replace_it(char *var, t_expand *exp)
 {
-	//printf("len :  %d\n", ft_count_expand_len(var, exp->env));
-	exp->new = malloc(ft_count_expand_len(var, exp->env) + 1);
-	if (!exp->new)
+	int	len;
+
+	len = ft_count_expand_len(var, exp->env, exp->shell);
+	exp->new = malloc(len + 1);
+	if (len < 0 || !exp->new)
 		return (NULL);
 	while (var[exp->i])
 	{
@@ -135,12 +137,12 @@ char	*ft_replace_it(char *var, t_expand *exp, t_shell *shell)
 			ft_single_quote(exp, var);
 		else if (var[exp->i] == '\"')
 		{
-			if (!ft_double_quote(exp, var, shell))
+			if (!ft_double_quote(exp, var, exp->shell))
 				return (NULL);
 		}
 		else
 		{
-			if (!ft_unquote(exp, var, shell))
+			if (!ft_unquote(exp, var, exp->shell))
 				return (NULL);
 		}
 	}

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/21 08:44:07 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/22 10:25:27 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	remove_var_in_env(char *arg, t_env **env)
 				cur->back->next = cur->next;
 			if (cur->next)
 				cur->next->back = cur->back;
-			free(cur);
+			(free(cur->key), free(cur->value), free(cur));
 			return ;
 		}
 		cur = cur->next;

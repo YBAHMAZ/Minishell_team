@@ -131,7 +131,7 @@ void	update_commands(t_command *cmds, t_shell *shell,
 				tmp->new_arg[0] = ft_strdup(tmp->args[0]);
 				tmp->new_arg[1] = NULL;
 				i = 0;
-				while (shell->path[i])
+				while (shell->path && shell->path[i])
 				{
 					full_path = ft_strjoin_update_commands(shell->path[i], tmp->args[0]);
 					
