@@ -17,7 +17,7 @@ void	ft_print_error(char c)
 	if (c == 's')
 		write(2, "Syntax Error\n", 13);
 	else if (c == 'v')
-		write(2, "export: Not valid identifier\n", 29);
+		write(2, "export: not a valid identifier\n", 31);
 }
 
 

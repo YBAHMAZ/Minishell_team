@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 10:02:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/19 08:31:23 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/22 11:53:55 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ void	filling_key_value(char *env, char **key, char **value)
 	(*key)[i] = '\0';
 	if (!env[i])
 	{
+		free(*value);
 		*value = NULL;
 		return ;
 	}

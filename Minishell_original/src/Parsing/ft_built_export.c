@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/21 12:06:18 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/22 16:27:30 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,9 +127,9 @@ int	ft_built_export(char **args, t_shell *shell, t_expand *exp)
 			if (!is_valid(args[i]))
 				ft_print_error('v');
 			else if (!add_variables_in_env(args[i], exp->env))
-				return (0);
+				return (127);
 			i++;
 		}
 	}
-	return (1);
+	return (0);
 }

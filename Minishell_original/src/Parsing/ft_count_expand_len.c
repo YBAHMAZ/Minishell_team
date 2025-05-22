@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/22 09:01:25 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/22 13:13:25 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	get_env_value_len(char *var, int *i, t_env *env)
 	len = 0;
 	head = env;
 	(*i)++;
-	while (var[(*i) + j] && (ft_is_alpha(var[(*i) + j]) || ft_is_digit(var[(*i) + j])))
+	while (var[(*i) + j] && (var[(*i) + j] == '_' || ft_is_alpha(var[(*i) + j]) || ft_is_digit(var[(*i) + j])))
 		j++;
 	while (env)
 	{
@@ -83,7 +83,7 @@ int	double_quote_len(char *var, int *i, t_env *env, t_shell *shell)
 	{
 		if (var[*i] == '$' && (var[(*i) + 1] == '$' || ft_is_digit(var[(*i) + 1])))
 			(*i) += 2;
-		else if (var[*i] == '$' && ft_is_alpha(var[(*i) + 1]))
+		else if (var[*i] == '$' && (var[(*i) + 1] == '_' || ft_is_alpha(var[(*i) + 1])))
 			len += get_env_value_len(var, i, env);
 		else if (var[*i] == '$' && var[(*i) + 1] == '?')
 		{
@@ -113,7 +113,7 @@ int	unquote_len(char *var, int *i, t_env *env, t_shell *shell)
 	len = 0;
 	if (var[*i] == '$' && (var[(*i) + 1] == '$' || ft_is_digit(var[(*i) + 1])))
 		(*i) += 2;
-	else if (var[(*i)] == '$' && var[(*i) + 1] && ft_is_alpha(var[(*i) + 1]))
+	else if (var[(*i)] == '$' && var[(*i) + 1] && (var[(*i) + 1] == '_' || ft_is_alpha(var[(*i) + 1])))
 		len += get_env_value_len(var, i, env);
 	else if (var[*i] == '$' && var[(*i) + 1] == '?')
 	{
