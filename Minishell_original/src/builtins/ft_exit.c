@@ -14,7 +14,7 @@
 
 
 
-int builtin_exit(char **args, t_shell *shell , t_expand *exp)
+int builtin_exit(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
 	(void)shell;
 	(void)args;

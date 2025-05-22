@@ -90,7 +90,7 @@ typedef struct s_expand
 typedef struct s_init_builtins
 {
 	char *name;
-	int (*func)(char **args, t_shell *shell , t_expand *exp);
+	int (*func)(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 	struct s_init_builtins *next;
 } t_init_builtins;
 
@@ -149,7 +149,7 @@ void	execute(t_command *cmd, t_init_builtins *builtins, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
 void	handle_redirections(t_command *cmd, t_expand *exp);
 void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
-int		handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp);
+int		handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_command *cmds);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);
 char *ft_check_error_execve(char *str);
@@ -159,14 +159,14 @@ char	*build_prompt(char *env_cwd);
 
 /* Builtins */
 void	ft_init_builtins(t_init_builtins **builtins);
-int		builtin_cd(char **args, t_shell *shell , t_expand *exp);
-int		builtin_echo(char **args, t_shell *shell , t_expand *exp);
-int		builtin_exit(char **args, t_shell *shell , t_expand *exp);
-int		builtin_pwd(char **args, t_shell *shell , t_expand *exp);
-int		ft_handel(char **args, t_shell *shell , t_expand *exp);
-int		ft_built_export(char **args, t_shell *shell , t_expand *exp);
-int		ft_built_unset(char **args, t_shell *shell , t_expand *exp);
-int builtin_env(char **args, t_shell *shell , t_expand *exp);
+int		builtin_cd(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		builtin_echo(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		builtin_exit(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		builtin_pwd(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		ft_handel(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		ft_built_unset(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 
 /* Utils */
 char	**ft_split(char *s, char *sep);
@@ -175,6 +175,7 @@ char *ft_strchr(char *s, int c);
 char *ft_strrchr(char *s, int c);
 void update_cwd(t_shell *shell);
 char *ft_getenv(t_env *env, char *str);
+void update_cwd_manual(t_shell *shell, char *path);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 

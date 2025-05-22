@@ -39,7 +39,7 @@ int ft_is_builtins(t_command *cmd, t_init_builtins *builtins)
 	return 0;
 }
 
-int handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp)
+int handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_command *cmds)
 {
 	t_init_builtins *cur;
 	char *cmd_name;
@@ -53,7 +53,7 @@ int handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp)
 	{
 		if (strcmp(cmd_name, cur->name) == 0)
 		{
-			status = cur->func(cmd->args, exp->shell, exp);
+			status = cur->func(cmd->args, exp->shell, exp, cmds);
 			exp->shell->exit_status = status;
 			return (1);
 		}

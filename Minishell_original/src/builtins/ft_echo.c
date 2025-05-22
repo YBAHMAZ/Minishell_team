@@ -12,14 +12,27 @@
 
 #include "../../minishell.h"
 
-int builtin_echo(char **args, t_shell *shell , t_expand *exp)
+int check_arg(char *str)
+{
+	int i = 0;
+
+	if (str[i] == '-')
+		i++;
+	while (str[i] == 'n')
+		i++;
+	if (str[i] == '\0')
+		return 1;
+	return 0;
+}
+
+int builtin_echo(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
 	(void)exp;
 	(void)shell;
 	int i = 1;
 	int yes = 1;
 
-	while (args[i] && strcmp(args[i], "-n") == 0)
+	while (args[i] && (strcmp(args[i], "-n") == 0 || check_arg(args[i])))
 	{
 		yes = 0;
 		i++;

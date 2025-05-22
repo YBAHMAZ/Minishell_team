@@ -6,14 +6,14 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 18:13:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/12 23:44:53 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/21 22:54:51 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
 void	execute_builtin(t_command *cmd,
-		t_init_builtins *builtins, t_expand *exp)
+		t_init_builtins *builtins, t_expand *exp, t_command *cmds)
 {
 	int	saved_stdin;
 	int	saved_stdout;
@@ -21,7 +21,7 @@ void	execute_builtin(t_command *cmd,
 	saved_stdin = dup(STDIN_FILENO);
 	saved_stdout = dup(STDOUT_FILENO);
 	handle_redirections(cmd, exp);
-	handle_builtins(cmd, builtins, exp);
+	handle_builtins(cmd, builtins, exp, cmds);
 	dup2(saved_stdin, STDIN_FILENO);
 	dup2(saved_stdout, STDOUT_FILENO);
 	close(saved_stdin);
@@ -31,8 +31,13 @@ void	execute_builtin(t_command *cmd,
 // void	
 
 void	execute_child(t_command *cmd,
-		t_init_builtins *builtins, t_expand *exp, int prev_pipe_read)
+		t_init_builtins *builtins, t_expand *exp, int prev_pipe_read, t_command *cmds)
 {
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, SIG_DFL);
+
+	if (!exp->shell->env)
+		return ;
 	if (prev_pipe_read != -1)
 	{
 		dup2(prev_pipe_read, STDIN_FILENO);
@@ -47,7 +52,7 @@ void	execute_child(t_command *cmd,
 	handle_redirections(cmd, exp);
 	if (ft_is_builtins(cmd, builtins))
 	{
-		handle_builtins(cmd, builtins, exp);
+		handle_builtins(cmd, builtins, exp, cmds);
 		exit(exp->shell->exit_status);
 	}
 	// if (cmd->type_spec == 1)
@@ -66,9 +71,23 @@ void	execute_child(t_command *cmd,
 void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell)
 {
 	int	status;
+	pid_t pid;
 
-	while (wait(&status) > 0)
-		shell->exit_status = status >> 8;
+	while ((pid = wait(&status)) > 0)
+	{
+		if ((status & 0x7f) != 0)
+		{
+			int sig = status & 0x7f;
+			if (sig == SIGINT)
+				write(1, "\n", 1);
+			else if (sig == SIGQUIT)
+				write(1, "Quit (core dumped)\n", 20);
+			shell->exit_status = 128 + sig;
+		}
+		else
+			shell->exit_status = (status >> 8) & 0xff;
+	}
+
 	if (*prev_pipe_read != -1)
 	{
 		close(*prev_pipe_read);
@@ -86,14 +105,14 @@ void	execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 	{
 		if (!cmd->next && prev_pipe_read == -1 && ft_is_builtins(cmd, builtins))
 		{
-			execute_builtin(cmd, builtins, exp);
+			execute_builtin(cmd, builtins, exp, cmds);
 			break ;
 		}
 		if (cmd->next && pipe(cmd->pipe) < 0)
 			return (perror("pipe"), (void)0);
 		exp->shell->pid = fork();
 		if (exp->shell->pid == 0)
-			execute_child(cmd, builtins, exp, prev_pipe_read);
+			execute_child(cmd, builtins, exp, prev_pipe_read, cmds);
 		if (exp->shell->pid < 0)
 			return (perror("fork"), (void)0);
 		if (prev_pipe_read != -1)

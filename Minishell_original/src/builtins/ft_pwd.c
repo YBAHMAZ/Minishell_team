@@ -13,7 +13,7 @@
 #include "../../minishell.h"
 
 
-int builtin_pwd(char **args, t_shell *shell, t_expand *exp)
+int builtin_pwd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
     char *str;
     (void)args;

@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-t_init_builtins *ft_lstnew_new(char *name, int (*func)(char **, t_shell *, t_expand *))
+t_init_builtins *ft_lstnew_new(char *name, int (*func)(char **, t_shell *, t_expand *, t_command *))
 {
 	t_init_builtins *node = malloc(sizeof(t_init_builtins));
 	if (!node)

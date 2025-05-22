@@ -6,11 +6,13 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/21 10:07:59 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/21 11:03:11 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
+extern int g_signal;
 
 void print_command(t_command *cmd)
 {
@@ -21,6 +23,8 @@ void print_command(t_command *cmd)
 		i = 0;
         while (cmd->args && cmd->args[i])
         {
+			if (cmd->args[i][0] == '\0')
+				printf("is it\n");
             printf("  args[%d]: %s\n", i, cmd->args[i]);
             i++;
         }
@@ -94,7 +98,9 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 	while (1)
 	{
 		prompt = build_prompt(exp->shell->cwd);
+		g_signal = -1;
 		input = readline(prompt);
+		g_signal = 1;
 		free(prompt);
 		if (!input)
 		{

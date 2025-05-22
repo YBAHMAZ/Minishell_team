@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_built_export.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/19 08:37:26 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/22 10:18:21 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	is_valid(char *args)
 	return (1);
 }
 
-int	ft_built_export(char **args, t_shell *shell , t_expand *exp)
+int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
 	int	i;
 

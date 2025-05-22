@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 10:02:30 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/19 10:02:30 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/21 22:47:18 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,8 @@ int	next_phase(t_command *cmd_lst, t_expand *exp, t_shell *shell)
 		return (0);
 	if (!ft_valid_cmd(tmp))
 		return (0);
+	// hhhhhh ana li badalet hena 
+	return 1;
 }
 
 int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp,

@@ -56,7 +56,7 @@ int check_if(char *str)
 	return 0;
 }
 
-int builtin_cd(char **args, t_shell *shell, t_expand *exp)
+int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
     char *path;
     (void)exp;

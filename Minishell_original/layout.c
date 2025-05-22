@@ -12,9 +12,10 @@
 
 #include "./minishell.h"
 
+extern int g_signal;
+
 int	main(int argc, char **argv, char **envp)
 {
-	// t_shell			shell;
 	t_expand		*exp;
 	t_init_builtins	*builtins = NULL;
 
@@ -22,6 +23,7 @@ int	main(int argc, char **argv, char **envp)
 		return 1;
 	(void)argc;
 	(void)argv;
+	g_signal = 1;
 	setup_signals();
 	if (!init_all(&exp, &builtins, envp))
 		return (1);

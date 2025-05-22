@@ -14,7 +14,7 @@
 
 
 
-int ft_handel(char **args, t_shell *shell , t_expand *exp)
+int ft_handel(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
     int  i;
     

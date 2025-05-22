@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_built_unset.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/13 14:16:44 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/21 20:50:42 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	remove_var_in_env(char *arg, t_env **env)
 	}
 }
 
-int	ft_built_unset(char **args, t_shell *shell , t_expand *exp)
+int	ft_built_unset(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
 	int		i;
 
