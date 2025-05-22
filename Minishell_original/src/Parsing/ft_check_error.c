@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 16:54:53 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/19 16:54:59 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/21 16:46:36 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,28 @@ int	check_quote(char *inp, char t, int *i)
 
 int	check_pipe(char *inp)
 {
-	int	i;
+	int		i;
+	char	q;
 
 	i = 0;
 	while (inp[i])
 	{
 		if (inp[i] == '|' && inp[i + 1] == '|')
 			return (ft_print_error('s'), 0);
-		if (inp[i] == '|')
+		if (inp[i] == '\"' || inp[i] == '\'')
+		{
+			q = inp[i++];
+			while (inp[i] && inp[i] != q)
+				i++;
+			if (inp[i] == '\"' || inp[i] == '\'')
+				i++;
+		}
+		else if (inp[i] == '|')
 		{
 			i++;
 			if (inp[i] == '\0')
 				return (ft_print_error('s'), 0);
-			while (inp[i] && inp[i] == ' ')
+			while (inp[i] && inp[i] == ' ' && inp[i] == '\t')
 			{
 				if (inp[i + 1] == '|' || inp[i + 1] == '\0')
 					return (ft_print_error('s'), 0);

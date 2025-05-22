@@ -16,6 +16,7 @@ char	*ft_strdup(char *str)
 {
 	int		i;
 	char	*new;
+
 	if (!str)
 		return (NULL);
 	new = malloc(ft_strlen(str) + 1);
@@ -27,6 +28,5 @@ char	*ft_strdup(char *str)
 		new[i] = str[i];
 		i++;
 	}
-	new[i] = '\0';
-	return (new);
+	return (new[i] = '\0', new);
 }

@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/21 11:03:11 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/22 10:30:40 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 		add_history(input);
 		if (!function_parsing(input, exp->shell))
 			continue;
-		if (!ft_main_parsing(input, &cmds, exp, exp->shell))
+		if (!ft_main_parsing(input, &cmds, exp))
 			{ free(input); continue; }
 		free_old_shell(exp->shell);
 		update_shell(exp->shell, exp->env);

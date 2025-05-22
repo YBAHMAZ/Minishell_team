@@ -100,12 +100,12 @@ int	initialize_cmd_members(t_command **cmd, char **token)
 	return (1);
 }
 
-int	next_phase(t_command *cmd_lst, t_expand *exp, t_shell *shell)
+int	next_phase(t_command *cmd_lst, t_expand *exp)
 {
 	t_command	*tmp;
 
 	tmp = cmd_lst;
-	if (!ft_expanding(cmd_lst, exp, 0, NULL, shell))
+	if (!ft_expanding(cmd_lst, exp, 0, NULL))
 		return (0);
 	if (!ft_valid_cmd(tmp))
 		return (0);
@@ -113,8 +113,7 @@ int	next_phase(t_command *cmd_lst, t_expand *exp, t_shell *shell)
 	return 1;
 }
 
-int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp,
-	t_shell *shell)
+int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp)
 {
 	t_command	*cmd;
 	char		**arr;
@@ -138,7 +137,7 @@ int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp,
 			return (ft_free_array(token), ft_free_array(arr),
 				ft_lstclear_cmd(cmd_lst), 0);
 	}
-	if (!next_phase(*cmd_lst, exp, shell))
+	if (!next_phase(*cmd_lst, exp))
 		return (ft_free_array(arr), ft_lstclear_cmd(cmd_lst), 0);
 	return (ft_free_array(arr), 1);
 }

@@ -53,11 +53,24 @@ int	is_contain_quote(char *str)
 	return (0);
 }
 
+void	filling_inside_quote(char *str, char *new, int *i, int *j)
+{
+	char	quote;
+
+	quote = str[*i];
+	(*i)++;
+	while (str[*i] && str[*i] != quote)
+	{
+		new[*j] = str[*i];
+		(*j)++;
+		(*i)++;
+	}
+}
+
 char	*ft_update_args(char *str)
 {
-	int		i;
-	char	quote;
 	char	*new;
+	int		i;
 	int		j;
 
 	i = 0;
@@ -68,12 +81,7 @@ char	*ft_update_args(char *str)
 	while (str[i])
 	{
 		if (str[i] == '\"' || str[i] == '\'')
-		{
-			quote = str[i];
-			i++;
-			while (str[i] && str[i] != quote)
-				new[j++] = str[i++];
-		}
+			filling_inside_quote(str, new, &i, &j);
 		else
 		{
 			if (str[i] == 14)
@@ -88,25 +96,35 @@ char	*ft_update_args(char *str)
 	return (new[j] = '\0', free(str), new);
 }
 
+int	send_string(char **str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (is_contain_quote(str[i]))
+		{
+			str[i] = ft_update_args(str[i]);
+			if (!str[i])
+				return (0);
+		}
+		i++;
+	}
+	return (1);
+}
+
 int	ft_valid_cmd(t_command *cmd)
 {
-	int		i;
 	t_redir	*redir;
 
 	redir = NULL;
 	while (cmd)
 	{
-		i = 0;
-		while (cmd->args[i])
-		{
-			if (is_contain_quote(cmd->args[i]))
-			{
-				cmd->args[i] = ft_update_args(cmd->args[i]);
-				if (!cmd->args[i])
-					return (0);
-			}
-			i++;
-		}
+		if (cmd->str_spec && !send_string(cmd->str_spec))
+			return (0);
+		if (!send_string(cmd->args))
+			return (0);
 		redir = cmd->redirs;
 		while (redir)
 		{

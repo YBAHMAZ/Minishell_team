@@ -28,13 +28,13 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	return (0);
 }
 
-int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n, t_shell *shell)
+int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 {
 	int	i;
 
 	if (ft_is_env_var(*str, cmd, n, exp))
 	{
-		*str = ft_replace_it(*str, exp, shell);
+		*str = ft_replace_it(*str, exp);
 		if (!*str)
 			return (0);
 		i = 0;
@@ -53,7 +53,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n, t_shell *
 	return (1);
 }
 
-int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc, t_shell *shell)
+int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 {
 	int		i;
 	t_redir	*redir;
@@ -64,20 +64,20 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc, t_shell *
 		i = -1;
 		while (cmd->args[++i])
 		{
-			if (!ft_check_env_var(cmd, &cmd->args[i], exp, n, shell))
+			if (!ft_check_env_var(cmd, &cmd->args[i], exp, n))
 				return (0);
 		}
 		redir = cmd->redirs;
 		while (redir)
 		{
-			if (!ft_check_env_var(cmd, &redir->file, exp, n, shell))
+			if (!ft_check_env_var(cmd, &redir->file, exp, n))
 				return (0);
 			redir = redir->next;
 		}
 		cmd = cmd->next;
 	}
 	if (heredoc)
-		if (!ft_check_env_var(cmd, heredoc, exp, n, shell))
+		if (!ft_check_env_var(cmd, heredoc, exp, n))
 			return (0);
 	return (1);
 }
