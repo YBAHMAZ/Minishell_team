@@ -98,6 +98,7 @@ void	update_commands(t_command *cmds, t_shell *shell,
 
 	while (tmp)
 	{
+		// printf("cmd {%s}\n", tmp->args[0]);
 		if (tmp->type_spec == 1)
 		{
 			if (tmp->str_spec && tmp->str_spec[0])
@@ -137,7 +138,9 @@ void	update_commands(t_command *cmds, t_shell *shell,
 					
 					if (access(full_path, X_OK) == 0)
 					{
+						// printf("yes\n");
 						tmp->new_arg[1] = full_path;
+						// printf("cmd 2 {%s}\n", tmp->new_arg[1]);
 						break ;
 					}
 					free(full_path);
@@ -149,6 +152,7 @@ void	update_commands(t_command *cmds, t_shell *shell,
 				copy_strs_shifted(tmp->args, tmp->new_arg, 1, 2);
 			}
 		}
+		
 		tmp = tmp->next;
 	}
 }

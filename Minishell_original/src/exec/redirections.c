@@ -12,6 +12,19 @@
 
 #include "../../minishell.h"
 
+// int	is_contains(char *file)
+// {
+// 	int	i;
+
+// 	i = -1;
+// 	while (file[++i])
+// 	{
+// 		if (file[i] == ' ' || file[i] == '\t')
+// 			return (1);
+// 	}
+// 	return (0);
+// }
+
 int	open_redirection_file(t_redir *redir, int index, t_command *cmd, t_expand *exp)
 {
 	int		fd;

@@ -24,6 +24,8 @@ void handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *
 		perror("heredoc ");
 		// do hear shell exit status;
 	}
+
+	printf("---> [%s, %d]\n", delimiter, fd);
 	while (1)
 	{
 		line = readline("> ");
@@ -32,22 +34,36 @@ void handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *
 			printf("warning: heredoc delimited by end-of-file\n");
 			break ;
 		}
-		if (strcmp(line, delimiter) == 0)
+		if (ft_strcmp(line, delimiter))
 		{
 			free(line);
 			break ;
 		}
-		if (!is_contain_quote(exp->delimiter))
-		{
-			if (!ft_expanding(cmd, exp, 1, &line))
-			{
-				free(line);
-				break ;	//!________LEAK_________
-			}
-		}
-		write(fd, line, strlen(line));
-		write(fd, "\n", 1);
-		free(line);
 	}
+	// while (1)
+	// {
+	// 	line = readline("> ");
+	// 	if (!line)
+	// 	{
+	// 		printf("warning: heredoc delimited by end-of-file\n");
+	// 		break ;
+	// 	}
+	// 	if (strcmp(line, delimiter) == 0)
+	// 	{
+	// 		free(line);
+	// 		break ;
+	// 	}
+	// 	if (!is_contain_quote(exp->delimiter))
+	// 	{
+	// 		if (!ft_expanding(cmd, exp, 1, &line))
+	// 		{
+	// 			free(line);
+	// 			break ;	//!________LEAK_________
+	// 		}
+	// 	}
+	// 	write(fd, line, strlen(line));
+	// 	write(fd, "\n", 1);
+	// 	free(line);
+	// }
 	close(fd);
 }

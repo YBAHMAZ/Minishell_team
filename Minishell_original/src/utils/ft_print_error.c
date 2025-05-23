@@ -32,6 +32,8 @@ char *ft_check_error_execve(char *str)
 
 void	ft_print_error_command(char c, char *str, char *str2)
 {
+	if (c == 'r')
+		write(2, "bash: $cmd: ambiguous redirect\n", 31);
 	if (c == 'c')
 	{
 		write(2, "minishell: ", ft_strlen("minishell: "));

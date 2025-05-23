@@ -28,11 +28,26 @@ void	execute_builtin(t_command *cmd,
 	close(saved_stdout);
 }
 
+int is_ambiguous_redirect(char *filename)
+{
+	int i;
+
+	i =0;
+	while (filename[i] == ' ' || (filename[i] >= 9 && filename[i] <= 13))
+		i++;
+	return (!filename || filename[i] == '\0');
+}	
+
 // void	
 
 void	execute_child(t_command *cmd,
 		t_init_builtins *builtins, t_expand *exp, int prev_pipe_read, t_command *cmds)
 {
+	if (cmd->redirs && is_ambiguous_redirect(cmd->redirs->file))
+    {
+        printf("ambiguous redirect\n");
+        exit(127);
+    }
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
 
@@ -55,16 +70,10 @@ void	execute_child(t_command *cmd,
 		handle_builtins(cmd, builtins, exp, cmds);
 		exit(exp->shell->exit_status);
 	}
-	// if (cmd->type_spec == 1)
-	// {
-	// 	execve(cmd->str_spec[0], cmd->str_spec, shell->env);
-	// 	ft_print_error_command('c', cmd->str_spec[0], ft_check_error_execve(cmd->str_spec[0]));
-	// }
-	// else
-	// {
+
 	execve(cmd->new_arg[1], cmd->new_arg + 1, exp->shell->env);
 	ft_print_error_command('c', cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
-	// }
+
 	exit(127);
 }
 

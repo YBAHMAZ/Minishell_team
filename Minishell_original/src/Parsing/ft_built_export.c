@@ -6,11 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/05/22 10:18:21 by hkhairi          ###   ########.fr       */
-=======
-/*   Updated: 2025/05/21 12:06:18 by ybahmaz          ###   ########.fr       */
->>>>>>> c7d52478c949d6d645e729e18aa3a357aa061c9c
+/*   Updated: 2025/05/22 16:23:57 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,15 +113,13 @@ int	is_valid(char *args)
 	return (1);
 }
 
-<<<<<<< HEAD
 int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
-=======
-int	ft_built_export(char **args, t_shell *shell, t_expand *exp)
->>>>>>> c7d52478c949d6d645e729e18aa3a357aa061c9c
 {
 	int	i;
 
 	i = 1;
+	(void)shell;
+	(void)cmds;
 	if (ft_strcmp(args[0], "export") && !args[1])
 		print_env_var(exp->env);
 	else if (ft_strcmp(args[0], "export"))
@@ -135,9 +129,9 @@ int	ft_built_export(char **args, t_shell *shell, t_expand *exp)
 			if (!is_valid(args[i]))
 				ft_print_error('v');
 			else if (!add_variables_in_env(args[i], exp->env))
-				return (0);
+				return (1);
 			i++;
 		}
 	}
-	return (1);
+	return (0);
 }

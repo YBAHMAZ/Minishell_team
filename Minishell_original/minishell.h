@@ -102,7 +102,7 @@ void	init_shell(t_shell *shell, t_env *env);
 int		init_expand(char **env, t_expand *exp);
 int		init_all(t_expand **exp, t_init_builtins **builtins, char **envp);
 int		function_parsing(char *input, t_shell *shell);
-void	function_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp);
+int		function_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp);
 void	handle_input_loop(t_expand *exp, t_init_builtins *builtins);
 void	clean_exit(t_init_builtins *builtins, t_expand *exp);
 
@@ -175,7 +175,6 @@ char *ft_strchr(char *s, int c);
 char *ft_strrchr(char *s, int c);
 void update_cwd(t_shell *shell);
 char *ft_getenv(t_env *env, char *str);
-void update_cwd_manual(t_shell *shell, char *path);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 
