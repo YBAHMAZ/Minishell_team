@@ -100,7 +100,7 @@ int	initialize_cmd_members(t_command **cmd, char **token)
 	return (1);
 }
 
-int	next_phase(t_command *cmd_lst, t_expand *exp)
+static int	next_phase(t_command *cmd_lst, t_expand *exp)
 {
 	t_command	*tmp;
 

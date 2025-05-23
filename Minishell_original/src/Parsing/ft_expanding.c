@@ -18,7 +18,8 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 
 	i = 0;
 	if (!n && cmd->redirs && cmd->redirs->type == REDIR_HEREDOC)
-		return (exp->delimiter = ft_strdup(cmd->redirs->file), 0);
+		return (free(exp->delimiter), exp->delimiter = NULL,
+			exp->delimiter = ft_strdup(cmd->redirs->file), 0);
 	while (var[i])
 	{
 		if (var[i] == '$')
@@ -38,9 +39,9 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 		if (!*str)
 			return (0);
 		i = 0;
-		while ((*str)[i] && (*str)[i] != ' ')
+		while ((*str)[i] && (*str)[i] != ' ' && (*str)[i] != '\t')
 			i++;
-		if (cmd && (*str)[i] == ' ')
+		if (cmd && ((*str)[i] == ' ' || (*str)[i] == '\t'))
 		{
 			cmd->type_spec = 1;
 			cmd->str_spec = ft_split(*str, " \t");

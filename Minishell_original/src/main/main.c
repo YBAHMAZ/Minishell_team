@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/22 14:50:53 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/23 10:25:54 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ void print_command(t_command *cmd)
 int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
 {
 	*exp = malloc(sizeof(t_expand));
-	
 	if (!(*exp))
 		return (0);
 	if (!init_expand(envp, *exp))
@@ -65,51 +64,7 @@ int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
 	return (1);
 }
 
-int	function_parsing(char *input, t_shell *shell)
-{
-	if (!ft_check_error(input))
-	{
-		shell->exit_status = 2;
-		return 0;
-	}
-	if (!ft_is_separated(input))
-	{
-		input = ft_update_input(input);
-		if (!input)
-			return 0;
-	}
-
-	return 1;
-}
-
-int ft_check_herdoc(t_command *cmds)
-{
-	int i = 0;
-	// t_redir	*redir;
-
-	while (cmds)
-	{
-		i = 0;
-		t_redir *r = cmds->redirs;
-        while (r)
-        {
-			if(cmds->redirs->type == REDIR_HEREDOC)
-			{
-				i++;
-			}
-            r = r->next;
-        }
-		if (i >= 17)
-		{
-			printf("has exited\n");
-			return 0;
-		}
-		cmds = cmds->next;
-	}
-	return 1;
-}
-
-int	function_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
+void	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
 	update_commands(cmds, exp->shell, builtins);
 	// print_command(cmds);
@@ -124,6 +79,38 @@ int	function_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 	return 1;
 }
 
+int	check_return_func(char *input, t_command **cmds, t_expand *exp)
+{
+	char	*upd_inp;
+
+	upd_inp = NULL;
+	if (!ft_check_error(input))
+		return (exp->shell->exit_status = 2, 0);
+	if (!ft_is_separated(input))
+	{
+		upd_inp = ft_update_input(input);
+		if (!upd_inp)
+			return (0);
+		if (!ft_main_parsing(upd_inp, cmds, exp))
+			return (free(upd_inp), 0);
+		free(upd_inp);
+	}
+	else
+	{
+		if (!ft_main_parsing(input, cmds, exp))
+			return (free(input), 0);
+	}
+	return (1);
+}
+
+static void	next_phase(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *input)
+{
+	free_old_shell(exp->shell);
+	update_shell(exp->shell, exp->env);
+	func_execute(cmds, builtins, exp);
+	free_command_list(cmds);
+	free(input);
+}
 
 void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 {
@@ -140,25 +127,18 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 		free(prompt);
 		if (!input)
 		{
-			write(1, "\n", 1);
-			break;
+			write(1, "exit\n", 5);
+			break ;
 		}
 		if (input[0] == '\0')
-			{ free(input); continue; }
-		add_history(input);
-		if (!function_parsing(input, exp->shell))
-			continue;
-		if (!ft_main_parsing(input, &cmds, exp))
-			{ free(input); continue; }
-		free_old_shell(exp->shell);
-		update_shell(exp->shell, exp->env);
-		if (function_execute(cmds, builtins, exp) == 2)
 		{
 			free(input);
-			exit(2);
+			continue ;
 		}
-		free_command_list(cmds);
-		free(input);
+		add_history(input);
+		if (!check_return_func(input, &cmds, exp))
+			continue ;
+		next_phase(cmds, exp, builtins, input);
 	}
 }
 
