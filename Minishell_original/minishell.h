@@ -102,7 +102,7 @@ void	init_shell(t_shell *shell, t_env *env);
 int		init_expand(char **env, t_expand *exp);
 int		init_all(t_expand **exp, t_init_builtins **builtins, char **envp);
 int		function_parsing(char *input, t_shell *shell);
-int		function_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp);
+int		func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp);
 void	handle_input_loop(t_expand *exp, t_init_builtins *builtins);
 void	clean_exit(t_init_builtins *builtins, t_expand *exp);
 

@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/23 10:25:54 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/23 10:31:17 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,51 @@ int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
 	return (1);
 }
 
-void	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
+int	function_parsing(char *input, t_shell *shell)
+{
+	if (!ft_check_error(input))
+	{
+		shell->exit_status = 2;
+		return 0;
+	}
+	if (!ft_is_separated(input))
+	{
+		input = ft_update_input(input);
+		if (!input)
+			return 0;
+	}
+
+	return 1;
+}
+
+int ft_check_herdoc(t_command *cmds)
+{
+	int i = 0;
+	// t_redir	*redir;
+
+	while (cmds)
+	{
+		i = 0;
+		t_redir *r = cmds->redirs;
+        while (r)
+        {
+			if(cmds->redirs->type == REDIR_HEREDOC)
+			{
+				i++;
+			}
+            r = r->next;
+        }
+		if (i >= 17)
+		{
+			printf("has exited\n");
+			return 0;
+		}
+		cmds = cmds->next;
+	}
+	return 1;
+}
+
+int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
 	update_commands(cmds, exp->shell, builtins);
 	// print_command(cmds);
