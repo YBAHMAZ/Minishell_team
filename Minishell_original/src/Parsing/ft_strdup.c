@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 12:48:54 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/08 16:12:17 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/23 08:22:39 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,13 @@ char	*ft_strdup(char *str)
 {
 	int		i;
 	char	*new;
+
 	if (!str)
 		return (NULL);
 	new = malloc(ft_strlen(str) + 1);
 	if (!new)
 		return (NULL);
-	i = 0;	
+	i = 0;
 	while (str[i])
 	{
 		new[i] = str[i];

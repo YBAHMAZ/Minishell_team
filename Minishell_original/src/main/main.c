@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/22 11:41:50 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/23 09:29:17 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,6 @@ int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
 	return (1);
 }
 
-int	function_parsing(char *input, t_shell *shell)
-{
-	if (!ft_check_error(input))
-	{
-		shell->exit_status = 2;
-		return (0);
-	}
-	return (1);
-}
-
 void	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
 	update_commands(cmds, exp->shell, builtins);
@@ -41,22 +31,53 @@ void	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 	execute(cmds, builtins, exp);
 }
 
+int	check_return_func(char *input, t_command **cmds, t_expand *exp)
+{
+	char	*upd_inp;
+
+	upd_inp = NULL;
+	if (!ft_check_error(input))
+		return (exp->shell->exit_status = 2, 0);
+	if (!ft_is_separated(input))
+	{
+		upd_inp = ft_update_input(input);
+		if (!upd_inp)
+			return (0);
+		if (!ft_main_parsing(upd_inp, cmds, exp))
+			return (free(upd_inp), 0);
+		free(upd_inp);
+	}
+	else
+	{
+		if (!ft_main_parsing(input, cmds, exp))
+			return (free(input), 0);
+	}
+	return (1);
+}
+
+static void	next_phase(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *input)
+{
+	free_old_shell(exp->shell);
+	update_shell(exp->shell, exp->env);
+	func_execute(cmds, builtins, exp);
+	free_command_list(cmds);
+	free(input);
+}
+
 void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 {
 	char		*input;
 	char		*prompt;
 	t_command	*cmds;
-	char		*upd_inp;
 
 	while (1)
 	{
-		upd_inp = NULL;
 		prompt = build_prompt(exp->shell->cwd);
 		input = readline(prompt);
 		free(prompt);
 		if (!input)
 		{
-			write(1, "\n", 1);
+			write(1, "exit\n", 5);
 			break ;
 		}
 		if (input[0] == '\0')
@@ -65,31 +86,9 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 			continue ;
 		}
 		add_history(input);
-		if (!function_parsing(input, exp->shell))
+		if (!check_return_func(input, &cmds, exp))
 			continue ;
-		if (!ft_is_separated(input))
-		{
-			upd_inp = ft_update_input(input);
-			if (!upd_inp)
-				continue ;
-			if (!ft_main_parsing(upd_inp, &cmds, exp))
-			{
-				free(upd_inp);
-				continue ;
-			}
-			free(upd_inp);
-		}
-		else
-		{
-			if (!ft_main_parsing(input, &cmds, exp))
-			{
-				free(input);
-				continue ;
-			}
-		}
-		(free_old_shell(exp->shell), update_shell(exp->shell, exp->env),
-			func_execute(cmds, builtins, exp), free_command_list(cmds),
-			free(input));
+		next_phase(cmds, exp, builtins, input);
 	}
 }
 

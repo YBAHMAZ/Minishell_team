@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 16:54:53 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/21 16:46:36 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/23 08:51:23 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,21 @@ int	check_quote(char *inp, char t, int *i)
 	return (0);
 }
 
+static void	skip_inside_quote(int *i, char *inp)
+{
+	char	q;
+
+	q = inp[*i];
+	(*i)++;
+	while (inp[*i] && inp[*i] != q)
+		(*i)++;
+	if (inp[*i] == '\"' || inp[*i] == '\'')
+		(*i)++;
+}
+
 int	check_pipe(char *inp)
 {
 	int		i;
-	char	q;
 
 	i = 0;
 	while (inp[i])
@@ -38,19 +49,12 @@ int	check_pipe(char *inp)
 		if (inp[i] == '|' && inp[i + 1] == '|')
 			return (ft_print_error('s'), 0);
 		if (inp[i] == '\"' || inp[i] == '\'')
-		{
-			q = inp[i++];
-			while (inp[i] && inp[i] != q)
-				i++;
-			if (inp[i] == '\"' || inp[i] == '\'')
-				i++;
-		}
+			skip_inside_quote(&i, inp);
 		else if (inp[i] == '|')
 		{
-			i++;
-			if (inp[i] == '\0')
+			if (inp[++i] == '\0')
 				return (ft_print_error('s'), 0);
-			while (inp[i] && inp[i] == ' ' && inp[i] == '\t')
+			while (inp[i] && (inp[i] == ' ' || inp[i] == '\t'))
 			{
 				if (inp[i + 1] == '|' || inp[i + 1] == '\0')
 					return (ft_print_error('s'), 0);
@@ -102,19 +106,12 @@ int	check_redirection(char *inp, int *i)
 int	ft_is_token_valid(char *inp)
 {
 	int		i;
-	char	q;
 
 	i = 0;
 	while (inp[i])
 	{
 		if (inp[i] == '\"' || inp[i] == '\'')
-		{
-			q = inp[i++];
-			while (inp[i] && inp[i] != q)
-				i++;
-			if (inp[i] == '\"' || inp[i] == '\'')
-				i++;
-		}
+			skip_inside_quote(&i, inp);
 		else if (inp[i] == '>' || inp[i] == '<')
 		{
 			if (!check_redirection(inp, &i))
@@ -128,7 +125,7 @@ int	ft_is_token_valid(char *inp)
 
 //int main(void)
 //{
-//	char	inp1[] = "ls << <";
-//	printf("result : %d\n", ft_is_token_valid(inp1));
+//	char	inp1[] = "ls\t\t\t|                                hi \">\"";
+//	printf("result : %d\n", ft_check_error(inp1));
 //	return 0;
 //}

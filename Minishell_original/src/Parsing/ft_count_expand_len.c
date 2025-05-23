@@ -6,11 +6,20 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/22 13:13:25 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/23 09:54:48 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
+void	skip_end_of_quote(char *var, int *i, int *len, char c)
+{
+	if (var[*i] == c)
+	{
+		(*i)++;
+		(*len)++;
+	}
+}
 
 int	single_quote_len(char *var, int *i)
 {
@@ -23,12 +32,7 @@ int	single_quote_len(char *var, int *i)
 		(*i)++;
 		len++;
 	}
-	if (var[*i] == '\'')
-	{
-		(*i)++;
-		len++;
-	}
-	return (len);
+	return (skip_end_of_quote(var, i, &len, '\''), len);
 }
 
 int	get_env_value_len(char *var, int *i, t_env *env)
@@ -41,7 +45,8 @@ int	get_env_value_len(char *var, int *i, t_env *env)
 	len = 0;
 	head = env;
 	(*i)++;
-	while (var[(*i) + j] && (var[(*i) + j] == '_' || ft_is_alpha(var[(*i) + j]) || ft_is_digit(var[(*i) + j])))
+	while (var[(*i) + j] && (var[(*i) + j] == '_'
+			|| ft_is_alpha(var[(*i) + j]) || ft_is_digit(var[(*i) + j])))
 		j++;
 	while (env)
 	{
@@ -81,7 +86,8 @@ int	double_quote_len(char *var, int *i, t_env *env, t_shell *shell)
 	(*i)++;
 	while (var[*i] && var[*i] != '\"')
 	{
-		if (var[*i] == '$' && (var[(*i) + 1] == '$' || ft_is_digit(var[(*i) + 1])))
+		if (var[*i] == '$' && (var[(*i) + 1] == '$'
+				|| ft_is_digit(var[(*i) + 1])))
 			(*i) += 2;
 		else if (var[*i] == '$' && (var[(*i) + 1] == '_' || ft_is_alpha(var[(*i) + 1])))
 			len += get_env_value_len(var, i, env);
@@ -98,12 +104,7 @@ int	double_quote_len(char *var, int *i, t_env *env, t_shell *shell)
 			(*i)++;
 		}
 	}
-	if (var[*i] == '\"')
-	{
-		(*i)++;
-		len++;
-	}
-	return (len);
+	return (skip_end_of_quote(var, i, &len, '\"'), len);
 }
 
 int	unquote_len(char *var, int *i, t_env *env, t_shell *shell)
@@ -113,7 +114,8 @@ int	unquote_len(char *var, int *i, t_env *env, t_shell *shell)
 	len = 0;
 	if (var[*i] == '$' && (var[(*i) + 1] == '$' || ft_is_digit(var[(*i) + 1])))
 		(*i) += 2;
-	else if (var[(*i)] == '$' && var[(*i) + 1] && (var[(*i) + 1] == '_' || ft_is_alpha(var[(*i) + 1])))
+	else if (var[(*i)] == '$' && var[(*i) + 1]
+		&& (var[(*i) + 1] == '_' || ft_is_alpha(var[(*i) + 1])))
 		len += get_env_value_len(var, i, env);
 	else if (var[*i] == '$' && var[(*i) + 1] == '?')
 	{

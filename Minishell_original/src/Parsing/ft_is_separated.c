@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/20 17:44:20 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/23 08:25:11 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ char	*ft_update_input(char *inp)
 	return (new[j] = '\0', new);
 }
 
-void	skip_inside_quote(int *i, char *inp)
+static void	skip_inside_quote(int *i, char *inp)
 {
 	char	q;
 
