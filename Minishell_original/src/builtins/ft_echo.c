@@ -18,7 +18,7 @@ int check_arg(char *str)
 
 	if (str[i] == '-')
 		i++;
-	while (str[i] == 'n')
+	while (str[i] == 'n' && str[0] == '-')
 		i++;
 	if (str[i] == '\0')
 		return 1;

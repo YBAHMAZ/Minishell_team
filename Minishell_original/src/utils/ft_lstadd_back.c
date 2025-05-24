@@ -16,7 +16,6 @@ int	ft_lstadd_back_command(t_command **lst, t_command *new)
 {
 	t_command	*temp;
 
-	
 	if (!lst || !new)
 		return (0);
 	if (*lst == NULL)
@@ -35,7 +34,6 @@ int	ft_lstadd_back_redir(t_redir **lst, t_redir *new)
 {
 	t_redir	*temp;
 
-	
 	if (!lst || !new)
 		return (0);
 	if (*lst == NULL)
