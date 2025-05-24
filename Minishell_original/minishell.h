@@ -59,14 +59,21 @@ typedef struct s_command
 	struct s_command	*next;
 }	t_command;
 
+typedef struct s_list
+{
+	char *content;
+	struct s_list *next;
+} t_list;
+
 typedef struct s_shell
 {
     char    **env;
     int     exit_status;
-    int     heredoc_fd;
+    int     heredoc_count;
     pid_t   pid;
     char **path;
 	char *cwd;
+	t_list	*heredoc_files;
 } t_shell;
 
 typedef struct s_env
@@ -152,7 +159,10 @@ void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *
 int		handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_command *cmds);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);
-char *ft_check_error_execve(char *str);
+char	*ft_check_error_execve(char *str);
+t_list	*ft_listnew_herdoc(char *content);
+int		ft_lstadd_back_heredoc(t_list **lst, t_list *new);
+void	cleanup_heredocs(t_shell *shell);
 
 /* build prompt*/
 char	*build_prompt(char *env_cwd);

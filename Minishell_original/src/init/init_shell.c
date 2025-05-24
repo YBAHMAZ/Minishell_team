@@ -120,9 +120,9 @@ void init_shell(t_shell *shell, t_env *env)
     update_cwd(shell);
     shell->env = str_envp(env);
     shell->exit_status = 0;
-    shell->heredoc_fd = -1;
+    shell->heredoc_count = 0;
     shell->pid = -1;
-
+    shell->heredoc_files = NULL;
     char *path_value = ft_getenv(env, "PATH");
     if (path_value)
     {
@@ -132,12 +132,16 @@ void init_shell(t_shell *shell, t_env *env)
 	return ;
 }
 
+
+
+
 void free_old_shell(t_shell *shell)
 {
     ft_free_array(shell->env);
     shell->env = NULL;
     ft_free_array(shell->path);
     shell->path = NULL;
+    // cleanup_heredocs(shell);                                            
     // if (shell->cwd)
 	// 	free(shell->cwd);
     // shell->cwd = NULL;
@@ -153,4 +157,5 @@ void update_shell(t_shell *shell, t_env *env)
         shell->path = ft_split(path_value, ":");
     else
         shell->path = NULL;
+    
 }
