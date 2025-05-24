@@ -69,3 +69,23 @@ int	ft_lstadd_back_env(t_env **lst, t_env *new)
 	new->back = tmp;
 	return (1);
 }
+
+
+int	ft_lstadd_back_heredoc(t_list **lst, t_list *new)
+{
+	t_list	*temp;
+
+	
+	if (!lst || !new)
+		return (0);
+	if (*lst == NULL)
+	{
+		*lst = new;
+		return (1);
+	}
+	temp = *lst;
+	while (temp->next)
+		temp = temp->next;
+	temp->next = new;
+	return (1);
+}

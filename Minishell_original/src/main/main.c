@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/23 10:31:17 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/23 20:01:26 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,6 +108,9 @@ int ft_check_herdoc(t_command *cmds)
 	return 1;
 }
 
+
+
+
 int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
 	update_commands(cmds, exp->shell, builtins);
@@ -115,11 +118,12 @@ int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 	if (!ft_check_herdoc(cmds))
 	{
 		free_command_list(cmds);
-		ft_free_expand(exp);
-		free_builtins(builtins);
+		// cleanup_heredocs(exp->shell);
 		return 2;
 	}
 	execute(cmds, builtins, exp);
+	// printf("hamza\n");
+	// cleanup_heredocs(exp->shell);
 	return 1;
 }
 
@@ -147,13 +151,19 @@ int	check_return_func(char *input, t_command **cmds, t_expand *exp)
 	return (1);
 }
 
-static void	next_phase(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *input)
+
+int	next_phase(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *input)
 {
 	free_old_shell(exp->shell);
 	update_shell(exp->shell, exp->env);
-	func_execute(cmds, builtins, exp);
+	if (2 ==func_execute(cmds, builtins, exp))
+	{
+		free(input);
+		return 0;
+	}
 	free_command_list(cmds);
 	free(input);
+	return 1;
 }
 
 void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
@@ -182,7 +192,8 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 		add_history(input);
 		if (!check_return_func(input, &cmds, exp))
 			continue ;
-		next_phase(cmds, exp, builtins, input);
+		if (!next_phase(cmds, exp, builtins, input))
+			break;
 	}
 }
 

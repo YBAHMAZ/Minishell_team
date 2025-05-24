@@ -77,6 +77,7 @@ void	execute_child(t_command *cmd,
 	exit(127);
 }
 
+
 void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell)
 {
 	int	status;
