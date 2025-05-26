@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/24 16:07:50 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/24 18:07:09 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,23 +62,6 @@ int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
 	init_shell((*exp)->shell, (*exp)->env);
 	ft_init_builtins(builtins);
 	return (1);
-}
-
-int	function_parsing(char *input, t_shell *shell)
-{
-	if (!ft_check_error(input))
-	{
-		shell->exit_status = 2;
-		return 0;
-	}
-	if (!ft_is_separated(input))
-	{
-		input = ft_update_input(input);
-		if (!input)
-			return 0;
-	}
-
-	return 1;
 }
 
 int ft_check_herdoc(t_command *cmds)

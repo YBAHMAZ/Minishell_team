@@ -38,6 +38,12 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 		*str = ft_replace_it(*str, exp);
 		if (!*str)
 			return (0);
+		int j = 0;
+		while (str[j])
+		{
+			printf("str[%d] = %s\n", j, str[j]);
+			j++;
+		}
 		i = 0;
 		while ((*str)[i] && (*str)[i] != ' ' && (*str)[i] != '\t')
 			i++;

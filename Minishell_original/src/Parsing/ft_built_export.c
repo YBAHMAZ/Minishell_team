@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/24 13:22:23 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/26 15:38:23 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,7 @@ int	is_valid(char *args)
 	int	i;
 
 	i = 0;
+	//printf("arg = [%s]\n", args);
 	if (ft_is_digit(args[0]) || args[0] == '+' || args[0] == '=')
 		return (0);
 	while (args[i] && args[i] != '=')
@@ -135,17 +136,27 @@ int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds
 {
 	int	i;
 
-	i = 1;
 	(void)shell;
-	(void)cmds;
 	if (ft_strcmp(args[0], "export") && !args[1])
 		print_env_var(exp->env);
-	else if (ft_strcmp(args[0], "export"))
+	
+	if (ft_strcmp(args[0], "export") && args[1])
 	{
+		i = 0;
+		while (cmds->str_spec && cmds->str_spec[i])
+		{
+			//printf("str_spec[%i] = %s\n", i, cmds->str_spec[i]);
+			if (!is_valid(cmds->str_spec[i]))
+				(ft_print_error('v'));
+			else if (!add_variables_in_env(cmds->str_spec[i], exp->env))
+				return (127);
+			i++;
+		}
+		i = 1;
 		while (args[i])
 		{
 			if (!is_valid(args[i]))
-				ft_print_error('v');
+				(ft_print_error('v'));
 			else if (!add_variables_in_env(args[i], exp->env))
 				return (127);
 			i++;
