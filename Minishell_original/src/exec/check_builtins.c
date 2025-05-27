@@ -51,10 +51,10 @@ int handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_
     cmd_name = basename(cmd->args[0]);
 	while (cur)
 	{
-		if (strcmp(cmd_name, cur->name) == 0)
+		if (ft_strcmp(cmd_name, cur->name))
 		{
 			status = cur->func(cmd->args, exp->shell, exp, cmds);
-			exp->shell->exit_status = status;
+			exit__status(status, 0);
 			return (1);
 		}
 		cur = cur->next;

@@ -28,6 +28,7 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <stdbool.h>
+#include <limits.h>
 
 /*** ENUMS ***/
 typedef enum e_redir_type
@@ -42,6 +43,7 @@ typedef enum e_redir_type
 typedef struct s_redir
 {
     char            *file;
+	char			*heredoc_path;
     t_redir_type    type;
     struct s_redir *next;
 } t_redir;
@@ -56,8 +58,10 @@ typedef struct s_command
 	t_redir				*redirs;
 	int					type_spec;
 	char				**str_spec;
+	char				*full_path;
 	struct s_command	*next;
 }	t_command;
+
 
 typedef struct s_list
 {
@@ -70,9 +74,11 @@ typedef struct s_shell
     char    **env;
     int     exit_status;
     int     heredoc_count;
-    pid_t   pid;
+    pid_t   *pid;
     char **path;
 	char *cwd;
+	int prev_pipe_read;
+	int nb_pids;
 	t_list	*heredoc_files;
 } t_shell;
 
@@ -102,6 +108,7 @@ typedef struct s_init_builtins
 } t_init_builtins;
 
 
+char	*generate_heredoc_filename(int index);
 
 /*** FUNCTION PROTOTYPES ***/
 /* Main */
@@ -143,7 +150,8 @@ int			ft_is_token_valid(char *inp);
 int			ft_valid_cmd(t_command *cmd);
 int			ft_expanding(t_command *cmd, t_expand *exp, int n, char **heredoc);
 char		*ft_replace_it(char *var, t_expand *exp);
-int			ft_count_expand_len(char *var, t_env *env, t_shell *shell);
+// int			ft_count_expand_len(char *var, t_env *env, t_shell *shell);
+int			ft_count_expand_len(char *var, t_expand *exp);
 int			ft_is_digit(char c);
 int			ft_is_alpha(char c);
 int			ft_extract_key_value(char *env, char **key, char **value);
@@ -176,7 +184,6 @@ int		builtin_cd(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_echo(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_exit(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_pwd(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
-int		ft_handel(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		ft_built_unset(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
@@ -197,6 +204,8 @@ void	update_shell(t_shell *shell, t_env *env);
 /* Signals */
 void	handle_signal(int sig);
 void	setup_signals();
+int	exit__status(int status, int flag);
+
 
 // free 
 void	free_redirs(t_redir *redir);

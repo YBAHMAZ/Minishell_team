@@ -2,7 +2,7 @@ CC = cc
 CFLAGS = -I. -fsanitize=address -g #-Wall -Wextra -Werror 
 
 SRC_MAIN = ./src/main/main.c layout.c 
-SRC_BUILTINS = ./src/builtins/ft_cd.c  ./src/builtins/ft_echo.c   ./src/builtins/ft_exit.c   ./src/builtins/ft_handel.c  ./src/builtins/ft_pwd.c ./src/builtins/ft_env.c 
+SRC_BUILTINS = ./src/builtins/ft_cd.c  ./src/builtins/ft_echo.c   ./src/builtins/ft_exit.c  ./src/builtins/ft_pwd.c ./src/builtins/ft_env.c 
 SRC_EXEC = ./src/exec/check_builtins.c  ./src/exec/commands_update.c  ./src/exec/executer.c    ./src/exec/heredoc.c   ./src/exec/redirections.c
 SRC_FREE = ./src/free_minishell/free_minishell.c
 SRC_INIT = ./src/init/init_shell.c ./src/init/init_builtins_func.c ./src/init/init_expand.c

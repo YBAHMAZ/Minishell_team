@@ -1,0 +1,37 @@
+ ➜ [/home/hkhairi/Desktop/last_minishell/Minishell_original] $ << t  << r cat
+> 
+> 
+> fds
+> dsfs
+> dds
+> fsd
+> gs
+> fg
+> sg
+> sg
+> ds
+> 
+minishell: warning: heredoc delimited by end-of-file
+> fdgfdzfdg^C
+
+
+=================================================================
+==4835==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 20 byte(s) in 1 object(s) allocated from:
+    #0 0x7ff51ef0f3f7 in malloc (/usr/lib/x86_64-linux-gnu/libasan.so.8+0x1033f7) (BuildId: d25e67d2640b00cfc20b3055f750dc7b71017cb3)
+    #1 0x55b7bd15975e in ft_strjoin src/utils/ft_strjoin.c:25
+    #2 0x55b7bd149d38 in generate_heredoc_filename src/exec/redirections.c:36
+    #3 0x55b7bd149ec7 in open_redirection_file src/exec/redirections.c:57
+    #4 0x55b7bd14a1fe in handle_redirections src/exec/redirections.c:103
+    #5 0x55b7bd148cf9 in execute_child src/exec/executer.c:65
+    #6 0x55b7bd14954e in execute src/exec/executer.c:123
+    #7 0x55b7bd145d43 in func_execute src/main/main.c:124
+    #8 0x55b7bd145f4e in next_phase src/main/main.c:159
+    #9 0x55b7bd14621a in handle_input_loop src/main/main.c:195
+    #10 0x55b7bd1464a6 in main /home/hkhairi/Desktop/last_minishell/Minishell_original/layout.c:30
+    #11 0x7ff51ebdb187 in __libc_start_call_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a187) (BuildId: 2890b41de26262042831874e91ff2f647c9db3a5)
+    #12 0x7ff51ebdb24a in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a24a) (BuildId: 2890b41de26262042831874e91ff2f647c9db3a5)
+    #13 0x55b7bd1453a4 in _start ../sysdeps/x86_64/start.S:115
+
+SUMMARY: AddressSanitizer: 20 byte(s) leaked in 1 allocation(s).

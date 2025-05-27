@@ -31,6 +31,7 @@ void	handle_heredoc(char *delimiter, char *name_file, t_command *cmd,
 	{
 		perror("minishell: heredoc");
 		exp->shell->exit_status = 1;
+		exit__status(exp->shell->exit_status, 0);
 		return ;
 	}
 	original_sigint = signal(SIGINT, sigint_heredoc);

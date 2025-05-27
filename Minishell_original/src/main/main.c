@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/24 18:07:09 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/27 10:57:16 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ int	check_return_func(char *input, t_command **cmds, t_expand *exp)
 
 	upd_inp = NULL;
 	if (!ft_check_error(input))
-		return (exp->shell->exit_status = 2, 0);
+		return (exp->shell->exit_status = 2, exit__status(exp->shell->exit_status, 0), 0);
 	if (!ft_is_separated(input))
 	{
 		upd_inp = ft_update_input(input);
@@ -138,7 +138,9 @@ int	check_return_func(char *input, t_command **cmds, t_expand *exp)
 int	next_phase(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *input)
 {
 	free_old_shell(exp->shell);
+	
 	update_shell(exp->shell, exp->env);
+	
 	if (2 ==func_execute(cmds, builtins, exp))
 	{
 		free(input);
@@ -157,10 +159,15 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 
 	while (1)
 	{
+		
 		prompt = build_prompt(exp->shell->cwd);
 		g_signal = -1;
+
 		input = readline(prompt);
+		exp->shell->exit_status = exit__status(0, 1);
 		g_signal = 1;
+		// printf("0 exit statuc [%d]\n", exp->shell->exit_status);
+	
 		free(prompt);
 		if (!input)
 		{
@@ -173,10 +180,13 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 			continue ;
 		}
 		add_history(input);
+		// printf("1 exit statuc [%d]\n", exp->shell->exit_status);
 		if (!check_return_func(input, &cmds, exp))
 			continue ;
+		// printf("2 exit statuc [%d]\n", exp->shell->exit_status);
 		if (!next_phase(cmds, exp, builtins, input))
 			break;
+		// printf("3 exit statuc [%d]\n", exp->shell->exit_status);	
 	}
 }
 

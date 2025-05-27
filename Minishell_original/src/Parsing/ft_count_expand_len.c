@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_count_expand_len.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/23 09:54:48 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/25 22:32:25 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,7 +132,8 @@ int	unquote_len(char *var, int *i, t_env *env, t_shell *shell)
 	return (len);
 }
 
-int	ft_count_expand_len(char *var, t_env *env, t_shell *shell)
+// int	ft_count_expand_len(char *var, t_env *env, t_shell *shell)
+int	ft_count_expand_len(char *var, t_expand *exp)
 {
 	int	len;
 	int	i;
@@ -149,9 +150,9 @@ int	ft_count_expand_len(char *var, t_env *env, t_shell *shell)
 		if (var[i] == '\'')
 			len += single_quote_len(var, &i);
 		else if (var[i] == '\"')
-			len += double_quote_len(var, &i, env, shell);
+			len += double_quote_len(var, &i, exp->env, exp->shell);
 		else
-			len += unquote_len(var, &i, env, shell);
+			len += unquote_len(var, &i, exp->env, exp->shell);
 	}
 	return (len);
 }

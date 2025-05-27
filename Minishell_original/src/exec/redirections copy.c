@@ -14,29 +14,23 @@
 
 char	*generate_heredoc_filename(int index)
 {
-	char	*pid_str;
 	char	*index_str;
 	char	*filename;
 
-	pid_str = ft_itoa(getpid());
 	index_str = ft_itoa(index);
-	if (!pid_str || !index_str)
+	if (!index_str)
 	{
-		free(pid_str);
 		free(index_str);
 		return (NULL);
 	}
-	filename = ft_strjoin("./tmp/heredoc_", pid_str);
-	free(pid_str);
+	filename = ft_strjoin("./tmp/heredoc_", index_str);
 	if (!filename)
 	{
 		free(index_str);
 		return (NULL);
 	}
-	pid_str = ft_strjoin(filename, index_str);
-	free(filename);
 	free(index_str);
-	return (pid_str);
+	return (filename);
 }
 
 int	open_redirection_file(t_redir *redir, t_command *cmd, t_expand *exp)
