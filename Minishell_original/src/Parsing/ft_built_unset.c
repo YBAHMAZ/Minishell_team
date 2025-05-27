@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/24 14:04:57 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/27 15:26:37 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	remove_var_in_env(char *arg, t_env **env)
 	}
 }
 
-int	ft_built_unset(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
+int	ft_built_unset(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
 	int		i;
 

@@ -6,11 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 08:29:11 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 08:31:51 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/27 12:53:47 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../../minishell.h"
 
 int	check_quote(char *inp, char t, int *i)
 {

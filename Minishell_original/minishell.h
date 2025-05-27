@@ -125,6 +125,7 @@ void	ft_print_error_command(char c, char *str, char *str2);
 
 /* Parser */
 int			ft_main_parsing(char *inp, t_command **command_list, t_expand *exp);
+int			initialize_cmd_members(t_command **cmd, char **token);
 int			ft_check_error(char	*inp);
 int			ft_strstr(char *haystack, char *needle);
 int			ft_strcmp(char *s1, char *s2);
@@ -146,6 +147,7 @@ void		ft_print_error(char c);
 void		ft_free_array(char **arr);
 int			ft_is_separated(char *inp);
 char		*ft_update_input(char *inp);
+int			ft_update_inp_len(char *inp);
 int			ft_is_token_valid(char *inp);
 int			ft_valid_cmd(t_command *cmd);
 int			ft_expanding(t_command *cmd, t_expand *exp, int n, char **heredoc);
@@ -156,10 +158,13 @@ int			ft_is_digit(char c);
 int			ft_is_alpha(char c);
 int			ft_extract_key_value(char *env, char **key, char **value);
 char 		*ft_readline(const char *prompt);
+char		*ft_update_args(char *str);
 int			is_contain_quote(char *str);
 int			check_redirection(char *inp, int *i);
 int			check_pipe(char *inp);
 int			check_quote(char *inp, char t, int *i);
+void		ft_get_env_value(t_expand *exp, char *var);
+int			ft_exit_status(t_expand *exp, t_shell *shell);
 
 
 /* Execution */
