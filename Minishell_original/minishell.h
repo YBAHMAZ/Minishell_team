@@ -149,6 +149,9 @@ int			ft_is_alpha(char c);
 int			ft_extract_key_value(char *env, char **key, char **value);
 char 		*ft_readline(const char *prompt);
 int			is_contain_quote(char *str);
+int			check_redirection(char *inp, int *i);
+int			check_pipe(char *inp);
+int			check_quote(char *inp, char t, int *i);
 
 
 /* Execution */

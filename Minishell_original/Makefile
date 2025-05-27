@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -I. #-g -fsanitize=leak #-fsanitize=address -g #-Wall -Wextra -Werror 
+CFLAGS = -I. -fsanitize=address -g #-Wall -Wextra -Werror 
 
 SRC_MAIN = ./src/main/main.c layout.c 
 SRC_BUILTINS = ./src/builtins/ft_cd.c  ./src/builtins/ft_echo.c   ./src/builtins/ft_exit.c   ./src/builtins/ft_handel.c  ./src/builtins/ft_pwd.c ./src/builtins/ft_env.c 
@@ -8,7 +8,7 @@ SRC_FREE = ./src/free_minishell/free_minishell.c
 SRC_INIT = ./src/init/init_shell.c ./src/init/init_builtins_func.c ./src/init/init_expand.c
 SRC_PARSING = 	./src/Parsing/main_parsing.c 	./src/Parsing/ft_check_error.c \
 			src/Parsing/ft_lstclear.c src/Parsing/ft_free_array.c src/Parsing/ft_is_separated.c \
-			src/Parsing/ft_valid_cmd.c src/Parsing/ft_extract_key_value.c \
+			src/Parsing/ft_valid_cmd.c src/Parsing/ft_extract_key_value.c src/Parsing/ft_token_quote_pipe.c \
 			src/Parsing/ft_expanding.c src/Parsing/ft_replace_it.c src/Parsing/ft_count_expand_len.c src/Parsing/ft_readline.c \
 			src/Parsing/ft_built_export.c src/Parsing/ft_built_unset.c src/Parsing/ft_is_digit_alpha.c
 SRC_PROMPT = ./src/prompt/prompt.c

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/26 15:38:23 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/27 09:48:39 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,12 +135,29 @@ int	is_valid(char *args)
 int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
 	int	i;
+	int	n;
 
 	(void)shell;
+	n = 0;
 	if (ft_strcmp(args[0], "export") && !args[1])
 		print_env_var(exp->env);
-	
-	if (ft_strcmp(args[0], "export") && args[1])
+	else if (ft_strcmp(args[0], "export"))
+	{
+		i = 1;
+		while (args[i])
+		{
+			if (args[i][0] == '\0')
+				i++;
+			else
+			{
+				n = 1;
+				break;
+			}
+		}
+		if (!n)
+			print_env_var(exp->env);
+	}
+	if (ft_strcmp(args[0], "export") && n)
 	{
 		i = 0;
 		while (cmds->str_spec && cmds->str_spec[i])
@@ -155,7 +172,12 @@ int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds
 		i = 1;
 		while (args[i])
 		{
-			if (!is_valid(args[i]))
+			if (!args[i][0])
+			{
+				i++;
+				continue;
+			}
+			else if (!is_valid(args[i]))
 				(ft_print_error('v'));
 			else if (!add_variables_in_env(args[i], exp->env))
 				return (127);
