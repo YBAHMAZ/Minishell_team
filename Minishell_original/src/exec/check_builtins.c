@@ -12,22 +12,12 @@
 
 #include "../../minishell.h"
 
-char *basename(char *path)
-{
-    if (!path)
-        return NULL;
-    char *slash = ft_strrchr(path, '/');
-    if (slash)
-        return slash + 1;
-    return path;
-}
-
 int ft_is_builtins(t_command *cmd, t_init_builtins *builtins)
 {
     if (!cmd->args || !cmd->args[0])
         return 0;
 	t_init_builtins *cur = builtins;
-    char *cmd_name = basename(cmd->args[0]);
+    char *cmd_name = cmd->args[0];
 	while (cur)
 	{
 		if (strcmp(cmd_name, cur->name) == 0)
@@ -48,7 +38,7 @@ int handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_
     if (!cmd->args || !cmd->args[0])
         return 0;
 	cur = builtins;
-    cmd_name = basename(cmd->args[0]);
+    cmd_name = cmd->args[0];
 	while (cur)
 	{
 		if (ft_strcmp(cmd_name, cur->name))

@@ -14,6 +14,8 @@
 
 char *ft_strdup_cd_2(char *str, char *str2)
 {
+	if (!str || !str2)
+		return NULL;
 	int lent1 = ft_strlen(str);
 	int lent2 = ft_strlen(str2);
 	int i = 0;
@@ -36,6 +38,8 @@ char *ft_strdup_cd_2(char *str, char *str2)
 
 char *ft_strdup_cd_(char *str)
 {
+	if (!str)
+		return NULL;
 	int lent1 = ft_strlen(str);
 	int i = 0;
 	char *new = (char *)malloc(sizeof(char) * (lent1 + 1));
@@ -71,24 +75,37 @@ int ft_count_arg(char **arg)
 	return 1;
 }
 
+char *str_cheak(char *str)
+{
+	if (str == NULL)
+		return 
+}
+
 int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
     char *path;
     (void)exp;
+	char *str;
 
 	if (!ft_count_arg(args))
 	{
 		return 1;
 	}
     else if (args[1] == NULL)
+	{
+		str = ft_getenv(exp->env, "HOME");
         path = ft_strdup_cd_(ft_getenv(exp->env, "HOME"));
+	}
     else if (check_if(args[1]))
+	{
+		
         path = ft_strdup_cd_2(ft_getenv(exp->env, "HOME"), args[1] + 1);
+	}
     else
         path = ft_strdup_cd_(args[1]);
     if (!path)
     {
-        write(2, "cd: HOME not set\n", 17);
+        // write(2, "cd: HOME not set\n", 17);
         return (1);
     }
     if (chdir(path) != 0)
