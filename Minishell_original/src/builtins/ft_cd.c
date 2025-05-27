@@ -74,7 +74,7 @@ int ft_count_arg(char **arg)
 	}
 	return 1;
 }
-
+// if we do unset HOME
 char *str_cheak(char *str)
 {
 	if (str == NULL)

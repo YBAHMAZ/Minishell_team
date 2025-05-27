@@ -59,6 +59,7 @@ typedef struct s_command
 	int					type_spec;
 	char				**str_spec;
 	char				*full_path;
+	int					is_exp;
 	struct s_command	*next;
 }	t_command;
 

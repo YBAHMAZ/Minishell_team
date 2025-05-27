@@ -23,7 +23,7 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	while (var[i])
 	{
 		if (var[i] == '$')
-			return (1);
+			return (cmd->is_exp = 1, 1);
 		i++;
 	}
 	return (0);
