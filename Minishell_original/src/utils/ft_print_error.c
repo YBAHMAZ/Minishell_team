@@ -20,15 +20,13 @@ void	ft_print_error(char c)
 		write(2, "export: not a valid identifier\n", 31);
 }
 
-
-char *ft_check_error_execve(char *str)
+char	*ft_check_error_execve(char *str)
 {
 	if (ft_strchr(str, '/'))
-		return "No such file or directory";
+		return ("No such file or directory");
 	else
-		return "command not found";
+		return ("command not found");
 }
-
 
 void	ft_print_error_command(char c, char *str, char *str2)
 {
@@ -52,5 +50,3 @@ void	ft_print_error_command(char c, char *str, char *str2)
 	if (c == 'k')
 		write(2, str, ft_strlen(str));
 }
-
-

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_built_unset.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/22 10:36:02 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/24 14:04:57 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,11 @@ void	remove_var_in_env(char *arg, t_env **env)
 {
 	t_env	*cur;
 
+	if (arg[0] == '_')
+	{
+		printf("is\n");
+		return ;
+	}
 	cur = *env;
 	while (cur)
 	{

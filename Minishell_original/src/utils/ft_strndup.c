@@ -16,7 +16,7 @@ char	*ft_strndup(char *str, int n)
 {
 	int		i;
 	char	*new;
-	
+
 	new = malloc(n + 1);
 	i = 0;
 	while (str[i] && i < n)

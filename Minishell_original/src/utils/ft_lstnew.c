@@ -16,7 +16,6 @@ t_command	*ft_lstnew_command(char **args)
 {
 	t_command	*new;
 
-	//* check if args is NULL
 	if (!args || *args == NULL)
 		return (NULL);
 	new = malloc(sizeof(t_command));
@@ -27,6 +26,7 @@ t_command	*ft_lstnew_command(char **args)
 	new->next = NULL;
 	return (new);
 }
+
 t_env	*ft_lstnew_env(char *env)
 {
 	t_env	*new;
@@ -45,7 +45,6 @@ t_redir	*ft_lstnew_redir(char *file, t_redir_type type)
 {
 	t_redir	*new;
 
-	//* check if args is NULL
 	new = malloc(sizeof(t_redir));
 	if (!new)
 		return (NULL);

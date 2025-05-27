@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/25 21:54:48 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/27 10:40:58 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,8 @@ void	ft_get_env_value(t_expand *exp, char *var)
 	exp->i++;
 	j = 0;
 	while (var[exp->i + j]
-		&& (var[exp->i + j] == '_' || ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
+		&& (var[exp->i + j] == '_'
+			|| ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
 		j++;
 	ft_search_in_env(exp, var, j);
 	exp->i += j;
@@ -91,7 +92,8 @@ int	ft_double_quote(t_expand *exp, char *var, t_shell *shell)
 				return (0);
 			exp->i += 2;
 		}
-		else if (var[exp->i] == '$' && (var[exp->i + 1] == '_' || ft_is_alpha(var[exp->i + 1])))
+		else if (var[exp->i] == '$'
+			&& (var[exp->i + 1] == '_' || ft_is_alpha(var[exp->i + 1])))
 			ft_get_env_value(exp, var);
 		else
 			exp->new[exp->k++] = var[exp->i++];

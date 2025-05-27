@@ -1,4 +1,0 @@
-/*   main.c                                             :+:      :+:    :+:   */
-int	main(int argc, char **argv, char **envp)
-// int	main(int argc, char **argv, char **envp)
-// 		if (!ft_main_parsing(input, &cmds, exp))

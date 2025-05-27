@@ -22,7 +22,7 @@ char	*ft_strdup(char *str)
 	new = malloc(ft_strlen(str) + 1);
 	if (!new)
 		return (NULL);
-	i = 0;	
+	i = 0;
 	while (str[i])
 	{
 		new[i] = str[i];

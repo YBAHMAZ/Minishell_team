@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_built_export.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/23 10:22:33 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/26 15:38:23 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,12 @@ void	print_env_var(t_env *env)
 {
 	while (env)
 	{
+		if (ft_strcmp(env->key, "_"))
+		{
+			env = env->next;
+			continue ;
+		}
+			
 		printf("declare -x %s", env->key);
 		if (env->value)
 			printf("=\"%s\"", env->value);
@@ -24,20 +30,32 @@ void	print_env_var(t_env *env)
 	}
 }
 
+int	join_values(t_env *env, int i, char *args)
+{
+	char	*tmp_value;
+
+	i += 2;
+	tmp_value = ft_strjoin(env->value, args + i);
+	if (!tmp_value)
+		return (5);
+	free(env->value);
+	env->value = tmp_value;
+	return (1);
+}
+
 int	check_in_environment(t_env *env, char *args, int n, int i)
 {
 	t_env	*head;
-
+	
 	head = env;
 	while (env)
 	{
 		if (ft_strncmp(args, env->key, i) && n)
 		{
-			i += 2;
-			env->value = ft_strjoin(env->value, args + i);
-			if (!env->value)
-				return (5);
-			return (env = head, 1);
+			if (join_values(env, i, args) == 5)
+				return (env = head, 5);
+			else
+				return (env = head, 1);
 		}
 		else if (ft_strncmp(args, env->key, i))
 		{
@@ -45,12 +63,12 @@ int	check_in_environment(t_env *env, char *args, int n, int i)
 				return (1);
 			(free(env->value), i++, env->value = ft_strdup(args + i));
 			if (!env->value)
-				return (5);
+				return (env = head, 5);
 			return (env = head, 1);
 		}
 		env = env->next;
 	}
-	env = head;
+	return (env = head, 0);
 }
 
 int	ft_is_same_key(char *args, t_env *env)
@@ -99,6 +117,7 @@ int	is_valid(char *args)
 	int	i;
 
 	i = 0;
+	//printf("arg = [%s]\n", args);
 	if (ft_is_digit(args[0]) || args[0] == '+' || args[0] == '=')
 		return (0);
 	while (args[i] && args[i] != '=')
@@ -117,17 +136,27 @@ int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds
 {
 	int	i;
 
-	i = 1;
 	(void)shell;
-	(void)cmds;
 	if (ft_strcmp(args[0], "export") && !args[1])
 		print_env_var(exp->env);
-	else if (ft_strcmp(args[0], "export"))
+	
+	if (ft_strcmp(args[0], "export") && args[1])
 	{
+		i = 0;
+		while (cmds->str_spec && cmds->str_spec[i])
+		{
+			//printf("str_spec[%i] = %s\n", i, cmds->str_spec[i]);
+			if (!is_valid(cmds->str_spec[i]))
+				(ft_print_error('v'));
+			else if (!add_variables_in_env(cmds->str_spec[i], exp->env))
+				return (127);
+			i++;
+		}
+		i = 1;
 		while (args[i])
 		{
 			if (!is_valid(args[i]))
-				ft_print_error('v');
+				(ft_print_error('v'));
 			else if (!add_variables_in_env(args[i], exp->env))
 				return (127);
 			i++;

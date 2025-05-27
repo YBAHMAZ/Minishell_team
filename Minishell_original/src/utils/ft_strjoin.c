@@ -39,4 +39,3 @@ char	*ft_strjoin(char *s1, char *s2)
 	}
 	return (new[i + j] = '\0', new);
 }
-
