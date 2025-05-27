@@ -15,6 +15,7 @@
 void	execute_builtin(t_command *cmd,
 		t_init_builtins *builtins, t_expand *exp, t_command *cmds)
 {
+	
 	int	saved_stdin;
 	int	saved_stdout;
 
@@ -26,6 +27,7 @@ void	execute_builtin(t_command *cmd,
 	dup2(saved_stdout, STDOUT_FILENO);
 	close(saved_stdin);
 	close(saved_stdout);
+	
 }
 
 int is_ambiguous_redirect(char *filename)
@@ -36,9 +38,7 @@ int is_ambiguous_redirect(char *filename)
 	while (filename[i] == ' ' || (filename[i] >= 9 && filename[i] <= 13))
 		i++;
 	return (!filename || filename[i] == '\0');
-}	
-
-// void	
+}
 
 void	execute_child(t_command *cmd,
 		t_init_builtins *builtins, t_expand *exp, int prev_pipe_read, t_command *cmds)
@@ -71,31 +71,50 @@ void	execute_child(t_command *cmd,
 		exit(exp->shell->exit_status);
 	}
 
-	execve(cmd->new_arg[1], cmd->new_arg + 1, exp->shell->env);
-	ft_print_error_command('c', cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
+	if (!cmd->full_path)
+		exit(0);
+	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
 
+	ft_print_error_command('c', cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
 	exit(127);
 }
 
-
 void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell)
 {
-	int	status;
-	pid_t pid;
+	int		status;
+	pid_t	pid;
+	int		i = 0;
 
-	while ((pid = wait(&status)) > 0)
+	while (i < shell->nb_pids)
 	{
-		if ((status & 0x7f) != 0)
+		if (shell->pid[i] <= 0)
 		{
-			int sig = status & 0x7f;
+			i++;
+			continue;
+		}
+		pid = waitpid(shell->pid[i], &status, 0);
+		if (pid == -1)
+		{
+			perror("waitpid");
+			i++;
+			continue;
+		}
+		if (WIFSIGNALED(status))
+		{
+			int sig = WTERMSIG(status);
 			if (sig == SIGINT)
 				write(1, "\n", 1);
 			else if (sig == SIGQUIT)
-				write(1, "Quit (core dumped)\n", 20);
+				write(1, "Quit\n", 5);
 			shell->exit_status = 128 + sig;
+			exit__status(shell->exit_status, 0);
 		}
-		else
-			shell->exit_status = (status >> 8) & 0xff;
+		else if (WIFEXITED(status))
+		{
+			shell->exit_status = WEXITSTATUS(status);
+			exit__status(shell->exit_status, 0);
+		}
+		i++;
 	}
 
 	if (*prev_pipe_read != -1)
@@ -103,33 +122,88 @@ void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell)
 		close(*prev_pipe_read);
 		*prev_pipe_read = -1;
 	}
+	cleanup_heredocs(shell);
+	// free(shell->pid);
 }
+void prepare_all_heredocs(t_command *cmds, t_expand *exp)
+{
+	t_command *cmd = cmds;
+	t_redir *redir;
+	t_list *new_node;
+	char *heredoc_path;
+
+	// 
+	while (cmd)
+	{
+		redir = cmd->redirs;
+		while (redir)
+		{
+			redir->heredoc_path == NULL;
+			if (redir->type == REDIR_HEREDOC)
+			{
+				char *filename = ft_strdup(redir->file);
+				if (!filename)
+					return ;
+				heredoc_path = generate_heredoc_filename(exp->shell->heredoc_count++);
+				if (!heredoc_path)
+					return (free(filename), (void)0);
+				new_node = ft_listnew_herdoc(heredoc_path);
+				if (!new_node)
+					return (free(filename), free(heredoc_path), (void)0);
+				ft_lstadd_back_heredoc(&exp->shell->heredoc_files, new_node);
+				redir->heredoc_path = ft_strdup(heredoc_path);
+				// redir->heredoc_path = heredoc_path;
+				handle_heredoc(filename, heredoc_path, cmd, exp);
+				free(heredoc_path);
+				free(filename);
+			}
+			redir = redir->next;
+		}
+		cmd = cmd->next;
+	}
+}
+
 
 void	execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
 	t_command	*cmd = cmds;
-	int			prev_pipe_read = -1;
+	// int			prev_pipe_read = -1;
 	int			status;
 
+
+	int count = 0;
+	t_command *tmp = cmds;
+	while (tmp)
+	{
+		count++;
+		tmp = tmp->next;
+	}
+	exp->shell->pid = malloc(sizeof(pid_t) * count);
+	if (!exp->shell->pid)
+		return ;
+	exp->shell->nb_pids = count;
+	int i = 0;
+	prepare_all_heredocs(cmds, exp);
 	while (cmd)
 	{
-		if (!cmd->next && prev_pipe_read == -1 && ft_is_builtins(cmd, builtins))
+		if (!cmd->next && exp->shell->prev_pipe_read == -1 && ft_is_builtins(cmd, builtins))
 		{
 			execute_builtin(cmd, builtins, exp, cmds);
 			break ;
 		}
 		if (cmd->next && pipe(cmd->pipe) < 0)
 			return (perror("pipe"), (void)0);
-		exp->shell->pid = fork();
-		if (exp->shell->pid == 0)
-			execute_child(cmd, builtins, exp, prev_pipe_read, cmds);
-		if (exp->shell->pid < 0)
+		exp->shell->pid[i] = fork();
+		if (exp->shell->pid[i] == 0)
+			execute_child(cmd, builtins, exp, exp->shell->prev_pipe_read, cmds);
+		if (exp->shell->pid[i] < 0)
 			return (perror("fork"), (void)0);
-		if (prev_pipe_read != -1)
-			close(prev_pipe_read);
+		if (exp->shell->prev_pipe_read != -1)
+			close(exp->shell->prev_pipe_read);
 		if (cmd->next)
-			prev_pipe_read = cmd->pipe[0], close(cmd->pipe[1]);
+			exp->shell->prev_pipe_read = cmd->pipe[0], close(cmd->pipe[1]);
 		cmd = cmd->next;
+		i++;
 	}
-	wait_and_cleanup(&prev_pipe_read, exp->shell);
+	wait_and_cleanup(&exp->shell->prev_pipe_read, exp->shell);
 }

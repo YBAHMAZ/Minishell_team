@@ -49,6 +49,8 @@ void	ft_print_error_command(char c, char *str, char *str2)
 		write(2, str, ft_strlen(str2));
 		write(2, "\n", 1);
 	}
+	if (c == 'k')
+		write(2, str, ft_strlen(str));
 }
 
 

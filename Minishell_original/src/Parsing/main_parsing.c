@@ -94,6 +94,7 @@ int	initialize_cmd_members(t_command **cmd, char **token)
 	(*cmd)->type_spec = 0;
 	(*cmd)->fd_in = STDIN_FILENO;
 	(*cmd)->fd_out = STDOUT_FILENO;
+	(*cmd)->full_path = NULL;
 	(*cmd)->args = malloc(sizeof(char *) * (count_arr(token) + 1));
 	if (!(*cmd)->args)
 		return (0);

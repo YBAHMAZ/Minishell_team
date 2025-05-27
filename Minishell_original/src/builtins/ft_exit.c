@@ -12,16 +12,91 @@
 
 #include "../../minishell.h"
 
-
-
-int builtin_exit(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
+int	ft_isdigit(int c)
 {
-	(void)shell;
-	(void)args;
-	(void)exp;
-	exit(0);
+	return (c >= '0' && c <= '9');
+}
+
+int	is_number(const char *str)
+{
+	int i = 0;
+
+	if (!str || str[0] == '\0')
+		return 0;
+
+	if (str[0] == '+' || str[0] == '-')
+		i++;
+
+	while (str[i])
+	{
+		if (!ft_isdigit(str[i]))
+			return 0;
+		i++;
+	}
+	return 1;
+}
+
+int	ft_strtoll(const char *str, long long *out)
+{
+	int			sign = 1;
+	long long	result = 0;
+	int			i = 0;
+
+	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign = -1;
+		i++;
+	}
+
+	if (!ft_isdigit(str[i]))
+		return 1;
+
+	while (ft_isdigit(str[i]))
+	{
+		int digit = str[i] - '0';
+
+		if (sign == 1 && (result > (LLONG_MAX - digit) / 10))
+			return 1;
+		if (sign == -1 && (result > (-(LLONG_MIN + digit)) / 10))
+			return 1;
+
+		result = result * 10 + digit;
+		i++;
+	}
+
+	if (str[i] != '\0')
+		return 1;
+
+	*out = result * sign;
 	return 0;
 }
 
+int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
+{
+	long long	status;
 
+	(void)shell;
+	(void)exp;
+	(void)cmds;
+	write(1, "exit\n", 5);
 
+	if (args[1])
+	{
+		if (!is_number(args[1]) || ft_strtoll(args[1], &status))
+		{
+			dprintf(2, "minishell: exit: %s: numeric argument required\n", args[1]);
+			exit(2);
+		}
+		else if (args[2])
+		{
+			dprintf(2, "minishell: exit: too many arguments\n");
+			return (1);
+		}
+		else
+			exit((unsigned char)status);
+	}
+	exit(0);
+}

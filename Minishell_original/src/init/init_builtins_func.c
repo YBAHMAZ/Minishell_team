@@ -44,7 +44,6 @@ void ft_init_builtins(t_init_builtins **builtins)
 	ft_lstadd_back_new(builtins, ft_lstnew_new("cd", &builtin_cd));
 	ft_lstadd_back_new(builtins, ft_lstnew_new("pwd", &builtin_pwd));
 	ft_lstadd_back_new(builtins, ft_lstnew_new("exit", &builtin_exit));
-	ft_lstadd_back_new(builtins, ft_lstnew_new("$?", &ft_handel));
 	ft_lstadd_back_new(builtins, ft_lstnew_new("export", &ft_built_export));
 	ft_lstadd_back_new(builtins, ft_lstnew_new("unset", &ft_built_unset));
 	ft_lstadd_back_new(builtins, ft_lstnew_new("env", &builtin_env));

@@ -14,6 +14,19 @@
 
 int	g_signal;
 
+int	exit__status(int status, int flag)
+{
+	static int var = 0;
+
+	if (flag == 0)
+		var = status;
+	// printf("%d", status);
+	if (flag == 1)
+		return (var);
+
+	return (status);
+}
+
 void	handle_signal(int sig)
 {
 	if (g_signal == -1)
@@ -22,7 +35,10 @@ void	handle_signal(int sig)
 		rl_replace_line("", 0);
 		rl_on_new_line();
 		rl_redisplay();
+		exit__status(130, 0);
+		// g_signal = 130;
 	}
+
 }
 
 void	setup_signals()
@@ -36,3 +52,6 @@ void	setup_signals()
 	signal(SIGQUIT, SIG_IGN);
 }
 
+
+
+	

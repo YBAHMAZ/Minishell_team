@@ -38,6 +38,8 @@ void free_shell(t_shell *shell)
 		}
 		free(shell->path);
 	}
+	free(shell->pid);
+	shell->pid = NULL;
 	free(shell);
 }
 
@@ -76,6 +78,7 @@ void free_redirs(t_redir *redir)
 	{
 		tmp = redir->next;
 		free(redir->file);
+		free(redir->heredoc_path);
 		free(redir);
 		redir = tmp;
 	}
@@ -94,13 +97,13 @@ void free_command_list(t_command *cmd)
 			ft_free_array(cmd->args);
 		if (cmd->new_arg)
 			ft_free_array(cmd->new_arg);
+		if (cmd->full_path)
+			free(cmd->full_path);
 		free_redirs(cmd->redirs);
 		free(cmd);
 		cmd = tmp;
 	}
 }
-
-
 
 void free_builtins(t_init_builtins *builtins)
 {

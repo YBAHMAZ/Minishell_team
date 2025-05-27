@@ -39,120 +39,84 @@ char	*ft_strjoin_update_commands(char *s1, char *s2)
 	return (new);
 }
 
-int	ft_check_access(const char *full_path)
+int lent_of_list(char **list)
 {
-	return (access(full_path, X_OK) == 0);
+	int count = 0;
+
+	if (!list)
+		return 0;
+
+	while (list[count])
+		count++;
+
+	return count;
 }
 
-char	*get_valid_command_path(char **paths, char *cmd)
+char **create_argv_array(char **src)
 {
-	char	*full_path;
-	int		i;
+	int i, len;
+	char **argv;
 
+	len = lent_of_list(src);
+	argv = malloc((len + 1) * sizeof(char *));
+	if (!argv)
+		return (NULL);
 	i = 0;
+	while (i < len)
+	{
+		argv[i] = ft_strdup(src[i]);
+		i++;
+	}
+	argv[len] = NULL;
+	return (argv);
+}
+
+
+char *find_command_path(char *cmd_name, char **paths)
+{
+	char *full_path;
+	int i = 0;
+
+	if (cmd_name[0] == '.' || cmd_name[0] == '/' )
+		return ft_strdup(cmd_name);
 	while (paths && paths[i])
 	{
-		full_path = ft_strjoin_update_commands(paths[i], cmd);
-		if (ft_check_access(full_path))
+		full_path = ft_strjoin_update_commands(paths[i], cmd_name);
+		if (access(full_path, X_OK) == 0)
 			return (full_path);
 		free(full_path);
 		i++;
 	}
-	return (cmd);
-}
-
-int lent_of_list(char **list)
-{
-    int i = 0;
-    while (list && list[i])
-        i++;
-    return i;
-}
-
-void copy_strs_shifted(char **src, char **dest, int start_src, int start_dest)
-{
-	int i = start_src;
-	int j = start_dest;
-
-	while (src && src[i])
-	{
-		dest[j] = ft_strdup(src[i]);
-		i++;
-		j++;
-	}
-	dest[j] = NULL;
+	return (ft_strdup(cmd_name));
 }
 
 
-
-void	update_commands(t_command *cmds, t_shell *shell,
-		t_init_builtins *builtins)
+void handle_command_args(t_command *cmd, char **args, char **paths)
 {
-	t_command	*tmp;
-	char		*full_path;
-	char *tmp_str;
-	int i;
+	
+	if (!args || !args[0])
+		return;
 
-	tmp = cmds;
+	cmd->new_arg = create_argv_array(args);
+	cmd->full_path = find_command_path(args[0], paths);
+}
+
+
+void update_commands(t_command *cmds, t_shell *shell, t_init_builtins *builtins)
+{
+	t_command *tmp = cmds;
 	(void)builtins;
 
 	while (tmp)
 	{
-		// printf("cmd {%s}\n", tmp->args[0]);
+		if (tmp->full_path)
+			free(tmp->full_path);
+		// if (tmp->new_arg)
+		// 	; 
 		if (tmp->type_spec == 1)
-		{
-			if (tmp->str_spec && tmp->str_spec[0])
-			{
-				tmp->new_arg = (char **)malloc((lent_of_list(tmp->str_spec) + 2) * sizeof(char *));
-				tmp->new_arg[0] = ft_strdup(tmp->str_spec[0]);
-				tmp->new_arg[1] = NULL;
-				i = 0;
-				while (shell->path &&  shell->path[i])
-				{
-					full_path = ft_strjoin_update_commands(shell->path[i], tmp->str_spec[0]);
-					if (access(full_path, X_OK) == 0)
-					{
-						tmp->new_arg[1] = full_path;
-						break ;
-					}
-					free(full_path);
-					full_path = NULL;
-					i++;
-				}
-				if (!tmp->new_arg[1])
-					tmp->new_arg[1] = ft_strdup(tmp->str_spec[0]);
-				copy_strs_shifted(tmp->str_spec, tmp->new_arg, 1, 2);
-			}
-		}
+			handle_command_args(tmp, tmp->str_spec, shell->path);
 		else
-		{
-			if (tmp->args && tmp->args[0])
-			{
-				tmp->new_arg = (char **)malloc((lent_of_list(tmp->args) + 2) * sizeof(char *));
-				tmp->new_arg[0] = ft_strdup(tmp->args[0]);
-				tmp->new_arg[1] = NULL;
-				i = 0;
-				while (shell->path && shell->path[i])
-				{
-					full_path = ft_strjoin_update_commands(shell->path[i], tmp->args[0]);
-					
-					if (access(full_path, X_OK) == 0)
-					{
-						// printf("yes\n");
-						tmp->new_arg[1] = full_path;
-						// printf("cmd 2 {%s}\n", tmp->new_arg[1]);
-						break ;
-					}
-					free(full_path);
-					full_path = NULL;
-					i++;
-				}
-				if (!tmp->new_arg[1])
-					tmp->new_arg[1] = ft_strdup(tmp->args[0]);
-				copy_strs_shifted(tmp->args, tmp->new_arg, 1, 2);
-			}
-		}
-		
+			handle_command_args(tmp, tmp->args, shell->path);
 		tmp = tmp->next;
 	}
 }

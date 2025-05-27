@@ -43,7 +43,7 @@ int	open_redirection_file(t_redir *redir, t_command *cmd, t_expand *exp )
 {
 	int		fd;
 	char	*filename;
-	char	*heredoc_path;
+	// char	*heredoc_path;
 	t_list 	*new_node;
 
 	filename = ft_strdup(redir->file);
@@ -53,16 +53,13 @@ int	open_redirection_file(t_redir *redir, t_command *cmd, t_expand *exp )
 		fd = open(filename, O_RDONLY);
 	else if (redir->type == REDIR_HEREDOC)
 	{
-		
-		heredoc_path = generate_heredoc_filename(exp->shell->heredoc_count++);
-		if (!heredoc_path)
-			return (free(filename), -1);
-		new_node = ft_listnew_herdoc(heredoc_path);
-		if (!new_node)
-			return (free(filename), free(heredoc_path), -1);
-		ft_lstadd_back_heredoc(&exp->shell->heredoc_files, new_node);
-		handle_heredoc(filename, heredoc_path, cmd, exp);
-		fd = open(heredoc_path, O_RDONLY);
+		// heredoc_path = generate_heredoc_filename(exp->shell->heredoc_count++);
+		fd = open(redir->heredoc_path, O_RDONLY);
+		if (redir->heredoc_path)
+		{
+			free(redir->heredoc_path);
+			redir->heredoc_path = NULL;
+		}
 	}
 	else if (redir->type == REDIR_OUT)
 		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
@@ -104,7 +101,8 @@ void	handle_redirections(t_command *cmd, t_expand *exp)
 		if (fd < 0)
 		{
 			perror("open");
-			exp->shell->exit_status = 1;
+			if (redir->type == REDIR_IN && exp->shell->prev_pipe_read != -1)
+				exit(0);
 			exit(EXIT_FAILURE);
 		}
 
@@ -134,6 +132,23 @@ void	handle_redirections(t_command *cmd, t_expand *exp)
 		close(last_output);
 	}
 
-	cleanup_heredocs(exp->shell);
+	
 }
 
+
+
+
+	// else if (redir->type == REDIR_HEREDOC)
+	// {
+		
+	// 	heredoc_path = generate_heredoc_filename(exp->shell->heredoc_count++);
+	// 	if (!heredoc_path)
+	// 		return (free(filename), -1);
+	// 	new_node = ft_listnew_herdoc(heredoc_path);
+	// 	if (!new_node)
+	// 		return (free(filename), free(heredoc_path), -1);
+	// 	ft_lstadd_back_heredoc(&exp->shell->heredoc_files, new_node);
+	// 	handle_heredoc(filename, heredoc_path, cmd, exp);
+	// 	fd = open(heredoc_path, O_RDONLY);
+	// 	free(heredoc_path);
+	// }

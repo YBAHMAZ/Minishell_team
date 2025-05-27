@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_replace_it.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/22 13:01:09 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/25 21:54:48 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,8 @@ char	*ft_replace_it(char *var, t_expand *exp)
 {
 	int	len;
 
-	len = ft_count_expand_len(var, exp->env, exp->shell);
+	// len = ft_count_expand_len(var, exp->env, exp->shell);
+	len = ft_count_expand_len(var, exp);
 	exp->new = malloc(len + 1);
 	if (len < 0 || !exp->new)
 		return (NULL);
