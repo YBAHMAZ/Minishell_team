@@ -34,7 +34,7 @@ int is_ambiguous_redirect(char *filename)
 {
 	int i;
 
-	i =0;
+	i = 0;
 	while (filename[i] == ' ' || (filename[i] >= 9 && filename[i] <= 13))
 		i++;
 	return (!filename || filename[i] == '\0');
@@ -43,7 +43,7 @@ int is_ambiguous_redirect(char *filename)
 void	execute_child(t_command *cmd,
 		t_init_builtins *builtins, t_expand *exp, int prev_pipe_read, t_command *cmds)
 {
-	if (cmd->redirs && is_ambiguous_redirect(cmd->redirs->file))
+	if (cmd->redirs && is_ambiguous_redirect(cmd->redirs->file) && cmd->is_exp)
     {
         printf("ambiguous redirect\n");
         exit(127);

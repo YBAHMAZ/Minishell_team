@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 11:11:39 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 12:53:12 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/27 18:15:54 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	ft_search_in_env(t_expand *exp, char *var, int j)
 		if (ft_strncmp(var + exp->i, tmp->key, j))
 		{
 			l = 0;
-			while (tmp->value[l])
+			while (tmp->value && tmp->value[l])
 			{
 				if (tmp->value[l] == '\"')
 					exp->new[exp->k++] = 14;
