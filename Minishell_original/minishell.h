@@ -175,7 +175,6 @@ int			check_pipe(char *inp);
 int			check_quote(char *inp, char t, int *i);
 void		ft_get_env_value(t_expand *exp, char *var);
 int			ft_exit_status(t_expand *exp, t_shell *shell);
-char	**ft_dup_array(char **arr);
 
 
 /* Execution */

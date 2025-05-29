@@ -92,7 +92,7 @@ void	free_spec(t_spec *spec)
 	while (spec)
 	{
 		tmp = spec->next;
-		//ft_free_array(spec->str_spec);
+		ft_free_array(spec->str_spec);
 		free(spec);
 		spec = tmp;
 	}

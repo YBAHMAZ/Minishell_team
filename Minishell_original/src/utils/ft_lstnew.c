@@ -32,16 +32,15 @@ t_spec	*ft_lstnew_spec(char **str_spec)
 	t_spec	*new;
 
 	if (!str_spec || !*str_spec)
-		return (ft_free_array(str_spec), NULL);
+		return (NULL);
 	new = malloc(sizeof(t_spec));
 	if (!new)
-		return (ft_free_array(str_spec), NULL);
-	new->str_spec = ft_dup_array(str_spec);
+		return (NULL);
+	new->str_spec = str_spec;
 	if (!new->str_spec)
-		return (free(new), ft_free_array(str_spec), NULL);
-	printf("new = %p\nstr_spec = %p\n", new->str_spec, str_spec);
+		return (free(new), NULL);
 	new->next = NULL;
-	return (ft_free_array(str_spec), new);
+	return (new);
 }
 
 t_env	*ft_lstnew_env(char *env)

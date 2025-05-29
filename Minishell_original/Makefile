@@ -8,7 +8,7 @@ SRC_FREE = ./src/free_minishell/free_minishell.c
 SRC_INIT = ./src/init/init_shell.c ./src/init/init_builtins_func.c ./src/init/init_expand.c
 SRC_PARSING = ./src/Parsing/main_parsing.c ./src/Parsing/ft_initial_cmd_members.c ./src/Parsing/ft_check_error.c ./src/Parsing/ft_get_env_value.c \
 			src/Parsing/ft_lstclear.c src/Parsing/ft_free_array.c src/Parsing/ft_is_separated.c  src/Parsing/ft_update_args.c\
-			src/Parsing/ft_valid_cmd.c src/Parsing/ft_extract_key_value.c src/Parsing/ft_token_quote_pipe.c src/Parsing/ft_dup_array.c \
+			src/Parsing/ft_valid_cmd.c src/Parsing/ft_extract_key_value.c src/Parsing/ft_token_quote_pipe.c \
 			src/Parsing/ft_expanding.c src/Parsing/ft_replace_it.c src/Parsing/ft_count_expand_len.c src/Parsing/ft_readline.c \
 			src/Parsing/ft_built_export.c src/Parsing/ft_built_unset.c src/Parsing/ft_is_digit_alpha.c src/Parsing/ft_update_input_len.c
 SRC_PROMPT = ./src/prompt/prompt.c
