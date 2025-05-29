@@ -32,6 +32,7 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 {
 	int	i;
+	char	**tmp;
 
 	if (ft_is_env_var(*str, cmd, n, exp))
 	{
@@ -44,9 +45,14 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 		if (cmd && ((*str)[i] == ' ' || (*str)[i] == '\t'))
 		{
 			cmd->type_spec = 1;
-			cmd->str_spec = ft_split(*str, " \t");
-			if (!cmd->str_spec)
+			if (!ft_lstadd_back_spec(&cmd->spec, ft_lstnew_spec(ft_split(*str, " \t"))))
 				return (0);
+			if (cmd->str_spec)
+				ft_free_array(cmd->str_spec);
+			tmp = ft_split(*str, " \t"); //!	<--------------------
+			if (!tmp)
+				return (0);
+			cmd->str_spec = tmp; //!	<--------------------
 		}
 		exp->k = 0;
 		exp->i = 0;

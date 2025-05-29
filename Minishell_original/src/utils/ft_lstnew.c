@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-t_command	*ft_lstnew_command(char **args)
+t_command	*ft_lstnew_command(char **args)	//*	Must remove it!
 {
 	t_command	*new;
 
@@ -25,6 +25,23 @@ t_command	*ft_lstnew_command(char **args)
 	new->redirs = NULL;
 	new->next = NULL;
 	return (new);
+}
+
+t_spec	*ft_lstnew_spec(char **str_spec)
+{
+	t_spec	*new;
+
+	if (!str_spec || !*str_spec)
+		return (ft_free_array(str_spec), NULL);
+	new = malloc(sizeof(t_spec));
+	if (!new)
+		return (ft_free_array(str_spec), NULL);
+	new->str_spec = ft_dup_array(str_spec);
+	if (!new->str_spec)
+		return (free(new), ft_free_array(str_spec), NULL);
+	printf("new = %p\nstr_spec = %p\n", new->str_spec, str_spec);
+	new->next = NULL;
+	return (ft_free_array(str_spec), new);
 }
 
 t_env	*ft_lstnew_env(char *env)

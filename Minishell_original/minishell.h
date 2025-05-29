@@ -48,6 +48,12 @@ typedef struct s_redir
     struct s_redir *next;
 } t_redir;
 
+typedef struct s_spec
+{
+	char			**str_spec;
+	struct s_spec	*next;
+}	t_spec;
+
 typedef struct s_command
 {
 	char				**args;
@@ -56,6 +62,7 @@ typedef struct s_command
 	int					fd_out;
 	int					pipe[2];
 	t_redir				*redirs;
+	t_spec				*spec;
 	int					type_spec;
 	char				**str_spec;
 	char				*full_path;
@@ -66,20 +73,20 @@ typedef struct s_command
 
 typedef struct s_list
 {
-	char *content;
-	struct s_list *next;
+	char			*content;
+	struct s_list	*next;
 } t_list;
 
 typedef struct s_shell
 {
-    char    **env;
-    int     exit_status;
-    int     heredoc_count;
-    pid_t   *pid;
-    char **path;
-	char *cwd;
-	int prev_pipe_read;
-	int nb_pids;
+    char	**env;
+    int		exit_status;
+    int		heredoc_count;
+    pid_t	*pid;
+    char	**path;
+	char	*cwd;
+	int		prev_pipe_read;
+	int		nb_pids;
 	t_list	*heredoc_files;
 } t_shell;
 
@@ -97,15 +104,15 @@ typedef struct s_expand
 	int		i;
 	char	*new;
 	char	*delimiter;
-	t_shell *shell;
+	t_shell	*shell;
 	t_env	*env;
 } t_expand;
 
 typedef struct s_init_builtins
 {
-	char *name;
-	int (*func)(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
-	struct s_init_builtins *next;
+	char					*name;
+	int						(*func)(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+	struct s_init_builtins	*next;
 } t_init_builtins;
 
 
@@ -139,7 +146,9 @@ char		*ft_strjoin(char *s1, char *s2);
 int			ft_lstadd_back_command(t_command **lst, t_command *new);
 int			ft_lstadd_back_redir(t_redir **lst, t_redir *new);
 int			ft_lstadd_back_env(t_env **lst, t_env *new);
+int			ft_lstadd_back_spec(t_spec **lst, t_spec *new);
 t_command	*ft_lstnew_command(char **args);
+t_spec		*ft_lstnew_spec(char **str_spec);
 t_redir		*ft_lstnew_redir(char *file, t_redir_type type);
 t_env		*ft_lstnew_env(char *env);
 void		ft_lstclear_cmd(t_command **lst);
@@ -166,6 +175,7 @@ int			check_pipe(char *inp);
 int			check_quote(char *inp, char t, int *i);
 void		ft_get_env_value(t_expand *exp, char *var);
 int			ft_exit_status(t_expand *exp, t_shell *shell);
+char	**ft_dup_array(char **arr);
 
 
 /* Execution */
@@ -192,15 +202,16 @@ int		builtin_exit(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_pwd(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		ft_built_unset(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
-int builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 
 /* Utils */
 char	**ft_split(char *s, char *sep);
+void	ft_free_split(char **split, int i);
 char	*ft_itoa(int n);
-char *ft_strchr(char *s, int c);
-char *ft_strrchr(char *s, int c);
-void update_cwd(t_shell *shell);
-char *ft_getenv(t_env *env, char *str);
+char	 *ft_strchr(char *s, int c);
+char	 *ft_strrchr(char *s, int c);
+void	 update_cwd(t_shell *shell);
+char	 *ft_getenv(t_env *env, char *str);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 
@@ -210,12 +221,12 @@ void	update_shell(t_shell *shell, t_env *env);
 /* Signals */
 void	handle_signal(int sig);
 void	setup_signals();
-int	exit__status(int status, int flag);
+int		exit__status(int status, int flag);
 
 
 // free 
 void	free_redirs(t_redir *redir);
-void	free_command_list(t_command *cmd);
+void	free_command_list(t_command **cmd);
 void	free_shell(t_shell *shell);
 void	free_builtins(t_init_builtins *builtins);
 void	ft_free_expand(t_expand *expand);

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 09:48:39 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/28 18:11:22 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,15 +159,18 @@ int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds
 	}
 	if (ft_strcmp(args[0], "export") && n)
 	{
-		i = 0;
-		while (cmds->str_spec && cmds->str_spec[i])
+		while (cmds->spec)
 		{
-			//printf("str_spec[%i] = %s\n", i, cmds->str_spec[i]);
-			if (!is_valid(cmds->str_spec[i]))
-				(ft_print_error('v'));
-			else if (!add_variables_in_env(cmds->str_spec[i], exp->env))
-				return (127);
-			i++;
+			i = 0;
+			while (cmds->spec->str_spec[i])
+			{
+				if (!is_valid(cmds->spec->str_spec[i]))
+					(ft_print_error('v'));
+				else if (!add_variables_in_env(cmds->spec->str_spec[i], exp->env))
+					return (127);
+				i++;
+			}
+			cmds->spec = cmds->spec->next;
 		}
 		i = 1;
 		while (args[i])
