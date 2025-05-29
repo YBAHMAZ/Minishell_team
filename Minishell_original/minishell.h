@@ -40,6 +40,12 @@ typedef enum e_redir_type
     REDIR_HEREDOC
 }   t_redir_type;
 
+typedef struct s_spec
+{
+	char			**str_spec;
+	struct s_spec	*next;
+}	t_spec;
+
 /*** STRUCTURES ***/
 typedef struct s_redir
 {
@@ -57,6 +63,7 @@ typedef struct s_command
 	int					fd_out;
 	int					pipe[2];
 	t_redir				*redirs;
+	t_spec				*spec;
 	int					type_spec;
 	char				**str_spec;
 	char				*full_path;
