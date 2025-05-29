@@ -75,11 +75,15 @@ int ft_count_arg(char **arg)
 	return 1;
 }
 // if we do unset HOME
-char *str_cheak(char *str)
-{
-	if (str == NULL)
-		return 
-}
+// char *str_cheak(char *str, t_env *env)
+// {
+// 	char *tmp = ft_getenv(env, "USER");
+// 	char *tmp_2 = ft_strjoin("/home/",tmp);
+// 	free(tmp);
+// 	if (str == NULL)
+// 		return  tmp_2;
+// 	return str;
+// }
 
 int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
@@ -93,19 +97,19 @@ int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	}
     else if (args[1] == NULL)
 	{
-		str = ft_getenv(exp->env, "HOME");
+		// str = str_cheak(ft_getenv(exp->env, "HOME"), exp->env);
         path = ft_strdup_cd_(ft_getenv(exp->env, "HOME"));
 	}
     else if (check_if(args[1]))
 	{
-		
+		// str = str_cheak(ft_getenv(exp->env, "HOME"), exp->env);
         path = ft_strdup_cd_2(ft_getenv(exp->env, "HOME"), args[1] + 1);
 	}
     else
         path = ft_strdup_cd_(args[1]);
     if (!path)
     {
-        // write(2, "cd: HOME not set\n", 17);
+        write(2, "cd: HOME not set\n", 17);
         return (1);
     }
     if (chdir(path) != 0)
@@ -118,6 +122,9 @@ int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
     update_cwd(shell);
     return (0);
 }
+
+
+
 
 
 // int	builtin_cd(char **args, t_shell *shell , t_expand *exp)

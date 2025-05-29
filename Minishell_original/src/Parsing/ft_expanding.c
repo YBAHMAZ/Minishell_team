@@ -20,10 +20,14 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	if (!n && cmd->redirs && cmd->redirs->type == REDIR_HEREDOC)
 		return (free(exp->delimiter), exp->delimiter = NULL,
 			exp->delimiter = ft_strdup(cmd->redirs->file), 0);
-	while (var[i])
+	while (var && var[i])
 	{
 		if (var[i] == '$')
-			return (cmd->is_exp = 1, 1);
+		{
+			if (!n)
+				cmd->is_exp = 1;
+			return (1);
+		}
 		i++;
 	}
 	return (0);

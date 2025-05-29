@@ -14,7 +14,7 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-/*** LIBRARIES ***/
+
 # include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
@@ -30,7 +30,7 @@
 # include <stdbool.h>
 #include <limits.h>
 
-/*** ENUMS ***/
+
 typedef enum e_redir_type
 {
     REDIR_IN,
@@ -108,6 +108,30 @@ typedef struct s_init_builtins
 	struct s_init_builtins *next;
 } t_init_builtins;
 
+
+
+
+// /* get next line */
+
+// # ifndef BUFFER_SIZE
+// #  define BUFFER_SIZE 42
+// # endif
+
+// typedef struct s_gnl
+// {
+// 	char	*new_line;
+// 	char	*return_line;
+// }	t_gnl;
+
+// char	*get_next_line(int fd);
+// // char	*ft_strjoin(char *line, char *buff);
+// // char	*ft_strchr(char *s, int c);
+// // size_t	ft_strlen(char *s);
+// char	*extract_first_line(const char *line);
+// char	*update_remaining_line(char *line);
+// // char	*ft_strdup(char *s);
+
+// char *get_home_dir_fallback(void);
 
 char	*generate_heredoc_filename(int index);
 

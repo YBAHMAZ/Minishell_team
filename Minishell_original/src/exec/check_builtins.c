@@ -20,7 +20,7 @@ int ft_is_builtins(t_command *cmd, t_init_builtins *builtins)
     char *cmd_name = cmd->args[0];
 	while (cur)
 	{
-		if (strcmp(cmd_name, cur->name) == 0)
+		if (ft_strcmp(cmd_name, cur->name))
 		{
 			return 1; 
 		}
