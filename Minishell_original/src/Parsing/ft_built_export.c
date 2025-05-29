@@ -6,7 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/05/27 09:48:39 by ybahmaz          ###   ########.fr       */
+=======
+/*   Updated: 2025/05/29 10:19:24 by ybahmaz          ###   ########.fr       */
+>>>>>>> 7550b30d6a605882667850ac63b2a1afbd6561cb
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,6 +140,7 @@ int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds
 {
 	int	i;
 	int	n;
+	t_spec	*spec;
 
 	(void)shell;
 	n = 0;
@@ -159,15 +164,19 @@ int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds
 	}
 	if (ft_strcmp(args[0], "export") && n)
 	{
-		i = 0;
-		while (cmds->str_spec && cmds->str_spec[i])
+		spec = cmds->spec;
+		while (spec)
 		{
-			//printf("str_spec[%i] = %s\n", i, cmds->str_spec[i]);
-			if (!is_valid(cmds->str_spec[i]))
-				(ft_print_error('v'));
-			else if (!add_variables_in_env(cmds->str_spec[i], exp->env))
-				return (127);
-			i++;
+			i = 0;
+			while (spec->str_spec[i])
+			{
+				if (!is_valid(spec->str_spec[i]))
+					(ft_print_error('v'));
+				else if (!add_variables_in_env(spec->str_spec[i], exp->env))
+					return (127);
+				i++;
+			}
+			spec = spec->next;
 		}
 		i = 1;
 		while (args[i])

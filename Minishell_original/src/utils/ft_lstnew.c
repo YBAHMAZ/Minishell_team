@@ -27,6 +27,25 @@ t_command	*ft_lstnew_command(char **args)
 	return (new);
 }
 
+<<<<<<< HEAD
+=======
+t_spec	*ft_lstnew_spec(char **str_spec)
+{
+	t_spec	*new;
+
+	if (!str_spec || !*str_spec)
+		return (NULL);
+	new = malloc(sizeof(t_spec));
+	if (!new)
+		return (NULL);
+	new->str_spec = str_spec;
+	if (!new->str_spec)
+		return (free(new), NULL);
+	new->next = NULL;
+	return (new);
+}
+
+>>>>>>> 7550b30d6a605882667850ac63b2a1afbd6561cb
 t_env	*ft_lstnew_env(char *env)
 {
 	t_env	*new;
