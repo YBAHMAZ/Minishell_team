@@ -27,8 +27,6 @@ t_command	*ft_lstnew_command(char **args)
 	return (new);
 }
 
-<<<<<<< HEAD
-=======
 t_spec	*ft_lstnew_spec(char **str_spec)
 {
 	t_spec	*new;
@@ -45,7 +43,6 @@ t_spec	*ft_lstnew_spec(char **str_spec)
 	return (new);
 }
 
->>>>>>> 7550b30d6a605882667850ac63b2a1afbd6561cb
 t_env	*ft_lstnew_env(char *env)
 {
 	t_env	*new;
