@@ -2,6 +2,7 @@
     "files.associations": {
         "minishell.h": "c",
         "sstream": "c",
-        "pwd.h": "c"
+        "pwd.h": "c",
+        "limits.h": "c"
     }
 }
