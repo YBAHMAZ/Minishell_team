@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/29 10:45:30 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/29 10:06:32 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 	// print_command(cmds);
 	if (!ft_check_herdoc(cmds))
 	{
-		free_command_list(cmds);
+		free_command_list(&cmds);
 		// cleanup_heredocs(exp->shell);
 		return 2;
 	}
@@ -140,13 +140,13 @@ int	next_phase(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *
 	free_old_shell(exp->shell);
 	
 	update_shell(exp->shell, exp->env);
-	
+
 	if (2 ==func_execute(cmds, builtins, exp))
 	{
 		free(input);
 		return 0;
 	}
-	free_command_list(cmds);
+	free_command_list(&cmds);
 	free(input);
 	return 1;
 }

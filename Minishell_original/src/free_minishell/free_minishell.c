@@ -84,24 +84,43 @@ void free_redirs(t_redir *redir)
 	}
 }
 
-void free_command_list(t_command *cmd)
+void	free_spec(t_spec *spec)
 {
-	t_command *tmp;
-	int i = 0;
-	while (cmd)
+	//printf("str_spec = %s\n", spec->str_spec[0]);
+	t_spec	*tmp;
+
+	while (spec)
 	{
-		tmp = cmd->next;
-		if (cmd->type_spec == 1)
-			ft_free_array(cmd->str_spec);
-		if (cmd->args)
-			ft_free_array(cmd->args);
-		if (cmd->new_arg)
-			ft_free_array(cmd->new_arg);
-		if (cmd->full_path)
-			free(cmd->full_path);
-		free_redirs(cmd->redirs);
-		free(cmd);
-		cmd = tmp;
+		tmp = spec->next;
+		ft_free_array(spec->str_spec);
+		free(spec);
+		spec = tmp;
+	}
+}
+
+void free_command_list(t_command **cmd)
+{
+	t_command	*tmp;
+
+	tmp = *cmd;
+	while (tmp)
+	{
+		if (tmp->type_spec == 1)
+		{
+			//printf("is it\n");
+			ft_free_array(tmp->str_spec);
+			free_spec(tmp->spec);
+		}
+		if (tmp->args)
+			ft_free_array(tmp->args);
+		if (tmp->new_arg)
+			ft_free_array(tmp->new_arg);
+		if (tmp->full_path)
+			free(tmp->full_path);
+		free_redirs(tmp->redirs);
+		tmp = (*cmd)->next;
+		free(*cmd);
+		*cmd = tmp;
 	}
 }
 

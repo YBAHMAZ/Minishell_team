@@ -12,21 +12,22 @@
 
 #include "../../minishell.h"
 
-char	*ft_strdup(char *str)
+char	*ft_strdup(char *s)
 {
 	int		i;
-	char	*new;
+	int		j;
+	char	*str;
 
+	i = 0;
+	j = ft_strlen(s);
+	str = (char *)malloc(sizeof(*str) * (j + 1));
 	if (!str)
 		return (NULL);
-	new = malloc(ft_strlen(str) + 1);
-	if (!new)
-		return (NULL);
-	i = 0;
-	while (str[i])
+	while (i < j)
 	{
-		new[i] = str[i];
+		str[i] = s[i];
 		i++;
 	}
-	return (new[i] = '\0', new);
+	str[i] = '\0';
+	return (str);
 }

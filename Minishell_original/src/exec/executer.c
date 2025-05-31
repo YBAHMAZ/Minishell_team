@@ -72,8 +72,13 @@ void	execute_child(t_command *cmd,
 		exit(exp->shell->exit_status);
 	}
 
-	if (!cmd->full_path)
+	if (!cmd->args[0])
 		exit(0);
+	if (!cmd->full_path)
+	{
+		ft_print_error_command('c', cmd->new_arg[0], "command not found");
+		exit(127);
+	}
 	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
 
 	ft_print_error_command('c', cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
@@ -126,6 +131,7 @@ void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell)
 	cleanup_heredocs(shell);
 	// free(shell->pid);
 }
+
 void prepare_all_heredocs(t_command *cmds, t_expand *exp)
 {
 	t_command *cmd = cmds;
@@ -133,28 +139,65 @@ void prepare_all_heredocs(t_command *cmds, t_expand *exp)
 	t_list *new_node;
 	char *heredoc_path;
 
-	// 
 	while (cmd)
 	{
 		redir = cmd->redirs;
 		while (redir)
 		{
-			redir->heredoc_path == NULL;
+			redir->heredoc_path = NULL;
 			if (redir->type == REDIR_HEREDOC)
 			{
 				char *filename = ft_strdup(redir->file);
 				if (!filename)
 					return ;
+				
 				heredoc_path = generate_heredoc_filename(exp->shell->heredoc_count++);
 				if (!heredoc_path)
 					return (free(filename), (void)0);
+
 				new_node = ft_listnew_herdoc(heredoc_path);
 				if (!new_node)
 					return (free(filename), free(heredoc_path), (void)0);
+
 				ft_lstadd_back_heredoc(&exp->shell->heredoc_files, new_node);
 				redir->heredoc_path = ft_strdup(heredoc_path);
-				// redir->heredoc_path = heredoc_path;
-				handle_heredoc(filename, heredoc_path, cmd, exp);
+				// int fd = open(heredoc_path, O_RDWR | O_CREAT | O_TRUNC, 0644);
+				int fd_write = open(heredoc_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+				int fd_read = open(heredoc_path, O_RDONLY);
+				redir->fd_read = fd_read;
+				redir->fd_write = fd_write;
+				// printf("fd in exec : %d\n", fd);
+				pid_t pid = fork();
+				if (pid == 0)
+				{
+					signal(SIGINT, SIG_DFL);
+					signal(SIGQUIT, SIG_DFL);
+					handle_heredoc(filename, heredoc_path, cmd, exp, fd_write);
+					// printf("fd in after : %d\n", fd);
+					free(heredoc_path);
+					free(filename);
+					exit(0);
+				}
+				else if (pid < 0)
+				{
+					perror("fork");
+					free(heredoc_path);
+					free(filename);
+					return ;
+				}
+				else
+				{
+					int status;
+					waitpid(pid, &status, 0);
+					if (WIFSIGNALED(status))
+					{
+						exp->shell->exit_status = 130;
+						free(heredoc_path);
+						free(filename);
+						return ;
+					}
+				}
+
 				free(heredoc_path);
 				free(filename);
 			}
@@ -163,6 +206,8 @@ void prepare_all_heredocs(t_command *cmds, t_expand *exp)
 		cmd = cmd->next;
 	}
 }
+
+
 
 
 void	execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
@@ -179,12 +224,18 @@ void	execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 		count++;
 		tmp = tmp->next;
 	}
+	exp->shell->exit_status = 0;
 	exp->shell->pid = malloc(sizeof(pid_t) * count);
 	if (!exp->shell->pid)
 		return ;
 	exp->shell->nb_pids = count;
 	int i = 0;
 	prepare_all_heredocs(cmds, exp);
+	if (exp->shell->exit_status == 130)
+	{
+		cleanup_heredocs(exp->shell);
+		return ; 
+	}
 	while (cmd)
 	{
 		if (!cmd->next && exp->shell->prev_pipe_read == -1 && ft_is_builtins(cmd, builtins))

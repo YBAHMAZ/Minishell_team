@@ -14,8 +14,6 @@
 
 char *ft_strdup_cd_2(char *str, char *str2)
 {
-	if (!str || !str2)
-		return NULL;
 	int lent1 = ft_strlen(str);
 	int lent2 = ft_strlen(str2);
 	int i = 0;
@@ -38,8 +36,6 @@ char *ft_strdup_cd_2(char *str, char *str2)
 
 char *ft_strdup_cd_(char *str)
 {
-	if (!str)
-		return NULL;
 	int lent1 = ft_strlen(str);
 	int i = 0;
 	char *new = (char *)malloc(sizeof(char) * (lent1 + 1));
@@ -74,37 +70,20 @@ int ft_count_arg(char **arg)
 	}
 	return 1;
 }
-// if we do unset HOME
-// char *str_cheak(char *str, t_env *env)
-// {
-// 	char *tmp = ft_getenv(env, "USER");
-// 	char *tmp_2 = ft_strjoin("/home/",tmp);
-// 	free(tmp);
-// 	if (str == NULL)
-// 		return  tmp_2;
-// 	return str;
-// }
 
 int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
     char *path;
     (void)exp;
-	char *str;
 
 	if (!ft_count_arg(args))
 	{
 		return 1;
 	}
     else if (args[1] == NULL)
-	{
-		// str = str_cheak(ft_getenv(exp->env, "HOME"), exp->env);
         path = ft_strdup_cd_(ft_getenv(exp->env, "HOME"));
-	}
     else if (check_if(args[1]))
-	{
-		// str = str_cheak(ft_getenv(exp->env, "HOME"), exp->env);
         path = ft_strdup_cd_2(ft_getenv(exp->env, "HOME"), args[1] + 1);
-	}
     else
         path = ft_strdup_cd_(args[1]);
     if (!path)
@@ -122,9 +101,6 @@ int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
     update_cwd(shell);
     return (0);
 }
-
-
-
 
 
 // int	builtin_cd(char **args, t_shell *shell , t_expand *exp)

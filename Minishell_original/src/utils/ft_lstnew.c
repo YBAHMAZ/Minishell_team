@@ -12,7 +12,7 @@
 
 #include "../../minishell.h"
 
-t_command	*ft_lstnew_command(char **args)
+t_command	*ft_lstnew_command(char **args)	//*	Must remove it!
 {
 	t_command	*new;
 

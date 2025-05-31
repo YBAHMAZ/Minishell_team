@@ -83,7 +83,7 @@ int	count_w(char *s, char *sep)
 	return (nb);
 }
 
-void	ft_free(char **split, int i)
+void	ft_free_split(char **split, int i)
 {
 	while (i--)
 		free(split[i]);
@@ -127,7 +127,7 @@ int	ft_tret(char **split, char *s, char *sep, int n)
 			j++;
 		str = (char *)malloc(len_word(s, j, sep) + 1);
 		if (!str)
-			return (ft_free(split, i), 0);
+			return (ft_free_split(split, i), 0);
 		filling_array(str, s, sep, &j);
 		split[i++] = str;
 	}

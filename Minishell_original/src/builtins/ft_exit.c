@@ -50,20 +50,26 @@ int	ft_strtoll(const char *str, long long *out)
 			sign = -1;
 		i++;
 	}
+
 	if (!ft_isdigit(str[i]))
 		return 1;
+
 	while (ft_isdigit(str[i]))
 	{
 		int digit = str[i] - '0';
+
 		if (sign == 1 && (result > (LLONG_MAX - digit) / 10))
 			return 1;
 		if (sign == -1 && (result > (-(LLONG_MIN + digit)) / 10))
 			return 1;
+
 		result = result * 10 + digit;
 		i++;
 	}
+
 	if (str[i] != '\0')
 		return 1;
+
 	*out = result * sign;
 	return 0;
 }
@@ -76,16 +82,17 @@ int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	(void)exp;
 	(void)cmds;
 	write(1, "exit\n", 5);
+
 	if (args[1])
 	{
 		if (!is_number(args[1]) || ft_strtoll(args[1], &status))
 		{
-			printf("minishell: exit: %s: numeric argument required\n", args[1]);
+			dprintf(2, "minishell: exit: %s: numeric argument required\n", args[1]);
 			exit(2);
 		}
 		else if (args[2])
 		{
-			printf("minishell: exit: too many arguments\n");
+			dprintf(2, "minishell: exit: too many arguments\n");
 			return (1);
 		}
 		else

@@ -90,15 +90,15 @@ int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp)
 	{
 		token = ft_split(arr[i], " \t");
 		if (!token)
-			return (ft_free_array(arr), ft_lstclear_cmd(cmd_lst), 0);
+			return (ft_free_array(arr), free_command_list(cmd_lst), 0); //!	free_command_list()
 		if (!initialize_cmd_members(&cmd, token))
 			return (ft_free_array(arr), ft_free_array(token),
-				ft_lstclear_cmd(cmd_lst), 0);
+				free_command_list(cmd_lst), 0);	//!	free_command_list()
 		if (!filling_phase(token, cmd, cmd_lst))
 			return (ft_free_array(token), ft_free_array(arr),
-				ft_lstclear_cmd(cmd_lst), 0);
+				free_command_list(cmd_lst), 0);	//!	free_command_list()
 	}
 	if (!next_phase(*cmd_lst, exp))
-		return (ft_free_array(arr), ft_lstclear_cmd(cmd_lst), 0);
+		return (ft_free_array(arr), free_command_list(cmd_lst), 0);	//!	free_command_list()
 	return (ft_free_array(arr), 1);
 }

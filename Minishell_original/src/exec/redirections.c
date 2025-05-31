@@ -53,13 +53,7 @@ int	open_redirection_file(t_redir *redir, t_command *cmd, t_expand *exp )
 		fd = open(filename, O_RDONLY);
 	else if (redir->type == REDIR_HEREDOC)
 	{
-		// heredoc_path = generate_heredoc_filename(exp->shell->heredoc_count++);
-		fd = open(redir->heredoc_path, O_RDONLY);
-		if (redir->heredoc_path)
-		{
-			free(redir->heredoc_path);
-			redir->heredoc_path = NULL;
-		}
+		fd = redir->fd_read;
 	}
 	else if (redir->type == REDIR_OUT)
 		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
