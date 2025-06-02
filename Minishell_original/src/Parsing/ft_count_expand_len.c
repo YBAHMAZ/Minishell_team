@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_count_expand_len.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/25 22:32:25 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/31 11:24:56 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,7 +133,7 @@ int	unquote_len(char *var, int *i, t_env *env, t_shell *shell)
 }
 
 // int	ft_count_expand_len(char *var, t_env *env, t_shell *shell)
-int	ft_count_expand_len(char *var, t_expand *exp)
+int	ft_count_expand_len(char *var, t_expand *exp, int n)
 {
 	int	len;
 	int	i;
@@ -144,8 +144,14 @@ int	ft_count_expand_len(char *var, t_expand *exp)
 	{
 		if (len < 0)
 			return (-1);
-		if ((var[i] == '$'
-				&& var[i + 1] == '\'') || (var[i] == '$' && var[i + 1] == '\"'))
+		if (n && ((var[i] == '$' && var[i + 1] == '\'')
+			|| (var[i] == '$' && var[i + 1] == '\"')))
+		{
+			len++;
+			i++;
+		}
+		else if (!n && ((var[i] == '$' && var[i + 1] == '\'')
+			|| (var[i] == '$' && var[i + 1] == '\"')))
 			i++;
 		if (var[i] == '\'')
 			len += single_quote_len(var, &i);

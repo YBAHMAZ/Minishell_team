@@ -70,8 +70,7 @@ static int	next_phase(t_command *cmd_lst, t_expand *exp)
 		return (0);
 	if (!ft_valid_cmd(tmp))
 		return (0);
-	// hhhhhh ana li badalet hena 
-	return 1;
+	return (1);
 }
 
 int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp)
@@ -90,15 +89,15 @@ int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp)
 	{
 		token = ft_split(arr[i], " \t");
 		if (!token)
-			return (ft_free_array(arr), free_command_list(cmd_lst), 0); //!	free_command_list()
+			return (ft_free_array(arr), free_command_list(cmd_lst), 0);
 		if (!initialize_cmd_members(&cmd, token))
 			return (ft_free_array(arr), ft_free_array(token),
-				free_command_list(cmd_lst), 0);	//!	free_command_list()
+				free_command_list(cmd_lst), 0);
 		if (!filling_phase(token, cmd, cmd_lst))
 			return (ft_free_array(token), ft_free_array(arr),
-				free_command_list(cmd_lst), 0);	//!	free_command_list()
+				free_command_list(cmd_lst), 0);
 	}
 	if (!next_phase(*cmd_lst, exp))
-		return (ft_free_array(arr), free_command_list(cmd_lst), 0);	//!	free_command_list()
+		return (ft_free_array(arr), free_command_list(cmd_lst), 0);
 	return (ft_free_array(arr), 1);
 }

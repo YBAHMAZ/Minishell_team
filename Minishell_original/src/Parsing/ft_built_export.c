@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/29 10:19:24 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/02 16:16:34 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,8 +134,8 @@ int	is_valid(char *args)
 
 int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
-	int	i;
-	int	n;
+	int		i;
+	int		n;
 	t_spec	*spec;
 
 	(void)shell;

@@ -18,6 +18,8 @@ void	ft_print_error(char c)
 		write(2, "Syntax Error\n", 13);
 	else if (c == 'v')
 		write(2, "export: not a valid identifier\n", 31);
+	else if (c == 'h')
+		write(2, "bash: maximum here-document count exceeded\n", 43);
 }
 
 char	*ft_check_error_execve(char *str)

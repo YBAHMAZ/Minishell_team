@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/29 10:06:32 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/02 16:17:15 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,10 +82,7 @@ int ft_check_herdoc(t_command *cmds)
             r = r->next;
         }
 		if (i >= 17)
-		{
-			printf("has exited\n");
-			return 0;
-		}
+			return (ft_print_error('h'), 0);
 		cmds = cmds->next;
 	}
 	return 1;

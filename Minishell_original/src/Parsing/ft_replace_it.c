@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 11:23:09 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/05/31 11:24:15 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,19 +65,22 @@ int	ft_unquote(t_expand *exp, char *var, t_shell *shell)
 	return (1);
 }
 
-char	*ft_replace_it(char *var, t_expand *exp)
+char	*ft_replace_it(char *var, t_expand *exp, int n)
 {
 	int	len;
 
 	// len = ft_count_expand_len(var, exp->env, exp->shell);
-	len = ft_count_expand_len(var, exp);
+	len = ft_count_expand_len(var, exp, n);
 	exp->new = malloc(len + 1);
 	if (len < 0 || !exp->new)
 		return (NULL);
 	while (var[exp->i])
 	{
-		if ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
-			|| (var[exp->i] == '$' && var[exp->i + 1] == '\''))
+		if (n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
+			|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
+			exp->new[exp->k++] = var[exp->i++];
+		else if (!n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
+			|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
 			exp->i++;
 		if (var[exp->i] == '\'')
 			ft_single_quote(exp, var);

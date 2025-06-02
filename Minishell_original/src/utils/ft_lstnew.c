@@ -31,7 +31,7 @@ t_spec	*ft_lstnew_spec(char **str_spec)
 {
 	t_spec	*new;
 
-	if (!str_spec || !*str_spec)
+	if (!str_spec)
 		return (NULL);
 	new = malloc(sizeof(t_spec));
 	if (!new)

@@ -162,9 +162,9 @@ int			ft_update_inp_len(char *inp);
 int			ft_is_token_valid(char *inp);
 int			ft_valid_cmd(t_command *cmd);
 int			ft_expanding(t_command *cmd, t_expand *exp, int n, char **heredoc);
-char		*ft_replace_it(char *var, t_expand *exp);
+char		*ft_replace_it(char *var, t_expand *exp, int n);
 // int			ft_count_expand_len(char *var, t_env *env, t_shell *shell);
-int			ft_count_expand_len(char *var, t_expand *exp);
+int			ft_count_expand_len(char *var, t_expand *exp, int n);
 int			ft_is_digit(char c);
 int			ft_is_alpha(char c);
 int			ft_extract_key_value(char *env, char **key, char **value);
@@ -207,7 +207,6 @@ int		builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 
 /* Utils */
 char	**ft_split(char *s, char *sep);
-void	ft_free_split(char **split, int i);
 char	*ft_itoa(int n);
 char	 *ft_strchr(char *s, int c);
 char	 *ft_strrchr(char *s, int c);
