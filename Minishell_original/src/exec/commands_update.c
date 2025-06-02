@@ -113,7 +113,7 @@ void update_commands(t_command *cmds, t_shell *shell, t_init_builtins *builtins)
 			free(tmp->full_path);
 		// if (tmp->new_arg)
 		// 	; 
-		if (tmp->type_spec == 1)
+		if (tmp->type_spec == 1 && tmp->is_exp)
 			handle_command_args(tmp, tmp->str_spec, shell->path);
 		else
 			handle_command_args(tmp, tmp->args, shell->path);

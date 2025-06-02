@@ -24,7 +24,7 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	{
 		if (var[i] == '$')
 		{
-			if (!n)
+			if (!n && !is_contain_quote(var))
 				cmd->is_exp = 1;
 			return (1);
 		}
