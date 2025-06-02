@@ -34,10 +34,16 @@ int is_ambiguous_redirect(char *filename)
 {
 	int i;
 
+	if (!filename || !filename[0])
+		return (1);
 	i = 0;
-	while (filename[i] == ' ' || (filename[i] >= 9 && filename[i] <= 13))
+	while (filename[i])
+	{
+		if (filename[i] == ' ' || filename[i] == '\t')
+			return (1);
 		i++;
-	return (!filename || filename[i] == '\0');
+	}
+	return (0);
 }
 
 void	execute_child(t_command *cmd,
@@ -161,22 +167,19 @@ void prepare_all_heredocs(t_command *cmds, t_expand *exp)
 
 				ft_lstadd_back_heredoc(&exp->shell->heredoc_files, new_node);
 				redir->heredoc_path = ft_strdup(heredoc_path);
-				// int fd = open(heredoc_path, O_RDWR | O_CREAT | O_TRUNC, 0644);
 				int fd_write = open(heredoc_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 				int fd_read = open(heredoc_path, O_RDONLY);
 				redir->fd_read = fd_read;
 				redir->fd_write = fd_write;
-				// printf("fd in exec : %d\n", fd);
 				pid_t pid = fork();
 				if (pid == 0)
 				{
 					signal(SIGINT, SIG_DFL);
 					signal(SIGQUIT, SIG_DFL);
-					handle_heredoc(filename, heredoc_path, cmd, exp, fd_write);
-					// printf("fd in after : %d\n", fd);
+					int status_exit = handle_heredoc(filename, heredoc_path, cmd, exp, fd_write);
 					free(heredoc_path);
 					free(filename);
-					exit(0);
+					exit(status_exit);
 				}
 				else if (pid < 0)
 				{
@@ -191,12 +194,36 @@ void prepare_all_heredocs(t_command *cmds, t_expand *exp)
 					waitpid(pid, &status, 0);
 					if (WIFSIGNALED(status))
 					{
-						exp->shell->exit_status = 130;
+						exp->shell->exit_status = 128 + WTERMSIG(status);
 						free(heredoc_path);
 						free(filename);
 						return ;
 					}
+					else if (WIFEXITED(status))
+					{
+						int code = WEXITSTATUS(status);
+						if (code != 0)
+						{
+							exp->shell->exit_status = code;
+							free(heredoc_path);
+							free(filename);
+							return ;
+						}
+					}
 				}
+				// else
+				// {
+				// 	int status;
+				// 	waitpid(pid, &status, 0);
+				// 	if (WIFSIGNALED(status))
+				// 	{
+				// 		exp->shell->exit_status = 130;
+				// 		exit__status(exp->shell->exit_status, 0);
+				// 		free(heredoc_path);
+				// 		free(filename);
+				// 		return ;
+				// 	}
+				// }
 
 				free(heredoc_path);
 				free(filename);
@@ -205,6 +232,7 @@ void prepare_all_heredocs(t_command *cmds, t_expand *exp)
 		}
 		cmd = cmd->next;
 	}
+
 }
 
 
@@ -213,7 +241,6 @@ void prepare_all_heredocs(t_command *cmds, t_expand *exp)
 void	execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
 	t_command	*cmd = cmds;
-	// int			prev_pipe_read = -1;
 	int			status;
 
 
@@ -233,9 +260,11 @@ void	execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 	prepare_all_heredocs(cmds, exp);
 	if (exp->shell->exit_status == 130)
 	{
+		exit__status(exp->shell->exit_status, 0);
 		cleanup_heredocs(exp->shell);
-		return ; 
+		return ;
 	}
+	
 	while (cmd)
 	{
 		if (!cmd->next && exp->shell->prev_pipe_read == -1 && ft_is_builtins(cmd, builtins))

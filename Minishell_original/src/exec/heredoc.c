@@ -59,6 +59,7 @@ void	set_sigint_heredoc(void)
 	sigemptyset(&sa.sa_mask);
 	sa.sa_flags = 0;
 	sigaction(SIGINT, &sa, NULL);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 void	reset_sigint_handler(void (*handler)(int))
