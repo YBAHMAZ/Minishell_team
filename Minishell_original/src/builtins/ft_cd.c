@@ -36,6 +36,8 @@ char *ft_strdup_cd_2(char *str, char *str2)
 
 char *ft_strdup_cd_(char *str)
 {
+	if (!str)
+		return NULL;
 	int lent1 = ft_strlen(str);
 	int i = 0;
 	char *new = (char *)malloc(sizeof(char) * (lent1 + 1));

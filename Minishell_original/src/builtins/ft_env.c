@@ -19,7 +19,8 @@ int builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
     t_env *tmp = exp->env;
     while (tmp)
     {
-        printf("%s=%s\n", tmp->key, tmp->value);
+        if (!ft_strrchr(tmp->value, '.') && !ft_strcmp(tmp->key, "PATH"))
+            printf("%s=%s\n", tmp->key, tmp->value);
         tmp = tmp->next;
     }
     return 0;

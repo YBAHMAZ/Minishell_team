@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 10:39:53 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/03 18:58:28 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,28 @@
 
 int	init_expand(char **env, t_expand *exp)
 {
-	int	j;
+	int		j;
+	char	*str;
+	char	*str2;
 	
 	exp->i = 0;
 	exp->k = 0;
 	j = 0;
+	str = NULL;
 	exp->env = NULL;
 	exp->new = NULL;
 	exp->delimiter = NULL;
-
 	if (!env[0])
 	{
+		
+		str = getcwd(NULL, 0);
+		str2 = ft_strjoin("PWD=", str);
+		free(str);
 		if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env("PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.")))
 			return (ft_lstclear_env(&exp->env), 0);
+		if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(str2)))
+			return (ft_lstclear_env(&exp->env), 0);
+		free(str2);
 	}
 	else
 	{

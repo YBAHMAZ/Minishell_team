@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strrchr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 15:35:21 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/23 10:45:07 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/03 18:45:01 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ char	*ft_strrchr(char *s, int c)
 	const char	*last;
 
 	last = 0;
+	if (!s)
+		return (NULL);
 	while (*s)
 	{
 		if (*s == (char)c)
