@@ -39,34 +39,74 @@ char	*ft_strjoin_update_commands(char *s1, char *s2)
 	return (new);
 }
 
-int lent_of_list(char **list)
+int lent_of_list(char **list, int yes, int is_q)
 {
 	int count = 0;
-
+	int i = 0;
 	if (!list)
 		return 0;
 
 	while (list[count])
+	{
+		if (list[count][0] == '\0')
+		{
+			if (yes == 1 && is_q )
+				i++;
+		}
 		count++;
-
-	return count;
+	}
+	printf("len = %d\n", count - i);
+	return count - i;
 }
 
-char **create_argv_array(char **src)
+char **create_argv_array(char **src, int yes, int q)
 {
 	int i, len;
 	char **argv;
 
-	len = lent_of_list(src);
+	len = lent_of_list(src, yes, q);
 	argv = malloc((len + 1) * sizeof(char *));
 	if (!argv)
 		return (NULL);
+
+	int j = 0;
 	i = 0;
-	while (i < len)
+	while (src[j])
 	{
-		argv[i] = ft_strdup(src[i]);
-		i++;
+		// printf("hello\n");
+		if (src[j][0] != '\0')
+		{
+			argv[i] = ft_strdup(src[j]);
+			printf("[%s]\n", argv[i] );
+			i++;
+		}
+		else if (src[j][0] == '\0' && yes == 0)
+		{
+			argv[i] = ft_strdup(src[j]);
+			printf("[%s]\n", argv[i] );
+			i++;
+		}
+		else if (src[j][0] != '\0' && yes == 1 && q == 0)
+		{
+			argv[i] = ft_strdup(src[j]);
+			printf("[%s]\n", argv[i] );
+			i++;
+		}
+		else if (yes == 0 && q == 1)
+		{
+			argv[i] = ft_strdup("");
+			printf("[%s]\n", argv[i] );
+			i++;
+		}
+		j++;
+		if (i == len)
+		{
+			// printf("yes\n");
+			break;
+		}
 	}
+
+
 	argv[len] = NULL;
 	return (argv);
 }
@@ -97,8 +137,15 @@ void handle_command_args(t_command *cmd, char **args, char **paths)
 	if (!args || !args[0])
 		return;
 
-	cmd->new_arg = create_argv_array(args);
-	cmd->full_path = find_command_path(args[0], paths);
+	cmd->new_arg = create_argv_array(args, cmd->is_exp, cmd->is_quote);
+	// int i =0;
+	// while (cmd->new_arg[i])
+	// {
+	// 	printf("[%s]\n", cmd->new_arg[i]);
+	// 	i++;
+	// }
+	cmd->full_path = find_command_path(cmd->new_arg[0], paths);
+	// cmd->full_path = ft_strdup("/usr/bin/ls");
 }
 
 

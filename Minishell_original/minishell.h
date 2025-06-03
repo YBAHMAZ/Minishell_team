@@ -66,6 +66,7 @@ typedef struct s_command
 	t_redir				*redirs;
 	t_spec				*spec;
 	int					type_spec;
+	int					is_quote;
 	char				**str_spec;
 	char				*full_path;
 	int					is_exp;
