@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/31 11:24:15 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/03 15:48:00 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ char	*ft_replace_it(char *var, t_expand *exp, int n)
 		else if (!n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
 			|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
 			exp->i++;
-		if (var[exp->i] == '\'')
+		if (var[exp->i] == '\'' && !n)
 			ft_single_quote(exp, var);
 		else if (var[exp->i] == '\"')
 		{
