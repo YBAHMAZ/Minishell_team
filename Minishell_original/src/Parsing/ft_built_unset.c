@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/03 17:44:36 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/04 14:16:30 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,7 @@ void	remove_var_in_env(char *arg, t_env **env)
 	t_env	*cur;
 
 	if (arg[0] == '_')
-	{
-		printf("is\n");	//@______Must_remove_it_____
 		return ;
-	}
 	cur = *env;
 	while (cur)
 	{

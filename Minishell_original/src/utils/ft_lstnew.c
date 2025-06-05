@@ -12,7 +12,8 @@
 
 #include "../../minishell.h"
 
-t_command	*ft_lstnew_command(char **args)	//*	Must remove it!
+//*	Must remove it!
+t_command	*ft_lstnew_command(char **args)
 {
 	t_command	*new;
 
@@ -73,9 +74,9 @@ t_redir	*ft_lstnew_redir(char *file, t_redir_type type)
 	return (new);
 }
 
-t_list *ft_listnew_herdoc(char *content)
+t_list	*ft_listnew_herdoc(char *content)
 {
-	t_list *new;
+	t_list	*new;
 
 	new = malloc(sizeof(t_list));
 	if (!new)
@@ -86,5 +87,3 @@ t_list *ft_listnew_herdoc(char *content)
 	new->next = NULL;
 	return (new);
 }
-
-

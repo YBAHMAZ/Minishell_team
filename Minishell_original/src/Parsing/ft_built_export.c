@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/03 16:17:32 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/05 12:57:22 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,7 @@ void	print_env_var(t_env *env)
 		{
 			env = env->next;
 			continue ;
-		}
-			
+		}	
 		printf("declare -x %s", env->key);
 		if (env->value)
 			printf("=\"%s\"", env->value);
@@ -46,7 +45,7 @@ int	join_values(t_env *env, int i, char *args)
 int	check_in_environment(t_env *env, char *args, int n, int i)
 {
 	t_env	*head;
-	
+
 	head = env;
 	while (env)
 	{
@@ -117,7 +116,6 @@ int	is_valid(char *args)
 	int	i;
 
 	i = 0;
-	//@	printf("arg = [%s]\n", args);
 	if (ft_is_digit(args[0]) || args[0] == '+' || args[0] == '=')
 		return (0);
 	while (args[i] && args[i] != '=')
@@ -132,11 +130,59 @@ int	is_valid(char *args)
 	return (1);
 }
 
-int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
+int	export_for_spec(t_expand *exp, t_command *cmds, int *j)
+{
+	t_spec	*spec;
+	int		i;
+
+	spec = cmds->spec;
+	while (spec)
+	{
+		i = 0;
+		while (spec->str_spec[i])
+		{
+			if (!is_valid(spec->str_spec[i]))
+				ft_print_error('v');
+			else if (!add_variables_in_env(spec->str_spec[i], exp->env))
+				return (0);
+			i++;
+		}
+		spec = spec->next;
+		(*j)++;
+	}
+	return (1);
+}
+
+int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
+{
+	int		i, j = 0;
+
+	if (ft_strcmp(args[0], "export") && n)
+	{
+		if (!export_for_spec(exp, cmds, &j))
+			return (127);
+		i = 1 + j;
+		while (args[i])
+		{
+			if (!args[i][0])
+			{
+				i++;
+				continue ;
+			}
+			else if (!is_valid(args[i]))
+				(ft_print_error('v'));
+			else if (!add_variables_in_env(args[i], exp->env))
+				return (127);
+			i++;
+		}
+	}
+	return (0);
+}
+
+int	ft_built_export(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
 	int		i;
 	int		n;
-	t_spec	*spec;
 
 	(void)shell;
 	n = 0;
@@ -152,42 +198,11 @@ int	ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds
 			else
 			{
 				n = 1;
-				break;
+				break ;
 			}
 		}
 		if (!n)
 			print_env_var(exp->env);
 	}
-	if (ft_strcmp(args[0], "export") && n)
-	{
-		spec = cmds->spec;
-		while (spec)
-		{
-			i = 0;
-			while (spec->str_spec[i])
-			{
-				if (!is_valid(spec->str_spec[i]))
-					(ft_print_error('v'));
-				else if (!add_variables_in_env(spec->str_spec[i], exp->env))
-					return (127);
-				i++;
-			}
-			spec = spec->next;
-		}
-		i = 1;
-		while (args[i])
-		{
-			if (!args[i][0])
-			{
-				i++;
-				continue;
-			}
-			else if (!is_valid(args[i]))
-				(ft_print_error('v'));
-			else if (!add_variables_in_env(args[i], exp->env))
-				return (127);
-			i++;
-		}
-	}
-	return (0);
+	return (after_arg_export(args, cmds, exp, n));
 }

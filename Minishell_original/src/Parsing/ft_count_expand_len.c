@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/03 18:04:52 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/04 14:59:12 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,13 +145,13 @@ int	ft_count_expand_len(char *var, t_expand *exp, int n)
 		if (len < 0)
 			return (-1);
 		if (n && ((var[i] == '$' && var[i + 1] == '\'')
-			|| (var[i] == '$' && var[i + 1] == '\"')))
+				|| (var[i] == '$' && var[i + 1] == '\"')))
 		{
 			len++;
 			i++;
 		}
 		else if (!n && ((var[i] == '$' && var[i + 1] == '\'')
-			|| (var[i] == '$' && var[i + 1] == '\"')))
+				|| (var[i] == '$' && var[i + 1] == '\"')))
 			i++;
 		if (var[i] == '\'' && !n)
 			len += single_quote_len(var, &i);

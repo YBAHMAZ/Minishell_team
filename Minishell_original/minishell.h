@@ -208,6 +208,7 @@ int		builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 
 /* Utils */
 char	**ft_split(char *s, char *sep);
+int		check_is_seperate(char c, char *sep);
 char	*ft_itoa(int n);
 char	 *ft_strchr(char *s, int c);
 char	 *ft_strrchr(char *s, int c);
@@ -227,6 +228,7 @@ int		exit__status(int status, int flag);
 
 // free 
 void	free_redirs(t_redir *redir);
+void	ft_free_split(char **split, int i);
 void	free_command_list(t_command **cmd);
 void	free_shell(t_shell *shell);
 void	free_builtins(t_init_builtins *builtins);

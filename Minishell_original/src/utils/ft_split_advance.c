@@ -12,19 +12,6 @@
 
 #include "../../minishell.h"
 
-int	check_is_seperate(char c, char *sep)
-{
-	int	i;
-
-	i = -1;
-	while (sep[++i])
-	{
-		if (sep[i] == c)
-			return (1);
-	}
-	return (0);
-}
-
 int	len_word(char *s, int i, char *sep)
 {
 	int		len;
@@ -81,13 +68,6 @@ int	count_w(char *s, char *sep)
 		s++;
 	}
 	return (nb);
-}
-
-void	ft_free_split(char **split, int i)
-{
-	while (i--)
-		free(split[i]);
-	free(split);
 }
 
 void	filling_array(char *str, char *s, char *sep, int *j)

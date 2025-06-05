@@ -86,12 +86,10 @@ int	ft_lstadd_back_env(t_env **lst, t_env *new)
 	return (1);
 }
 
-
 int	ft_lstadd_back_heredoc(t_list **lst, t_list *new)
 {
 	t_list	*temp;
 
-	
 	if (!lst || !new)
 		return (0);
 	if (*lst == NULL)

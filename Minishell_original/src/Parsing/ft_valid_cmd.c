@@ -19,16 +19,6 @@ int	send_string(char **str)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i][0] == '\'' && str[i][1] == '\'' && !str[i][2])
-		{
-			i++;
-			continue;
-		}
-		if (str[i][0] == '\"' && str[i][1] == '\"' && !str[i][2])
-		{
-			i++;
-			continue;
-		}
 		if (is_contain_quote(str[i]))
 		{
 			str[i] = ft_update_args(str[i]);
