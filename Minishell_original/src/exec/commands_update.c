@@ -133,6 +133,8 @@ char *find_command_path(char *cmd_name, char **paths)
 	char *full_path;
 	int i = 0;
 
+	if (!cmd_name || cmd_name[0] == '\0')
+		return (ft_strdup(cmd_name));
 	if (cmd_name[0] == '.' || cmd_name[0] == '/' )
 		return ft_strdup(cmd_name);
 	while (paths && paths[i])

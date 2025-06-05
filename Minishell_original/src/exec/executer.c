@@ -85,9 +85,13 @@ void	execute_child(t_command *cmd,
 		ft_print_error_command('c', cmd->new_arg[0], "command not found");
 		exit(127);
 	}
+	if (!cmd->full_path || cmd->full_path[0] == '\0')
+		exit(0);
 	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
 
 	ft_print_error_command('c', cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
+	if (cmd->is_quote)
+		exit(126);
 	exit(127);
 }
 
