@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/05 12:57:22 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/05 16:45:15 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,6 @@ void	print_env_var(t_env *env)
 {
 	while (env)
 	{
-		if (ft_strcmp(env->key, "_"))
-		{
-			env = env->next;
-			continue ;
-		}	
 		printf("declare -x %s", env->key);
 		if (env->value)
 			printf("=\"%s\"", env->value);
@@ -155,8 +150,10 @@ int	export_for_spec(t_expand *exp, t_command *cmds, int *j)
 
 int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 {
-	int		i, j = 0;
+	int	i;
+	int	j;
 
+	j = 0;
 	if (ft_strcmp(args[0], "export") && n)
 	{
 		if (!export_for_spec(exp, cmds, &j))

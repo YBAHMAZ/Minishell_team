@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 11:11:39 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 18:15:54 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/06 14:28:01 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,8 @@ void	ft_get_env_value(t_expand *exp, char *var)
 
 	exp->i++;
 	j = 0;
-	while (var[exp->i + j]
-		&& (var[exp->i + j] == '_'
-			|| ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
+	while (var[exp->i + j] && (var[exp->i + j] == '_'
+		|| ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
 		j++;
 	ft_search_in_env(exp, var, j);
 	exp->i += j;

@@ -33,10 +33,26 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	return (0);
 }
 
+int	initial_str_spec(t_command *cmd, char *str)
+{
+	char	**tmp;
+
+	cmd->type_spec = 1;
+	if (!ft_lstadd_back_spec(&cmd->spec,
+			ft_lstnew_spec(ft_split(str, " \t"))))
+		return (0);
+	if (cmd->str_spec)
+		ft_free_array(cmd->str_spec);
+	tmp = ft_split(str, " \t");
+	if (!tmp)
+		return (0);
+	cmd->str_spec = tmp;
+	return (1);
+}
+
 int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 {
 	int		i;
-	char	**tmp;
 
 	if (ft_is_env_var(*str, cmd, n, exp))
 	{
@@ -50,19 +66,9 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 			i++;
 		if (cmd && ((*str)[i] == ' ' || (*str)[i] == '\t'))
 		{
-			cmd->type_spec = 1;
-			if (!ft_lstadd_back_spec(&cmd->spec,
-					ft_lstnew_spec(ft_split(*str, " \t"))))
+			if (!initial_str_spec(cmd, *str))
 				return (0);
-			if (cmd->str_spec)
-				ft_free_array(cmd->str_spec);
-			tmp = ft_split(*str, " \t");
-			if (!tmp)
-				return (0);
-			cmd->str_spec = tmp;
 		}
-		exp->k = 0;
-		exp->i = 0;
 	}
 	return (1);
 }
