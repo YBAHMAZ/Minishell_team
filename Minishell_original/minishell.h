@@ -125,10 +125,12 @@ char	*generate_heredoc_filename(int index);
 void	init_shell(t_shell *shell, t_env *env);
 int		init_expand(char **env, t_expand *exp);
 int		init_all(t_expand **exp, t_init_builtins **builtins, char **envp);
-int		function_parsing(char *input, t_shell *shell);
 int		func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp);
 void	handle_input_loop(t_expand *exp, t_init_builtins *builtins);
 void	clean_exit(t_init_builtins *builtins, t_expand *exp);
+int		next_phase_main(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *input);
+int		check_return_func(char *input, t_command **cmds, t_expand *exp);
+int		ft_check_herdoc(t_command *cmds);
 
 
 void	ft_print_error_command(char c, char *str, char *str2);
@@ -222,7 +224,7 @@ void	update_shell(t_shell *shell, t_env *env);
 
 /* Signals */
 void	handle_signal(int sig);
-void	setup_signals();
+void	setup_signals(void);
 int		exit__status(int status, int flag);
 
 

@@ -65,59 +65,39 @@ char **create_argv_array(char **src, int yes)
 	argv = malloc((len + 1) * sizeof(char *));
 	if (!argv)
 		return (NULL);
-	// i = 0;
-	// int j = 0;
-	// while (i < len)
-	// {
-	// 	if (src[j] && yes == 0)
-	// 	{
-	// 		printf("yes\n");
-	// 		argv[i] = ft_strdup(src[j]);
-	// 		i++;
-	// 	}
-	// 	j++;
-	// }
-
 	int j = 0;
 	i = 0;
 	while (src[j])
 	{
-		// printf("hello\n");
+		if (src[j][0] != 14)
+		{
+			argv[i] = ft_strdup(src[j]);
+			i++;
+		}
 		// if (yes == 0)
 		// {
 		// 	if ((src[j][0] == '\'' || src[j][0] == '"') && src[j][2] == '\0')
-		// 		argv[i] = ft_strdup(src[j]);
+		// 		if (src[j][0] == '\'' )
+		// 			argv[i] = ft_strdup("' '");
+		// 		else
+		// 			argv[i] = ft_strdup("\" \"");
 		// 	else
+		// 	{
 		// 		argv[i] = ft_strdup(src[j]);
-		// 	// printf("[%s]\n", argv[i] );
+		// 	}
 		// 	i++;
 		// }
 		// else if (src[j][0] != '\0' && yes == 1)
 		// {
-		// 	argv[i] = ft_strdup(src[j]);
-		// 	// printf("[%s]\n", argv[i] );
+		// 	if ((src[j][0] == '\'' || src[j][0] == '"') && src[j][2] == '\0')
+		// 		argv[i] = ft_strdup(" ");
+		// 	else
+		// 		argv[i] = ft_strdup(src[j]);
 		// 	i++;
 		// }
-		if (yes == 0)
-		{
-			if ((src[j][0] == '\'' || src[j][0] == '"') && src[j][2] == '\0')
-				argv[i] = ft_strdup("");
-			else
-				argv[i] = ft_strdup(src[j]);
-			i++;
-		}
-		else if (src[j][0] != '\0' && yes == 1)
-		{
-			if ((src[j][0] == '\'' || src[j][0] == '"') && src[j][2] == '\0')
-				argv[i] = ft_strdup("");
-			else
-				argv[i] = ft_strdup(src[j]);
-			i++;
-		}
 		j++;
 		if (i == len)
 		{
-			// printf("yes\n");
 			break;
 		}
 	}
@@ -156,12 +136,12 @@ void handle_command_args(t_command *cmd, char **args, char **paths)
 		return;
 
 	cmd->new_arg = create_argv_array(args, cmd->is_exp);
-	// int i =0;
-	// while (cmd->new_arg[i])
-	// {
-	// 	printf("[%s]\n", cmd->new_arg[i]);
-	// 	i++;
-	// }
+	int i =0;
+	while (cmd->args[i])
+	{
+		printf("[%s]\n", cmd->new_arg[i]);
+		i++;
+	}
 	cmd->full_path = find_command_path(cmd->new_arg[0], paths);
 	// cmd->full_path = ft_strdup("/usr/bin/ls");
 }

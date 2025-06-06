@@ -37,7 +37,10 @@ void	ft_print_error_command(char c, char *str, char *str2)
 	if (c == 'c')
 	{
 		write(2, "minishell: ", ft_strlen("minishell: "));
-		write(2, str, ft_strlen(str));
+		if ((str[0] == '\'' || str[0] == '"') && str[2] == '\0')
+			write(2, '\0', 1);
+		else
+			write(2, str, ft_strlen(str));
 		write(2, ": ", 2);
 		write(2, str2, ft_strlen(str2));
 		write(2, "\n", 2);

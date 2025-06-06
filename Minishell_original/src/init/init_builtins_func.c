@@ -12,33 +12,38 @@
 
 #include "../../minishell.h"
 
-t_init_builtins *ft_lstnew_new(char *name, int (*func)(char **, t_shell *, t_expand *, t_command *))
+t_init_builtins	*ft_lstnew_new(char *name,
+	int (*func)(char **, t_shell *, t_expand *, t_command *))
 {
-	t_init_builtins *node = malloc(sizeof(t_init_builtins));
+	t_init_builtins	*node;
+
+	node = malloc(sizeof(t_init_builtins));
 	if (!node)
-		return NULL;
+		return (NULL);
 	node->name = name;
 	node->func = func;
 	node->next = NULL;
-	return node;
+	return (node);
 }
 
-void ft_lstadd_back_new(t_init_builtins **lst, t_init_builtins *new)
+void	ft_lstadd_back_new(t_init_builtins **lst, t_init_builtins *new)
 {
+	t_init_builtins	*cur;
+
 	if (!lst || !new)
-		return;
+		return ;
 	if (*lst == NULL)
 		*lst = new;
 	else
 	{
-		t_init_builtins *cur = *lst;
+		cur = *lst;
 		while (cur->next)
 			cur = cur->next;
 		cur->next = new;
 	}
 }
 
-void ft_init_builtins(t_init_builtins **builtins)
+void	ft_init_builtins(t_init_builtins **builtins)
 {
 	ft_lstadd_back_new(builtins, ft_lstnew_new("echo", &builtin_echo));
 	ft_lstadd_back_new(builtins, ft_lstnew_new("cd", &builtin_cd));
@@ -48,5 +53,3 @@ void ft_init_builtins(t_init_builtins **builtins)
 	ft_lstadd_back_new(builtins, ft_lstnew_new("unset", &ft_built_unset));
 	ft_lstadd_back_new(builtins, ft_lstnew_new("env", &builtin_env));
 }
-
-

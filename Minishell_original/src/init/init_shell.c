@@ -12,66 +12,6 @@
 
 #include "../../minishell.h"
 
-//------------------------------------- init shell ------------------
-// char *get_key(char *str)
-// {
-// 	int i = 0;
-// 	while (str[i] && str[i] != '=')
-// 		i++;
-// 	char *new_str = (char *)malloc(sizeof(char) * (i + 1));
-// 	i = 0;
-// 	while (str[i] && str[i] != '=')
-// 	{
-// 		new_str[i] = str[i];
-// 		i++;
-// 	}
-// 	new_str[i] = '\0';
-// 	return (new_str);
-// }
-
-// char *get_value(char *str)
-// {
-// 	int i = 0;
-// 	while (str[i] && str[i] != '=')
-// 		i++;
-// 	if (!str[i])
-// 		return strdup("");
-// 	i++;
-// 	int len = ft_strlen(str + i);
-// 	char *new_str = malloc(len + 1);
-// 	if (!new_str)
-// 		return NULL;
-// 	strcpy(new_str, str + i);
-// 	return new_str;
-// }
-
-// t_env *creat_node(char *key, char *value)
-// {
-// 	t_env *node = malloc(sizeof(t_env));
-// 	if (!node)
-// 		return NULL;
-// 	node->key = key;
-// 	node->value = value;
-// 	node->next = NULL;
-// 	node->prev = NULL;
-// 	return node;
-// }
-
-// void append_node(t_env **head, char *key, char *value)
-// {
-// 	t_env *new = creat_node(key, value);
-// 	if (!*head)
-// 	{
-// 		*head = new;
-// 		return;
-// 	}
-// 	t_env *tmp = *head;
-// 	while (tmp->next)
-// 		tmp = tmp->next;
-// 	tmp->next = new;
-// 	new->prev = tmp;
-// }
-
 
 char **str_envp(t_env *env)
 {
@@ -130,12 +70,7 @@ void init_shell(t_shell *shell, t_env *env)
     {
         shell->path = ft_split(path_value, ":");
     }
-
-	return ;
 }
-
-
-
 
 void free_old_shell(t_shell *shell)
 {
@@ -145,16 +80,10 @@ void free_old_shell(t_shell *shell)
     shell->path = NULL;
     free(shell->pid);
     shell->pid = NULL;
-    // cleanup_heredocs(shell);                                            
-    // if (shell->cwd)
-	// 	free(shell->cwd);
-    // shell->cwd = NULL;
 }
 
 void update_shell(t_shell *shell, t_env *env)
 {
-    // shell->cwd = ft_getenv(env, "PWD");
-    // update_cwd(shell);
     shell->pid = NULL;
     shell->env = str_envp(env);
     char *path_value = ft_getenv(env, "PATH");

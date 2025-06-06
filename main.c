@@ -6,12 +6,52 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:16:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/15 16:19:35 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/05 23:37:41 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "./minishell.h"
+
+
+
+// void print_command(t_command *cmd)
+// {
+// 	int i = 0;
+// 	while (cmd)
+// 	{
+// 		printf(" - Command:\n");
+// 		i = 0;
+// 		while (cmd->args && cmd->args[i])
+// 		{
+// 			if (cmd->args[i][0] == '\0')
+// 				printf("is it\n");
+// 			printf("  args[%d]: %s\n", i, cmd->args[i]);
+// 			i++;
+// 		}
+// 		i = 0;
+// 		printf(" - New Command: \n");
+// 		while (cmd->new_arg && cmd->new_arg[i])
+// 		{
+// 			printf("  args[%d]: %s\n", i, cmd->new_arg[i]);
+// 			i++;
+// 		}
+// 		printf(" - Expand: \n");
+// 		i = 0;
+// 		while (cmd->str_spec && cmd->str_spec[i])
+// 		{
+// 			printf("  args[%d]: %s\n", i, cmd->str_spec[i]);
+// 			i++;
+// 		}
+// 		t_redir *r = cmd->redirs;
+// 		while (r)
+// 		{
+// 			printf("  redir: type=%d, file=%s\n", r->type, r->file);
+// 			r = r->next;
+// 		}
+// 		cmd = cmd->next;
+// 	}
+// }
 
 
 void free_redirections(t_redir *redir)
