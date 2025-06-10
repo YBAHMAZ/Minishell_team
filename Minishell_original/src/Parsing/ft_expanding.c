@@ -58,7 +58,13 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 	{
 		*str = ft_replace_it(*str, exp, n);
 		if (!**str)
+		{
+			//@(free(*str), *str = malloc(3);
+			//@if (!*str)
+			//@	return (0);
+			//@return (str[0][0] = '\'', str[0][1] = '\'', 1);
 			return (1);
+		}
 		if (!*str)
 			return (0);
 		i = 0;

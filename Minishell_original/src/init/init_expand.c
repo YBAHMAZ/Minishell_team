@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_expand.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/03 18:58:28 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/10 11:38:44 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	init_expand(char **env, t_expand *exp)
 	char	*str2;
 	
 	exp->i = 0;
+	exp->s = 0;
 	exp->k = 0;
 	j = 0;
 	str = NULL;

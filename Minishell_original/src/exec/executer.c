@@ -90,7 +90,7 @@ void	execute_child(t_command *cmd,
 	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
 
 	ft_print_error_command('c', cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
-	if (cmd->is_quote)
+	if (cmd->is_exp)
 		exit(126);
 	exit(127);
 }

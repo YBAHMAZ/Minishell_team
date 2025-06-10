@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/06 14:38:05 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/10 15:18:31 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	ft_single_quote(t_expand *exp, char *var)
 		exp->new[exp->k++] = var[exp->i++];
 }
 
-int	ft_double_quote(t_expand *exp, char *var, t_shell *shell)
+int	ft_double_quote(t_expand *exp, char *var, t_shell *shell, int n)
 {
 	exp->new[exp->k++] = var[exp->i++];
 	while (var[exp->i] && var[exp->i] != '\"')
@@ -37,7 +37,10 @@ int	ft_double_quote(t_expand *exp, char *var, t_shell *shell)
 		}
 		else if (var[exp->i] == '$'
 			&& (var[exp->i + 1] == '_' || ft_is_alpha(var[exp->i + 1])))
-			ft_get_env_value(exp, var);
+		{
+			exp->s = 0;
+			ft_get_env_value(exp, var, n);
+		}
 		else
 			exp->new[exp->k++] = var[exp->i++];
 	}
@@ -46,7 +49,7 @@ int	ft_double_quote(t_expand *exp, char *var, t_shell *shell)
 	return (1);
 }
 
-int	ft_unquote(t_expand *exp, char *var, t_shell *shell)
+int	ft_unquote(t_expand *exp, char *var, t_shell *shell, int n)
 {
 	if (var[exp->i] == '$'
 		&& (var[exp->i + 1] == '$' || ft_is_digit(var[exp->i + 1])))
@@ -59,10 +62,23 @@ int	ft_unquote(t_expand *exp, char *var, t_shell *shell)
 	}
 	else if (var[exp->i] == '$' && var[exp->i + 1]
 		&& (var[exp->i + 1] == '_' || ft_is_alpha(var[exp->i + 1])))
-		ft_get_env_value(exp, var);
+	{
+		exp->s = 1;
+		ft_get_env_value(exp, var, n);
+	}
 	else
 		exp->new[exp->k++] = var[exp->i++];
 	return (1);
+}
+
+static void	handle_special_cases(int n, char *var, t_expand *exp)
+{
+	if (n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
+			|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
+		exp->new[exp->k++] = var[exp->i++];
+	else if (!n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
+			|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
+		exp->i++;
 }
 
 char	*ft_replace_it(char *var, t_expand *exp, int n)
@@ -75,25 +91,20 @@ char	*ft_replace_it(char *var, t_expand *exp, int n)
 		return (NULL);
 	while (var[exp->i])
 	{
-		if (n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
-				|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
-			exp->new[exp->k++] = var[exp->i++];
-		else if (!n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
-				|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
-			exp->i++;
+		handle_special_cases(n, var, exp);
 		if (var[exp->i] == '\'' && !n)
 			ft_single_quote(exp, var);
 		else if (var[exp->i] == '\"')
 		{
-			if (!ft_double_quote(exp, var, exp->shell))
+			if (!ft_double_quote(exp, var, exp->shell, n))
 				return (NULL);
 		}
 		else
 		{
-			if (!ft_unquote(exp, var, exp->shell))
+			if (!ft_unquote(exp, var, exp->shell, n))
 				return (NULL);
 		}
 	}
 	return (exp->new[exp->k] = '\0', exp->i = 0,
-		exp->k = 0, free(var), exp->new);
+		exp->k = 0, exp->s = 0, free(var), exp->new);
 }

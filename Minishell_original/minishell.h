@@ -105,6 +105,7 @@ typedef struct s_expand
 {
 	int		k;
 	int		i;
+	int		s;
 	char	*new;
 	char	*delimiter;
 	t_shell	*shell;
@@ -175,7 +176,11 @@ int			is_contain_quote(char *str);
 int			check_redirection(char *inp, int *i);
 int			check_pipe(char *inp);
 int			check_quote(char *inp, char t, int *i);
-void		ft_get_env_value(t_expand *exp, char *var);
+void		ft_get_env_value(t_expand *exp, char *var, int n);
+int			get_env_value_len(char *var, int *i, t_env *env);
+void		skip_end_of_quote(char *var, int *i, int *len, char c);
+int			ft_exit_status_len(t_shell *shell);
+int			count_double_quote(char *var, int *i, int *len, t_expand *exp);
 int			ft_exit_status(t_expand *exp, t_shell *shell);
 
 
@@ -203,6 +208,7 @@ int		builtin_echo(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_exit(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_pwd(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
+int		add_variables_in_env(char *args, t_env *env);
 int		ft_built_unset(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/05 16:29:21 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/10 15:47:31 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,20 @@ void	remove_var_in_env(char *arg, t_env **env)
 int	ft_built_unset(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
 	int		i;
+	t_spec	*tmp;
 
 	(void)shell;
-	i = 1;
+	tmp = cmds->spec;
 	if (ft_strcmp(args[0], "unset") && args[1])
 	{
+		while (tmp)
+		{
+			i = -1;
+			while (tmp->str_spec[++i])
+				remove_var_in_env(tmp->str_spec[i], &exp->env);
+			tmp = tmp->next;
+		}
+		i = 1;
 		while (args[i])
 		{
 			remove_var_in_env(args[i], &exp->env);
