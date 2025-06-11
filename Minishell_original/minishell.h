@@ -169,6 +169,7 @@ char		*ft_replace_it(char *var, t_expand *exp, int n);
 int			ft_count_expand_len(char *var, t_expand *exp, int n);
 int			ft_is_digit(char c);
 int			ft_is_alpha(char c);
+int			ft_realloc_args(t_command *cmd);
 int			ft_extract_key_value(char *env, char **key, char **value);
 char 		*ft_readline(const char *prompt);
 char		*ft_update_args(char *str);

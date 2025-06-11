@@ -68,6 +68,11 @@ static int	next_phase(t_command *cmd_lst, t_expand *exp)
 	tmp = cmd_lst;
 	if (!ft_expanding(cmd_lst, exp, 0, NULL))
 		return (0);
+	// if (tmp->spec && tmp->spec->str_spec)
+	// {
+	// 	if (!ft_realloc_args(cmd_lst))
+	// 		return (0);
+	// }
 	if (!ft_valid_cmd(tmp))
 		return (0);
 	return (1);

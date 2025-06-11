@@ -44,6 +44,7 @@ SRC_PARSING =	\
 		./src/Parsing/ft_count_expand_len.c \
 		./src/Parsing/get_env_value_len.c \
 		./src/Parsing/ft_is_digit_alpha.c \
+		./src/Parsing/ft_realloc_args.c \
 		./src/Parsing/ft_update_input_len.c
 
 SRC_PROMPT = ./src/prompt/prompt.c
