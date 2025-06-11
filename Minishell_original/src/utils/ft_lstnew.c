@@ -41,6 +41,7 @@ t_spec	*ft_lstnew_spec(char **str_spec)
 	if (!new->str_spec)
 		return (free(new), NULL);
 	new->next = NULL;
+	new->index = -1;
 	return (new);
 }
 

@@ -53,6 +53,7 @@ typedef struct s_redir
 typedef struct s_spec
 {
 	char			**str_spec;
+	int				index;
 	struct s_spec	*next;
 }	t_spec;
 
@@ -64,7 +65,7 @@ typedef struct s_command
 	int					fd_out;
 	int					pipe[2];
 	t_redir				*redirs;
-	t_spec				*spec;
+	
 	int					type_spec;
 	int					is_quote;
 	char				**str_spec;
@@ -106,10 +107,12 @@ typedef struct s_expand
 	int		k;
 	int		i;
 	int		s;
+	int		index;
 	char	*new;
 	char	*delimiter;
 	t_shell	*shell;
 	t_env	*env;
+	t_spec	*spec;
 } t_expand;
 
 typedef struct s_init_builtins
@@ -169,7 +172,7 @@ char		*ft_replace_it(char *var, t_expand *exp, int n);
 int			ft_count_expand_len(char *var, t_expand *exp, int n);
 int			ft_is_digit(char c);
 int			ft_is_alpha(char c);
-int			ft_realloc_args(t_command *cmd);
+int			ft_realloc_args(t_command *cmd, t_expand *exp);
 int			ft_extract_key_value(char *env, char **key, char **value);
 char 		*ft_readline(const char *prompt);
 char		*ft_update_args(char *str);
@@ -236,7 +239,7 @@ int		exit__status(int status, int flag);
 // free 
 void	free_redirs(t_redir *redir);
 void	ft_free_split(char **split, int i);
-void	free_command_list(t_command **cmd);
+void	free_command_list(t_command **cmd, t_expand *exp);
 void	free_shell(t_shell *shell);
 void	free_builtins(t_init_builtins *builtins);
 void	ft_free_expand(t_expand *expand);

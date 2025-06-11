@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_initial_cmd_members.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 14:38:45 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/03 18:03:28 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/11 12:06:02 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ int	initialize_cmd_members(t_command **cmd, char **token)
 		return (0);
 	(*cmd)->next = NULL;
 	(*cmd)->redirs = NULL;
-	(*cmd)->spec = NULL;
 	(*cmd)->new_arg = NULL;
 	(*cmd)->str_spec = NULL;
 	(*cmd)->type_spec = 0;

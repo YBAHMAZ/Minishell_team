@@ -68,11 +68,24 @@ static int	next_phase(t_command *cmd_lst, t_expand *exp)
 	tmp = cmd_lst;
 	if (!ft_expanding(cmd_lst, exp, 0, NULL))
 		return (0);
-	// if (tmp->spec && tmp->spec->str_spec)
-	// {
-	// 	if (!ft_realloc_args(cmd_lst))
-	// 		return (0);
-	// }
+	
+	if (exp->spec && exp->spec->str_spec)
+	{
+		t_spec *t = exp->spec;
+		//while (t)
+		//{
+		//	int	i = 0;
+		//	while (t->str_spec[i])
+		//	{
+		//		printf("str_spec[%d] = %s\tindex = %d\n", i, t->str_spec[i], t->index);
+		//		i++;
+		//	}
+		//	t = t->next;
+		//}
+		if (!ft_realloc_args(cmd_lst, exp))
+			return (0);
+	}
+	tmp = cmd_lst;
 	if (!ft_valid_cmd(tmp))
 		return (0);
 	return (1);
@@ -94,15 +107,15 @@ int	ft_main_parsing(char *inp, t_command **cmd_lst, t_expand *exp)
 	{
 		token = ft_split(arr[i], " \t");
 		if (!token)
-			return (ft_free_array(arr), free_command_list(cmd_lst), 0);
+			return (ft_free_array(arr), free_command_list(cmd_lst, exp), 0);
 		if (!initialize_cmd_members(&cmd, token))
 			return (ft_free_array(arr), ft_free_array(token),
-				free_command_list(cmd_lst), 0);
+				free_command_list(cmd_lst, exp), 0);
 		if (!filling_phase(token, cmd, cmd_lst))
 			return (ft_free_array(token), ft_free_array(arr),
-				free_command_list(cmd_lst), 0);
+				free_command_list(cmd_lst, exp), 0);
 	}
 	if (!next_phase(*cmd_lst, exp))
-		return (ft_free_array(arr), free_command_list(cmd_lst), 0);
+		return (ft_free_array(arr), free_command_list(cmd_lst, exp), 0);
 	return (ft_free_array(arr), 1);
 }

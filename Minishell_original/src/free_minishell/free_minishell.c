@@ -98,7 +98,7 @@ void	free_spec(t_spec *spec)
 	}
 }
 
-void free_command_list(t_command **cmd)
+void free_command_list(t_command **cmd, t_expand *exp)
 {
 	t_command	*tmp;
 
@@ -109,7 +109,7 @@ void free_command_list(t_command **cmd)
 		{
 			//printf("is it\n");
 			ft_free_array(tmp->str_spec);
-			free_spec(tmp->spec);
+			free_spec(exp->spec);
 		}
 		if (tmp->args)
 			ft_free_array(tmp->args);

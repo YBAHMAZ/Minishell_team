@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/09 14:27:40 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/11 11:58:40 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	export_for_spec(t_expand *exp, t_command *cmds, int *j)
 	t_spec	*spec;
 	int		i;
 
-	spec = cmds->spec;
+	spec = exp->spec;
 	while (spec)
 	{
 		i = 0;
