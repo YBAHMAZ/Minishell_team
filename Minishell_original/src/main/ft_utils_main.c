@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 23:34:28 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/13 17:53:42 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/14 20:12:24 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 	update_commands(cmds, exp->shell, builtins);
 	if (!ft_check_herdoc(cmds))
 	{
-		free_command_list(&cmds);
+		free_command_list(&cmds, exp);
 		return (2);
 	}
 	execute(cmds, exp);
@@ -84,7 +84,7 @@ int	next_phase_main(t_command *cmds, t_expand *exp,
 		free(input);
 		return (0);
 	}
-	free_command_list(&cmds);
+	free_command_list(&cmds, exp);
 	free(input);
 	return (1);
 }

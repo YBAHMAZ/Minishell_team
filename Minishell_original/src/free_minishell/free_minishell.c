@@ -83,33 +83,40 @@ void free_redirs(t_redir *redir)
 	}
 }
 
-void	free_spec(t_spec *spec)
+void	free_spec(t_new *spec)
 {
-	//printf("str_spec = %s\n", spec->str_spec[0]);
-	t_spec	*tmp;
+	t_new	*tmp;
 
 	while (spec)
 	{
 		tmp = spec->next;
-		ft_free_array(spec->str_spec);
+		if (spec->str_spec)
+		{
+			free(spec->str_spec);
+			spec->str_spec = NULL;
+		}
 		free(spec);
 		spec = tmp;
 	}
 }
 
-void free_command_list(t_command **cmd)
+void free_command_list(t_command **cmd, t_expand *exp)
 {
 	t_command	*tmp;
 
+	(void)exp;
 	tmp = *cmd;
 	while (tmp)
 	{
-		if (tmp->type_spec == 1)
-		{
-			//printf("is it\n");
-			ft_free_array(tmp->str_spec);
-			free_spec(tmp->spec);
-		}
+		//if (tmp->type_spec == 1)
+		//{
+		//	//printf("is it\n");
+		//	ft_free_array(tmp->str_spec);
+		//free_spec(exp->spec);
+		//}
+
+
+		// ------>
 		if (tmp->args)
 			ft_free_array(tmp->args);
 		if (tmp->new_arg)

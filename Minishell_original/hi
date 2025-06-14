@@ -1,0 +1,15 @@
+e
+hi
+l
+layout.c
+layout.o
+leak.log
+Makefile
+minishell
+minishell.h
+minishell_tester
+README.md
+src
+test
+test_
+tmp

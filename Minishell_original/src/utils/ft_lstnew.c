@@ -28,19 +28,21 @@ t_command	*ft_lstnew_command(char **args)
 	return (new);
 }
 
-t_spec	*ft_lstnew_spec(char **str_spec)
+t_new	*ft_lstnew_spec(char *str_spec, int index, int node)
 {
-	t_spec	*new;
+	t_new	*new;
 
 	if (!str_spec)
 		return (NULL);
-	new = malloc(sizeof(t_spec));
+	new = malloc(sizeof(t_new));
 	if (!new)
 		return (NULL);
 	new->str_spec = str_spec;
 	if (!new->str_spec)
 		return (free(new), NULL);
 	new->next = NULL;
+	new->index = index;
+	new->node = node;
 	return (new);
 }
 
@@ -58,10 +60,11 @@ t_env	*ft_lstnew_env(char *env)
 	return (new);
 }
 
-t_redir	*ft_lstnew_redir(char *file, t_redir_type type)
+t_redir	*ft_lstnew_redir(char *file, t_redir_type type, int	aimbeg)
 {
 	t_redir	*new;
 
+	(void)aimbeg;
 	new = malloc(sizeof(t_redir));
 	if (!new)
 		return (NULL);

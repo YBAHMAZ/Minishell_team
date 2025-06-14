@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 14:38:45 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/05 16:01:13 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/14 20:04:30 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,11 @@ int	initialize_cmd_members(t_command **cmd, char **token)
 		return (0);
 	(*cmd)->next = NULL;
 	(*cmd)->redirs = NULL;
-	(*cmd)->spec = NULL;
 	(*cmd)->new_arg = NULL;
 	(*cmd)->str_spec = NULL;
 	(*cmd)->type_spec = 0;
 	(*cmd)->is_exp = 0;
+	(*cmd)->node = -1;
 	(*cmd)->fd_in = STDIN_FILENO;
 	(*cmd)->fd_out = STDOUT_FILENO;
 	(*cmd)->full_path = NULL;

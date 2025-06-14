@@ -1,0 +1,23 @@
+total 504
+drwxr-xr-x  7 hkhairi 2024_khouribga   4096 Jun 14 22:53 .
+drwxr-xr-x 12 hkhairi 2024_khouribga   4096 Jun 14 20:20 ..
+-rw-r--r--  1 hkhairi 2024_khouribga      0 Jun 14 22:53 $cmd
+-rw-r--r--  1 hkhairi 2024_khouribga    108 Jun 14 22:20 e
+-rw-r--r--  1 hkhairi 2024_khouribga    111 Jun 14 22:21 hi
+-rw-r--r--  1 hkhairi 2024_khouribga    116 Jun 14 22:23 ii
+-rw-r--r--  1 hkhairi 2024_khouribga      0 Jun 14 21:48 l
+-rw-r--r--  1 hkhairi 2024_khouribga   1376 Jun 14 19:57 layout.c
+-rw-r--r--  1 hkhairi 2024_khouribga   8176 Jun 14 21:51 layout.o
+-rw-r--r--  1 hkhairi 2024_khouribga 147170 Jun 12 16:54 leak.log
+-rw-r--r--  1 hkhairi 2024_khouribga   2556 Jun 14 20:39 Makefile
+-rwxr-xr-x  1 hkhairi 2024_khouribga 306544 Jun 14 22:53 minishell
+-rw-r--r--  1 hkhairi 2024_khouribga   8953 Jun 14 19:59 minishell.h
+drwxr-xr-x  2 hkhairi 2024_khouribga      6 May 31 10:20 minishell_tester
+-rw-r--r--  1 hkhairi 2024_khouribga    113 Jun 14 22:23 p
+-rw-r--r--  1 hkhairi 2024_khouribga    119 Jun 14 22:34 p2
+-rw-r--r--  1 hkhairi 2024_khouribga    638 May 31 10:20 README.md
+drwxr-xr-x 11 hkhairi 2024_khouribga    137 Jun  2 16:44 src
+drwxr-xr-x  2 hkhairi 2024_khouribga    176 May 31 10:20 test
+-rw-r--r--  1 hkhairi 2024_khouribga      0 Jun 12 14:38 test_
+drwxr-xr-x  2 hkhairi 2024_khouribga      6 Jun 13 16:10 tmp
+drwxr-xr-x  2 hkhairi 2024_khouribga     27 Jun 14 21:27 .vscode

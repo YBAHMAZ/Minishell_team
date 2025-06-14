@@ -43,18 +43,18 @@ int lent_of_list(char **list, int yes)
 {
 	(void)yes;
 	int count = 0;
-	int i = 0;
+	// int i = 0;
 	if (!list)
 		return 0;
 
 	while (list[count])
 	{
-		if (list[count][0] == 14)
-			i++;
+		// if (list[count][0] == 14)
+		// 	i++;
 		count++;
 	}
-	// printf("len = %d\n", count - i);
-	return count - i;
+	// printf("len = %d\n", count);
+	return count;
 }
 
 char **create_argv_array(char **src, int yes)
@@ -70,13 +70,13 @@ char **create_argv_array(char **src, int yes)
 	i = 0;
 	while (src[j])
 	{
-		if (src[j][0] != '~')
-		{
-			argv[i] = ft_strdup(src[j]);
-			i++;
-		}
-		else
-			printf("yes\n");
+		// if (src[j][0] != '~')
+		// {
+		argv[i] = ft_strdup(src[j]);
+		i++;
+		// }
+		// else
+		// 	printf("yes\n");
 		// else if ((src[j][0] == '\'' || src[j][0] == '"') && src[j][2] == '\0')
 		// {
 		// 	argv[i] = 
@@ -138,18 +138,14 @@ char *find_command_path(char *cmd_name, char **paths)
 
 void handle_command_args(t_command *cmd, char **args, char **paths)
 {
-	
 	if (!args || !args[0])
 		return;
 
-	cmd->new_arg = create_argv_array(args, cmd->is_exp);
-	// int i =0;
-	// while (cmd->args[i])
-	// {
-	// 	printf("[%s]\n", cmd->new_arg[i]);
-	// 	i++;
-	// }
+	// cmd->new_arg = create_argv_array(args, cmd->is_exp);
+	cmd->new_arg = args;
+
 	cmd->full_path = find_command_path(cmd->new_arg[0], paths);
+
 	// cmd->full_path = ft_strdup("/usr/bin/ls");
 }
 
@@ -158,17 +154,40 @@ void update_commands(t_command *cmds, t_shell *shell, t_init_builtins *builtins)
 {
 	t_command *tmp = cmds;
 	(void)builtins;
-
+	static int kk = 0;
+	t_redir *tt;
 	while (tmp)
 	{
 		if (tmp->full_path)
 			free(tmp->full_path);
 		// if (tmp->new_arg)
 		// 	; 
-		if (tmp->type_spec == 1)
-			handle_command_args(tmp, tmp->str_spec, shell->path);
-		else
-			handle_command_args(tmp, tmp->args, shell->path);
+		//if (tmp->type_spec == 1)
+		//	handle_command_args(tmp, tmp->str_spec, shell->path);
+		//else
+		tt = tmp->redirs;
+		while (tt)
+		{
+			printf("name file = [%s] ; type = [%d]\n", tt->file, tt->type);
+			if (tt->type == REDIR_OUT)
+				printf("yes\n");
+			tt = tt->next;
+		}
+		int i = 0;
+		char **oo = tmp->args;
+		while (oo[i])
+		{
+			// if (oo[i] == NULL)
+			// {
+			// 	printf("yes\n");
+			// 	break;
+			// }
+			printf("[%s][%d]\n", oo[i], i);
+			i++;
+		}
+		printf("===> {%d}\n", i);
+		handle_command_args(tmp, tmp->args, shell->path);
+		// int i = 0;
 		tmp = tmp->next;
 	}
 }

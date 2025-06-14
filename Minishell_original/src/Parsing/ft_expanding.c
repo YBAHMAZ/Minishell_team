@@ -33,20 +33,11 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	return (0);
 }
 
-int	initial_str_spec(t_command *cmd, char *str)
+int	initial_str_spec(t_command *cmd, char *str, t_expand *exp)
 {
-	char	**tmp;
-
-	cmd->type_spec = 1;
-	if (!ft_lstadd_back_spec(&cmd->spec,
-			ft_lstnew_spec(ft_split(str, " \t"))))
+	if (!ft_lstadd_back_spec(&exp->new_spec,
+			ft_lstnew_spec(ft_strdup(str), exp->index, cmd->node)))
 		return (0);
-	if (cmd->str_spec)
-		ft_free_array(cmd->str_spec);
-	tmp = ft_split(str, " \t");
-	if (!tmp)
-		return (0);
-	cmd->str_spec = tmp;
 	return (1);
 }
 
@@ -58,18 +49,26 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 	{
 		*str = ft_replace_it(*str, exp, n);
 		if (!**str)
-			return (**str = '~', 1);
+		{
+			//@(free(*str), *str = malloc(3);
+			//@if (!*str)
+			//@	return (0);
+			//@return (str[0][0] = '\'', str[0][1] = '\'', 1);
+			return (1);
+		}
 		if (!*str)
 			return (0);
 		i = 0;
 		while ((*str)[i] && (*str)[i] != ' ' && (*str)[i] != '\t')
 			i++;
-		if (cmd && ((*str)[i] == ' ' || (*str)[i] == '\t'))
+		if (cmd && !is_contain_quote(*str) && ((*str)[i] == ' ' || (*str)[i] == '\t'))
 		{
-			if (!initial_str_spec(cmd, *str))
+			if (!initial_str_spec(cmd, *str, exp))
 				return (0);
 		}
 	}
+	else
+		exp->index = -1;
 	return (1);
 }
 
@@ -81,11 +80,13 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 	redir = NULL;
 	while (cmd)
 	{
-		i = -1;
-		while (cmd->args[++i])
+		i = 0;
+		while (cmd->args[i])
 		{
+			exp->index = i;
 			if (!ft_check_env_var(cmd, &cmd->args[i], exp, n))
 				return (0);
+			i++;
 		}
 		redir = cmd->redirs;
 		while (redir)

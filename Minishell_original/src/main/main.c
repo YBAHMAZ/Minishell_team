@@ -6,13 +6,51 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/13 21:43:20 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/14 20:05:07 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
 extern int	g_signal;
+
+void print_command(t_command *cmd)
+{
+    int i = 0;
+    while (cmd)
+    {
+        printf(" - Command:\n");
+		i = 0;
+        while (cmd->args && cmd->args[i])
+        {
+			//if (cmd->args[i][0] == '\0')
+			//	printf("is it\n");
+            printf("  args[%d]: %s\n", i, cmd->args[i]);
+            i++;
+        }
+		i = 0;
+		printf(" - New Command: \n");
+		while (cmd->new_arg && cmd->new_arg[i])
+        {
+            printf("  args[%d]: %s\n", i, cmd->new_arg[i]);
+            i++;
+        }
+		printf(" - Expand: \n");
+		i = 0;
+		while (cmd->str_spec && cmd->str_spec[i])
+        {
+            printf("  args[%d]: %s\n", i, cmd->str_spec[i]);
+            i++;
+        }
+		t_redir *r = cmd->redirs;
+        while (r)
+        {
+            printf("  redir: type=%d, file=[%s], aimbeg = %d\n", r->type, r->file, r->is_aimbeg);
+            r = r->next;
+        }
+        cmd = cmd->next;
+    }
+}
 
 int	init_all(t_expand **exp, char **envp)
 {

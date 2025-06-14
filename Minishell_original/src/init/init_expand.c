@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/13 15:50:39 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/14 20:02:21 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,14 @@ int	copy_env_to_list(char **env, t_expand *exp)
 int	init_expand(char **env, t_expand *exp)
 {
 	exp->i = 0;
+	exp->index = -1;
+	exp->s = 0;
 	exp->k = 0;
 	exp->env = NULL;
 	exp->new = NULL;
+	//exp->new_spec = malloc(sizeof(t_new));
+	//if (!exp->new_spec)
+	//	return (0);
 	exp->delimiter = NULL;
 	if (!env[0])
 	{
