@@ -77,6 +77,7 @@ int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
     char *path;
     (void)exp;
+	(void)cmds;
 
 	if (!ft_count_arg(args))
 	{

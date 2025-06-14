@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_get_env_value.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 11:11:39 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 18:15:54 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/12 22:08:38 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,14 +56,13 @@ void	ft_search_in_env(t_expand *exp, char *var, int j)
 void	ft_get_env_value(t_expand *exp, char *var)
 {
 	int		j;
-	int		l;
-	t_env	*tmp;
+	// int		l;
+	// t_env	*tmp;
 
 	exp->i++;
 	j = 0;
-	while (var[exp->i + j]
-		&& (var[exp->i + j] == '_'
-			|| ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
+	while (var[exp->i + j] && (var[exp->i + j] == '_'
+		|| ft_is_alpha(var[exp->i + j]) || ft_is_digit(var[exp->i + j])))
 		j++;
 	ft_search_in_env(exp, var, j);
 	exp->i += j;

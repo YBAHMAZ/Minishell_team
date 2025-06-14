@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/06 00:13:29 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/13 15:50:39 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,6 @@ int	init_expand(char **env, t_expand *exp)
 	exp->shell = malloc(sizeof(t_shell));
 	if (!exp->shell)
 		return (ft_lstclear_env(&exp->env), 0);
+	exp->builtins = NULL;
 	return (1);
 }

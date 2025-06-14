@@ -14,6 +14,10 @@
 
 int builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
+    (void)args;
+    (void)shell;
+    (void)cmds;
+
     if (!exp->env)
         return (127);
     t_env *tmp = exp->env;

@@ -18,6 +18,7 @@ int builtin_pwd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
     char *str;
     (void)args;
     (void)exp;
+    (void)cmds;
 
     str = getcwd(NULL, 0);
     if (str)

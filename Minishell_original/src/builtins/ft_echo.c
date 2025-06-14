@@ -38,6 +38,7 @@ int builtin_echo(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
 {
 	(void)exp;
 	(void)shell;
+	(void)cmds;
 	int i = 1;
 	int yes = 1;
 

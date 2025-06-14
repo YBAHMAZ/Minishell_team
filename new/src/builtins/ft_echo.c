@@ -23,7 +23,7 @@ void handel_dollar(char *str, t_shell *shell)
 			i += 2;
 		}
 		else
-			printf("%c", str[i]);	
+			printf("%c", str[i]);
 		i++;
 	}
 }

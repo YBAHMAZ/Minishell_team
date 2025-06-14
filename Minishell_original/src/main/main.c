@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/06 00:01:13 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/13 21:43:20 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 extern int	g_signal;
 
-int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
+int	init_all(t_expand **exp, char **envp)
 {
 	*exp = malloc(sizeof(t_expand));
 	if (!(*exp))
@@ -22,7 +22,7 @@ int	init_all(t_expand **exp, t_init_builtins **builtins, char **envp)
 	if (!init_expand(envp, *exp))
 		return (free(*exp), 0);
 	init_shell((*exp)->shell, (*exp)->env);
-	ft_init_builtins(builtins);
+	ft_init_builtins(&(*exp)->builtins);
 	return (1);
 }
 
@@ -40,7 +40,7 @@ char	*get_user_input(t_expand *exp)
 	return (input);
 }
 
-void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
+void	handle_input_loop(t_expand *exp)
 {
 	char		*input;
 	t_command	*cmds;
@@ -61,14 +61,14 @@ void	handle_input_loop(t_expand *exp, t_init_builtins *builtins)
 		add_history(input);
 		if (!check_return_func(input, &cmds, exp))
 			continue ;
-		if (!next_phase_main(cmds, exp, builtins, input))
+		if (!next_phase_main(cmds, exp, input))
 			break ;
 	}
 }
 
-void	clean_exit(t_init_builtins *builtins, t_expand *exp)
+void	clean_exit(t_expand *exp)
 {
 	clear_history();
-	free_builtins(builtins);
+	free_builtins(exp->builtins);
 	ft_free_expand(exp);
 }

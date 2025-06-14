@@ -12,33 +12,41 @@
 
 #include "../../minishell.h"
 
-int ft_is_builtins(t_command *cmd, t_init_builtins *builtins)
+int	ft_is_builtins(t_command *cmd, t_init_builtins *builtins)
 {
-    if (!cmd->args || !cmd->args[0])
-        return 0;
-	t_init_builtins *cur = builtins;
-    char *cmd_name = cmd->args[0];
+	t_init_builtins	*cur;
+	char			*cmd_name;
+
+	if (!cmd->args || !cmd->args[0])
+	{
+		return (0);
+	}
+	cur = builtins;
+	cmd_name = cmd->args[0];
 	while (cur)
 	{
 		if (ft_strcmp(cmd_name, cur->name))
 		{
-			return 1; 
+			return (1);
 		}
 		cur = cur->next;
 	}
-	return 0;
+	return (0);
 }
 
-int handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_command *cmds)
+int	handle_builtins(t_command *cmd,
+		t_expand *exp, t_command *cmds)
 {
-	t_init_builtins *cur;
-	char *cmd_name;
-	int status;
+	t_init_builtins	*cur;
+	char			*cmd_name;
+	int				status;
 
-    if (!cmd->args || !cmd->args[0])
-        return 0;
-	cur = builtins;
-    cmd_name = cmd->args[0];
+	if (!cmd->args || !cmd->args[0])
+	{
+		return (0);
+	}
+	cur = exp->builtins;
+	cmd_name = cmd->args[0];
 	while (cur)
 	{
 		if (ft_strcmp(cmd_name, cur->name))
@@ -49,5 +57,5 @@ int handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_
 		}
 		cur = cur->next;
 	}
-	return 0;
+	return (0);
 }

@@ -43,7 +43,6 @@ typedef enum e_redir_type
 typedef struct s_redir
 {
     char            *file;
-	char			*heredoc_path;
 	int				fd_read;
 	int				fd_write;
     t_redir_type    type;
@@ -101,15 +100,7 @@ typedef struct s_env
 	struct s_env	*next;
 }	t_env;
 
-typedef struct s_expand
-{
-	int		k;
-	int		i;
-	char	*new;
-	char	*delimiter;
-	t_shell	*shell;
-	t_env	*env;
-} t_expand;
+typedef struct s_expand t_expand;
 
 typedef struct s_init_builtins
 {
@@ -118,17 +109,33 @@ typedef struct s_init_builtins
 	struct s_init_builtins	*next;
 } t_init_builtins;
 
+struct s_expand
+{
+	int		k;
+	int		i;
+	char	*new;
+	char	*delimiter;
+	t_shell	*shell;
+	t_init_builtins *builtins;
+	t_env	*env;
+};
+
+
 char	*generate_heredoc_filename(int index);
 
 /*** FUNCTION PROTOTYPES ***/
 /* Main */
 void	init_shell(t_shell *shell, t_env *env);
 int		init_expand(char **env, t_expand *exp);
-int		init_all(t_expand **exp, t_init_builtins **builtins, char **envp);
+// int		init_all(t_expand **exp, t_init_builtins **builtins, char **envp);
+int		init_all(t_expand **exp, char **envp);
+
+
 int		func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp);
-void	handle_input_loop(t_expand *exp, t_init_builtins *builtins);
-void	clean_exit(t_init_builtins *builtins, t_expand *exp);
-int		next_phase_main(t_command *cmds, t_expand *exp, t_init_builtins *builtins, char *input);
+// void	handle_input_loop(t_expand *exp, t_init_builtins *builtins);
+void	handle_input_loop(t_expand *exp);
+void	clean_exit(t_expand *exp);
+int		next_phase_main(t_command *cmds, t_expand *exp, char *input);
 int		check_return_func(char *input, t_command **cmds, t_expand *exp);
 int		ft_check_herdoc(t_command *cmds);
 
@@ -182,18 +189,32 @@ int			ft_exit_status(t_expand *exp, t_shell *shell);
 
 
 /* Execution */
-void	execute(t_command *cmd, t_init_builtins *builtins, t_expand *exp);
+int	execute(t_command *cmd, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
-void	handle_redirections(t_command *cmd, t_expand *exp);
+int	handle_redirections(t_command *cmd, t_expand *exp);
 // int		handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
-int		handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp, int fd);
-int		handle_builtins(t_command *cmd, t_init_builtins *builtins, t_expand *exp, t_command *cmds);
+int		handle_heredoc(char *delimiter, t_command *cmd, t_expand *exp, int fd);
+int		handle_builtins(t_command *cmd, t_expand *exp, t_command *cmds);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);
 char	*ft_check_error_execve(char *str);
 t_list	*ft_listnew_herdoc(char *content);
 int		ft_lstadd_back_heredoc(t_list **lst, t_list *new);
 void	cleanup_heredocs(t_shell *shell);
+int	prepare_all_heredocs(t_command *cmds, t_expand *exp);
+void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell, int count);
+void	execute_builtin(t_command *cmd, t_expand *exp, t_command *cmds);
+void	execute_child(t_command *cmd, t_expand *exp, t_command *cmds);
+void	cleanup_heredocs(t_shell *shell);
+int	open_redirection_file(t_redir *redir, t_command *cmd, t_expand *exp);
+char	*generate_heredoc_filename(int index);
+void	ft_putchar_fd(char c, int fd);
+void	ft_putendl_fd(char *s, int fd);
+int handel_ctl(int status, int flag);
+void sigint_heredoc(int sig);
+int	is_ambiguous_redirect(char *filename);
+
+
 
 /* build prompt*/
 char	*build_prompt(char *env_cwd);

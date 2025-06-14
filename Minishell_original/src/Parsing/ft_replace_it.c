@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/04 18:00:46 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/06 14:38:05 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,5 +94,6 @@ char	*ft_replace_it(char *var, t_expand *exp, int n)
 				return (NULL);
 		}
 	}
-	return (exp->new[exp->k] = '\0', free(var), exp->new);
+	return (exp->new[exp->k] = '\0', exp->i = 0,
+		exp->k = 0, free(var), exp->new);
 }

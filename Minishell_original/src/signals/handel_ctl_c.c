@@ -27,6 +27,7 @@ int	exit__status(int status, int flag)
 
 void	handle_signal(int sig)
 {
+	(void)sig;
 	if (g_signal == -1)
 	{
 		write(1, "\n", 1);

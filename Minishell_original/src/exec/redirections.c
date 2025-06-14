@@ -12,137 +12,59 @@
 
 #include "../../minishell.h"
 
-char	*generate_heredoc_filename(int index)
+static int	try_open_redirection(t_redir *redir, t_command *cmd, t_expand *exp)
 {
-	char	*pid_str;
-	char	*index_str;
-	char	*filename;
+	int	fd;
 
-	pid_str = ft_itoa(getpid());
-	index_str = ft_itoa(index);
-	if (!pid_str || !index_str)
+	fd = open_redirection_file(redir, cmd, exp);
+	if (fd < 0)
 	{
-		free(pid_str);
-		free(index_str);
-		return (NULL);
+		perror("open");
+		if (redir->type == REDIR_IN && exp->shell->prev_pipe_read != -1)
+			return (0);
+		return (1);
 	}
-	filename = ft_strjoin("./tmp/heredoc_", pid_str);
-	free(pid_str);
-	if (!filename)
-	{
-		free(index_str);
-		return (NULL);
-	}
-	pid_str = ft_strjoin(filename, index_str);
-	free(filename);
-	free(index_str);
-	return (pid_str);
+	return (fd);
 }
 
-int	open_redirection_file(t_redir *redir, t_command *cmd, t_expand *exp )
+static void	update_last_fd(int *last_fd, int new_fd)
 {
-	int		fd;
-	char	*filename;
-	// char	*heredoc_path;
-	t_list 	*new_node;
-
-	filename = ft_strdup(redir->file);
-	if (!filename)
-		return (0);
-	if (redir->type == REDIR_IN)
-		fd = open(filename, O_RDONLY);
-	else if (redir->type == REDIR_HEREDOC)
-	{
-		fd = redir->fd_read;
-	}
-	else if (redir->type == REDIR_OUT)
-		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-	else if (redir->type == REDIR_APPEND)
-		fd = open(filename, O_WRONLY | O_CREAT | O_APPEND, 0644);
-	else
-		fd = -1;
-	return (free(filename), fd);
+	if (*last_fd != -1)
+		close(*last_fd);
+	*last_fd = new_fd;
 }
 
-void	cleanup_heredocs(t_shell *shell)
+static void	dup_and_close(int fd, int std_fd)
 {
-	t_list	*current;
-	t_list	*next;
-
-	current = shell->heredoc_files;
-	while (current)
+	if (fd != -1)
 	{
-		next = current->next;
-		unlink((char *)current->content);
-		free(current->content);
-		free(current);
-		current = next;
+		dup2(fd, std_fd);
+		close(fd);
 	}
-	shell->heredoc_files = NULL;
 }
 
-void	handle_redirections(t_command *cmd, t_expand *exp)
+int	handle_redirections(t_command *cmd, t_expand *exp)
 {
 	t_redir	*redir;
+	int		last_input;
+	int		last_output;
 	int		fd;
-	int last_input = -1;
-	int last_output = -1;
 
 	redir = cmd->redirs;
+	last_input = -1;
+	last_output = -1;
 	while (redir)
 	{
-		int fd = open_redirection_file(redir, cmd, exp);
-		if (fd < 0)
-		{
-			perror("open");
-			if (redir->type == REDIR_IN && exp->shell->prev_pipe_read != -1)
-				exit(0);
-			exit(EXIT_FAILURE);
-		}
-
+		fd = try_open_redirection(redir, cmd, exp);
+		if (fd == 1 || fd == 0)
+			return (fd);
 		if (redir->type == REDIR_IN || redir->type == REDIR_HEREDOC)
-		{
-			if (last_input != -1)
-				close(last_input);
-			last_input = fd;
-		}
+			update_last_fd(&last_input, fd);
 		else
-		{
-			if (last_output != -1)
-				close(last_output);
-			last_output = fd;
-		}
-
+			update_last_fd(&last_output, fd);
 		redir = redir->next;
 	}
-
-	// apply dup2 only once
-	if (last_input != -1) {
-		dup2(last_input, STDIN_FILENO);
-		close(last_input);
-	}
-	if (last_output != -1) {
-		dup2(last_output, STDOUT_FILENO);
-		close(last_output);
-	}
-
-	
+	dup_and_close(last_input, STDIN_FILENO);
+	dup_and_close(last_output, STDOUT_FILENO);
+	return (-1);
 }
-
-
-
-
-	// else if (redir->type == REDIR_HEREDOC)
-	// {
-		
-	// 	heredoc_path = generate_heredoc_filename(exp->shell->heredoc_count++);
-	// 	if (!heredoc_path)
-	// 		return (free(filename), -1);
-	// 	new_node = ft_listnew_herdoc(heredoc_path);
-	// 	if (!new_node)
-	// 		return (free(filename), free(heredoc_path), -1);
-	// 	ft_lstadd_back_heredoc(&exp->shell->heredoc_files, new_node);
-	// 	handle_heredoc(filename, heredoc_path, cmd, exp);
-	// 	fd = open(heredoc_path, O_RDONLY);
-	// 	free(heredoc_path);
-	// }

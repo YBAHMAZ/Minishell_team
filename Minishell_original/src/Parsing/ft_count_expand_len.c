@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/04 14:59:12 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/06 11:57:19 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,8 @@ int	double_quote_len(char *var, int *i, t_env *env, t_shell *shell)
 		if (var[*i] == '$' && (var[(*i) + 1] == '$'
 				|| ft_is_digit(var[(*i) + 1])))
 			(*i) += 2;
-		else if (var[*i] == '$' && (var[(*i) + 1] == '_' || ft_is_alpha(var[(*i) + 1])))
+		else if (var[*i] == '$'
+			&& (var[(*i) + 1] == '_' || ft_is_alpha(var[(*i) + 1])))
 			len += get_env_value_len(var, i, env);
 		else if (var[*i] == '$' && var[(*i) + 1] == '?')
 		{
@@ -132,7 +133,24 @@ int	unquote_len(char *var, int *i, t_env *env, t_shell *shell)
 	return (len);
 }
 
-// int	ft_count_expand_len(char *var, t_env *env, t_shell *shell)
+int	handle_special_cases(int n, int *i, int *len, char *var)
+{
+	if (n && ((var[(*i)] == '$' && var[(*i) + 1] == '\'')
+			|| (var[(*i)] == '$' && var[(*i) + 1] == '\"')))
+	{
+		len++;
+		(*i)++;
+		return (1);
+	}
+	else if (!n && ((var[(*i)] == '$' && var[(*i) + 1] == '\'')
+			|| (var[(*i)] == '$' && var[(*i) + 1] == '\"')))
+	{
+		(*i)++;
+		return (1);
+	}
+	return (0);
+}
+
 int	ft_count_expand_len(char *var, t_expand *exp, int n)
 {
 	int	len;
@@ -144,15 +162,8 @@ int	ft_count_expand_len(char *var, t_expand *exp, int n)
 	{
 		if (len < 0)
 			return (-1);
-		if (n && ((var[i] == '$' && var[i + 1] == '\'')
-				|| (var[i] == '$' && var[i + 1] == '\"')))
-		{
-			len++;
-			i++;
-		}
-		else if (!n && ((var[i] == '$' && var[i + 1] == '\'')
-				|| (var[i] == '$' && var[i + 1] == '\"')))
-			i++;
+		if (handle_special_cases(n, &i, &len, var))
+			continue ;
 		if (var[i] == '\'' && !n)
 			len += single_quote_len(var, &i);
 		else if (var[i] == '\"')

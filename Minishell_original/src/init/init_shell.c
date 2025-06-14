@@ -85,11 +85,11 @@ void free_old_shell(t_shell *shell)
 void update_shell(t_shell *shell, t_env *env)
 {
     shell->pid = NULL;
+    shell->prev_pipe_read = -1;
     shell->env = str_envp(env);
     char *path_value = ft_getenv(env, "PATH");
     if (path_value)
         shell->path = ft_split(path_value, ":");
     else
         shell->path = NULL;
-    
 }

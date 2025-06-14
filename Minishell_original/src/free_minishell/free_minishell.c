@@ -78,7 +78,6 @@ void free_redirs(t_redir *redir)
 	{
 		tmp = redir->next;
 		free(redir->file);
-		free(redir->heredoc_path);
 		free(redir);
 		redir = tmp;
 	}

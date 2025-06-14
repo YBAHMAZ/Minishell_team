@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 17:02:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/05/08 16:42:33 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/11 20:15:52 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,10 +50,8 @@ int	ft_strtoll(const char *str, long long *out)
 			sign = -1;
 		i++;
 	}
-
 	if (!ft_isdigit(str[i]))
 		return 1;
-
 	while (ft_isdigit(str[i]))
 	{
 		int digit = str[i] - '0';
@@ -66,10 +64,8 @@ int	ft_strtoll(const char *str, long long *out)
 		result = result * 10 + digit;
 		i++;
 	}
-
 	if (str[i] != '\0')
 		return 1;
-
 	*out = result * sign;
 	return 0;
 }
@@ -81,14 +77,12 @@ int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	(void)shell;
 	(void)exp;
 	(void)cmds;
-	write(1, "exit\n", 5);
-
 	if (args[1])
 	{
 		if (!is_number(args[1]) || ft_strtoll(args[1], &status))
 		{
-			dprintf(2, "minishell: exit: %s: numeric argument required\n", args[1]);
-			exit(2);
+			printf("minishell: exit: %s: numeric argument required\n", args[1]);
+			return (write(1, "exit\n", 5), exit(2), 0);
 		}
 		else if (args[2])
 		{
@@ -96,7 +90,7 @@ int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 			return (1);
 		}
 		else
-			exit((unsigned char)status);
+			return (write(1, "exit\n", 5), exit((unsigned char)status), 0);
 	}
-	exit(0);
+	return (write(1, "exit\n", 5), exit(0), 0);
 }

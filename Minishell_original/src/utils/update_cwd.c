@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   update_cwd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 11:29:50 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/05 15:33:16 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/11 16:09:12 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,9 @@ void	update_cwd(t_shell *shell)
 		shell->cwd = ft_strjoin(old, "/..");
 	}
 	else
-		shell->cwd = ft_strdup(".");
+	{
+		printf("getcwd: cannot access parent directories: No such file or directory\n");
+		shell->cwd = ft_strdup("pwd: error retrieving current directory");
+	}
 	free(old);
 }

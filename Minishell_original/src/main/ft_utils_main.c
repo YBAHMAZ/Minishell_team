@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 23:34:28 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/06 00:03:59 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/13 17:53:42 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 		free_command_list(&cmds);
 		return (2);
 	}
-	execute(cmds, builtins, exp);
+	execute(cmds, exp);
 	return (1);
 }
 
@@ -75,11 +75,11 @@ int	check_return_func(char *input, t_command **cmds, t_expand *exp)
 }
 
 int	next_phase_main(t_command *cmds, t_expand *exp,
-	t_init_builtins *builtins, char *input)
+		char *input)
 {
 	free_old_shell(exp->shell);
 	update_shell(exp->shell, exp->env);
-	if (2 == func_execute(cmds, builtins, exp))
+	if (2 == func_execute(cmds, exp->builtins, exp))
 	{
 		free(input);
 		return (0);

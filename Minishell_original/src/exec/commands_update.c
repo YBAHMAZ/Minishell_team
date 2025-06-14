@@ -41,6 +41,7 @@ char	*ft_strjoin_update_commands(char *s1, char *s2)
 
 int lent_of_list(char **list, int yes)
 {
+	(void)yes;
 	int count = 0;
 	int i = 0;
 	if (!list)
@@ -48,7 +49,7 @@ int lent_of_list(char **list, int yes)
 
 	while (list[count])
 	{
-		if (list[count][0] == '\0' && yes == 1)
+		if (list[count][0] == 14)
 			i++;
 		count++;
 	}
@@ -69,11 +70,17 @@ char **create_argv_array(char **src, int yes)
 	i = 0;
 	while (src[j])
 	{
-		if (src[j][0] != 14)
+		if (src[j][0] != '~')
 		{
 			argv[i] = ft_strdup(src[j]);
 			i++;
 		}
+		else
+			printf("yes\n");
+		// else if ((src[j][0] == '\'' || src[j][0] == '"') && src[j][2] == '\0')
+		// {
+		// 	argv[i] = 
+		// }
 		// if (yes == 0)
 		// {
 		// 	if ((src[j][0] == '\'' || src[j][0] == '"') && src[j][2] == '\0')
@@ -113,7 +120,7 @@ char *find_command_path(char *cmd_name, char **paths)
 	char *full_path;
 	int i = 0;
 
-	if (!cmd_name || cmd_name[0] == '\0')
+	if (!cmd_name)
 		return (ft_strdup(cmd_name));
 	if (cmd_name[0] == '.' || cmd_name[0] == '/' )
 		return ft_strdup(cmd_name);
@@ -136,12 +143,12 @@ void handle_command_args(t_command *cmd, char **args, char **paths)
 		return;
 
 	cmd->new_arg = create_argv_array(args, cmd->is_exp);
-	int i =0;
-	while (cmd->args[i])
-	{
-		printf("[%s]\n", cmd->new_arg[i]);
-		i++;
-	}
+	// int i =0;
+	// while (cmd->args[i])
+	// {
+	// 	printf("[%s]\n", cmd->new_arg[i]);
+	// 	i++;
+	// }
 	cmd->full_path = find_command_path(cmd->new_arg[0], paths);
 	// cmd->full_path = ft_strdup("/usr/bin/ls");
 }
