@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 14:38:45 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/11 12:06:02 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/13 15:57:36 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ int	initialize_cmd_members(t_command **cmd, char **token)
 	(*cmd)->str_spec = NULL;
 	(*cmd)->type_spec = 0;
 	(*cmd)->is_exp = 0;
+	(*cmd)->node = -1;
 	(*cmd)->fd_in = STDIN_FILENO;
 	(*cmd)->fd_out = STDOUT_FILENO;
 	(*cmd)->full_path = NULL;

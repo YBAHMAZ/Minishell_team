@@ -30,9 +30,9 @@ int	ft_lstadd_back_command(t_command **lst, t_command *new)
 	return (1);
 }
 
-int	ft_lstadd_back_spec(t_spec **lst, t_spec *new)
+int	ft_lstadd_back_spec(t_new **lst, t_new *new)
 {
-	t_spec	*temp;
+	t_new	*temp;
 
 	if (!lst || !new)
 		return (0);

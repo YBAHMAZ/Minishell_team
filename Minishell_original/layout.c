@@ -20,7 +20,7 @@ int	main(int argc, char **argv, char **envp)
 	t_expand		*exp;
 	t_init_builtins	*builtins = NULL;
 
-	if (!isatty(STDIN_FILENO))
+	if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO))
 		return 1;
 	(void)argc;
 	(void)argv;

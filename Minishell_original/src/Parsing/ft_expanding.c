@@ -35,18 +35,9 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 
 int	initial_str_spec(t_command *cmd, char *str, t_expand *exp)
 {
-	char	**tmp;
-
-	cmd->type_spec = 1;
-	if (!ft_lstadd_back_spec(&exp->spec,
-			ft_lstnew_spec(ft_split(str, " \t"))))
+	if (!ft_lstadd_back_spec(&exp->new_spec,
+			ft_lstnew_spec(ft_strdup(str), exp->index, cmd->node)))
 		return (0);
-	if (cmd->str_spec)
-		ft_free_array(cmd->str_spec);
-	tmp = ft_split(str, " \t");
-	if (!tmp)
-		return (0);
-	cmd->str_spec = tmp;
 	return (1);
 }
 
@@ -74,7 +65,6 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 		{
 			if (!initial_str_spec(cmd, *str, exp))
 				return (0);
-			exp->spec->index = exp->index;
 		}
 	}
 	else

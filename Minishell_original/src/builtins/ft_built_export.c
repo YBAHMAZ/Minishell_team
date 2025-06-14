@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/11 11:58:40 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/13 16:43:36 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,28 +43,28 @@ int	is_valid(char *args)
 	return (1);
 }
 
-int	export_for_spec(t_expand *exp, t_command *cmds, int *j)
-{
-	t_spec	*spec;
-	int		i;
+//int	export_for_spec(t_expand *exp, t_command *cmds, int *j)
+//{
+//	t_spec	*spec;
+//	int		i;
 
-	spec = exp->spec;
-	while (spec)
-	{
-		i = 0;
-		while (spec->str_spec[i])
-		{
-			if (!is_valid(spec->str_spec[i]))
-				ft_print_error('v');
-			else if (!add_variables_in_env(spec->str_spec[i], exp->env))
-				return (0);
-			i++;
-		}
-		spec = spec->next;
-		(*j)++;
-	}
-	return (1);
-}
+//	spec = exp->spec;
+//	while (spec)
+//	{
+//		i = 0;
+//		while (spec->str_spec[i])
+//		{
+//			if (!is_valid(spec->str_spec[i]))
+//				ft_print_error('v');
+//			else if (!add_variables_in_env(spec->str_spec[i], exp->env))
+//				return (0);
+//			i++;
+//		}
+//		spec = spec->next;
+//		(*j)++;
+//	}
+//	return (1);
+//}
 
 int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 {
@@ -74,8 +74,8 @@ int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 	j = 0;
 	if (ft_strcmp(args[0], "export") && n)
 	{
-		if (!export_for_spec(exp, cmds, &j))
-			return (127);
+		//if (!export_for_spec(exp, cmds, &j))
+		//	return (127);
 		i = 1 + j;
 		while (args[i])
 		{

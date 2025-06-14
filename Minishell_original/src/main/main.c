@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/11 12:00:53 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/14 19:31:13 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ void print_command(t_command *cmd)
 		i = 0;
         while (cmd->args && cmd->args[i])
         {
-			if (cmd->args[i][0] == '\0')
-				printf("is it\n");
+			//if (cmd->args[i][0] == '\0')
+			//	printf("is it\n");
             printf("  args[%d]: %s\n", i, cmd->args[i]);
             i++;
         }
@@ -45,7 +45,7 @@ void print_command(t_command *cmd)
 		t_redir *r = cmd->redirs;
         while (r)
         {
-            printf("  redir: type=%d, file=%s\n", r->type, r->file);
+            printf("  redir: type=%d, file=[%s], aimbeg = %d\n", r->type, r->file, r->is_aimbeg);
             r = r->next;
         }
         cmd = cmd->next;
@@ -93,15 +93,15 @@ int ft_check_herdoc(t_command *cmds)
 
 int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
-	update_commands(cmds, exp->shell, builtins);
-	// print_command(cmds);
+	//update_commands(cmds, exp->shell, builtins);
+	print_command(cmds);	//*_______________________
 	if (!ft_check_herdoc(cmds))
 	{
 		free_command_list(&cmds, exp);
 		// cleanup_heredocs(exp->shell);
 		return 2;
 	}
-	execute(cmds, builtins, exp);
+	//execute(cmds, builtins, exp); //^_________________
 	// printf("hamza\n");
 	// cleanup_heredocs(exp->shell);
 	return 1;

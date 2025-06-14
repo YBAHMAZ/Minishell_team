@@ -47,15 +47,17 @@ typedef struct s_redir
 	int				fd_read;
 	int				fd_write;
     t_redir_type    type;
+	int				is_aimbeg;
     struct s_redir *next;
 } t_redir;
 
-typedef struct s_spec
+typedef struct s_new
 {
-	char			**str_spec;
+	char			*str_spec;
 	int				index;
-	struct s_spec	*next;
-}	t_spec;
+	int				node;
+	struct s_new	*next;
+}	t_new;
 
 typedef struct s_command
 {
@@ -65,7 +67,7 @@ typedef struct s_command
 	int					fd_out;
 	int					pipe[2];
 	t_redir				*redirs;
-	
+	int					node;
 	int					type_spec;
 	int					is_quote;
 	char				**str_spec;
@@ -112,7 +114,7 @@ typedef struct s_expand
 	char	*delimiter;
 	t_shell	*shell;
 	t_env	*env;
-	t_spec	*spec;
+	t_new	*new_spec;
 } t_expand;
 
 typedef struct s_init_builtins
@@ -152,10 +154,10 @@ char		*ft_strjoin(char *s1, char *s2);
 int			ft_lstadd_back_command(t_command **lst, t_command *new);
 int			ft_lstadd_back_redir(t_redir **lst, t_redir *new);
 int			ft_lstadd_back_env(t_env **lst, t_env *new);
-int			ft_lstadd_back_spec(t_spec **lst, t_spec *new);
+int			ft_lstadd_back_spec(t_new **lst, t_new *new);
 t_command	*ft_lstnew_command(char **args);
-t_spec		*ft_lstnew_spec(char **str_spec);
-t_redir		*ft_lstnew_redir(char *file, t_redir_type type);
+t_new		*ft_lstnew_spec(char *str_spec, int index, int node);
+t_redir		*ft_lstnew_redir(char *file, t_redir_type type, int aimbeg);
 t_env		*ft_lstnew_env(char *env);
 void		ft_lstclear_cmd(t_command **lst);
 void		ft_lstclear_env(t_env **lst);
@@ -218,6 +220,7 @@ int		builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 
 /* Utils */
 char	**ft_split(char *s, char *sep);
+int		count_w(char *s, char *sep);
 int		check_is_seperate(char c, char *sep);
 char	*ft_itoa(int n);
 char	 *ft_strchr(char *s, int c);
@@ -242,6 +245,7 @@ void	ft_free_split(char **split, int i);
 void	free_command_list(t_command **cmd, t_expand *exp);
 void	free_shell(t_shell *shell);
 void	free_builtins(t_init_builtins *builtins);
+void	free_spec(t_new *spec);
 void	ft_free_expand(t_expand *expand);
 
 
