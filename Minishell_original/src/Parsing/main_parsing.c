@@ -79,6 +79,29 @@ static int	next_phase(t_command *cmd_lst, t_expand *exp)
 		if (!ft_realloc_args(tmp, exp))
 			return (0);
 	}
+	//*___________________________PRINT____________________________
+	//tmp = cmd_lst;
+	//int i = 1;
+	//while (tmp)
+	//{
+	//	printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
+	//	int j = 0;
+	//	while (tmp->args[j])
+	//	{
+	//		printf("\033[1;32margs[%d]: \033[1;33m[%s]    ", j, tmp->args[j]);
+	//		j++;
+	//	}
+	//	printf("\n");
+	//	t_redir *r = tmp->redirs;
+	//	while (r)
+	//	{
+	//		printf("\033[1;33mredir: \033[1;31mtype = %d, file = [%s], aimbeg = %d\n", r->type, r->file, r->is_aimbeg);
+	//		r = r->next;
+	//	}
+	//	tmp = tmp->next;
+	//	i++;
+	//}
+	//*______________________________________________________________
 	return (1);
 }
 
