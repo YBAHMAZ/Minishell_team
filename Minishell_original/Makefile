@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -I.    -fsanitize=address -g #-Wall -Wextra -Werror
+CFLAGS = -I.    -fsanitize=address -g -Wall -Wextra -Werror
 
 SRC_MAIN = ./src/main/main.c ./src/main/ft_utils_main.c layout.c
 

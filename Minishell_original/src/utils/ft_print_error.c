@@ -42,9 +42,9 @@ void	ft_print_error(char c)
 char	*ft_check_error_execve(char *str)
 {
 	if (ft_strchr(str, '/'))
-		return ("No such file or directory");
+		return (" No such file or directory");
 	else
-		return ("command not found");
+		return (" command not found");
 }
 
 void	ft_print_error_command(char c, char *str, char *str2)

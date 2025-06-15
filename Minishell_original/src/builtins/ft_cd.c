@@ -83,6 +83,8 @@ int builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	{
 		return 1;
 	}
+	else if (args[1][0] == '\0')
+		return 0;
     else if (args[1] == NULL)
         path = ft_strdup_cd_(ft_getenv(exp->env, "HOME"));
     else if (check_if(args[1]))

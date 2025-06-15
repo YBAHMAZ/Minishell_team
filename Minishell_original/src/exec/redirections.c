@@ -19,7 +19,7 @@ static int	try_open_redirection(t_redir *redir, t_command *cmd, t_expand *exp)
 	fd = open_redirection_file(redir, cmd, exp);
 	if (fd < 0)
 	{
-		perror("open");
+		perror(NULL);
 		if (redir->type == REDIR_IN && exp->shell->prev_pipe_read != -1)
 			return (0);
 		return (1);
@@ -43,6 +43,14 @@ static void	dup_and_close(int fd, int std_fd)
 	}
 }
 
+static void close_last(int *last_input, int *last_output)
+{
+	if (*last_input != -1)
+		close(*last_input);
+	if (*last_output != -1)
+		close(*last_output);
+}
+
 int	handle_redirections(t_command *cmd, t_expand *exp)
 {
 	t_redir	*redir;
@@ -55,6 +63,9 @@ int	handle_redirections(t_command *cmd, t_expand *exp)
 	last_output = -1;
 	while (redir)
 	{
+		if (redir->is_aimbeg)
+			return (close_last(&last_input, &last_output),
+				printf("ambiguous redirect\n"), 1);
 		fd = try_open_redirection(redir, cmd, exp);
 		if (fd == 1 || fd == 0)
 			return (fd);

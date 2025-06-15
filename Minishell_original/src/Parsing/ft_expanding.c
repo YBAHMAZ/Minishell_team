@@ -48,12 +48,16 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 	if (ft_is_env_var(*str, cmd, n, exp))
 	{
 		*str = ft_replace_it(*str, exp, n);
-		if (!**str)
+		
+		if (!str[0][0])
 		{
-			//@(free(*str), *str = malloc(3);
-			//@if (!*str)
-			//@	return (0);
-			//@return (str[0][0] = '\'', str[0][1] = '\'', 1);
+			(free(*str), *str = malloc(2));
+			if (!*str)
+				return (0);
+			(*str)[0] = -1;
+			(*str)[1] = '\0';
+			// printf("str = [%s]\n", *str);
+			// return (str[0][0] = '\'', str[0][1] = '\'', 1);
 			return (1);
 		}
 		if (!*str)

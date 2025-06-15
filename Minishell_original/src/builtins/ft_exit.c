@@ -81,12 +81,12 @@ int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	{
 		if (!is_number(args[1]) || ft_strtoll(args[1], &status))
 		{
-			printf("minishell: exit: %s: numeric argument required\n", args[1]);
+			write(2, " numeric argument required\n" , 27);
 			return (write(1, "exit\n", 5), exit(2), 0);
 		}
 		else if (args[2])
 		{
-			dprintf(2, "minishell: exit: too many arguments\n");
+			write(2, " too many arguments\n", 20);
 			return (1);
 		}
 		else

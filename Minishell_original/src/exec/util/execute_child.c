@@ -6,36 +6,11 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:22:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/14 16:47:10 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/15 15:47:17 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../minishell.h"
-
-int	is_ambiguous_redirect(char *filename)
-{
-	int	i;
-
-	if (!filename || !filename[0])
-		return (1);
-	i = 0;
-	while (filename[i])
-	{
-		if (filename[i] == ' ' || filename[i] == '\t')
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
-void	check_redirect_error(t_command *cmd)
-{
-	if (cmd->redirs && is_ambiguous_redirect(cmd->redirs->file) && cmd->is_exp)
-	{
-		printf("ambiguous redirect\n");
-		exit(1);
-	}
-}
 
 static void	setup_pipe_io(t_command *cmd, t_expand *exp)
 {
@@ -51,6 +26,7 @@ static void	setup_pipe_io(t_command *cmd, t_expand *exp)
 		close(cmd->pipe[1]);
 	}
 }
+/*
 
 static void	exec_builtin_or_command(
 	t_command *cmd,
@@ -61,15 +37,87 @@ static void	exec_builtin_or_command(
 		handle_builtins(cmd, exp, cmds);
 		exit(exp->shell->exit_status);
 	}
-	if (!cmd->args[0])
+	if (cmd->new_arg[0] ==  NULL)
+	{
 		exit(0);
-	if (!cmd->full_path || !cmd->full_path[0])
-		exit(0);
+	}
+	// if (cmd->full_path == NULL)
+	// 	(ft_print_error_command('b', cmd->new_arg[0],
+	// 			ft_check_error_execve(cmd->new_arg[0])), exit(127));
+
+	struct stat path_stat;
+	if (cmd->full_path == NULL)
+	{
+		if (stat(cmd->new_arg[0], &path_stat) != 0) {
+			// perror("stat");
+			if (S_ISDIR(path_stat.st_mode))
+				(ft_print_error_command('b', cmd->new_arg[0], "is a directory.\n"), exit(126));
+		}
+		else
+			(ft_print_error_command('b', cmd->new_arg[0],
+				ft_check_error_execve(cmd->new_arg[0])), exit(127));
+	}
+
 	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
 	ft_print_error_command('c',
 		cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
-	if (cmd->is_exp && ft_strcmp(cmd->args[0], "$?"))
-		exit(126);
+	printf("----------------------> %s\n", cmd->full_path);
+	exit(126);
+}
+
+*/
+static void	exec_builtin_or_command(
+	t_command *cmd,
+	t_expand *exp, t_command *cmds)
+{
+	struct stat path_stat;
+
+	if (ft_is_builtins(cmd, exp->builtins))
+	{
+		handle_builtins(cmd, exp, cmds);
+		exit(exp->shell->exit_status);
+	}
+	if (cmd->new_arg[0] ==  NULL)
+	{
+		exit(0);
+	}
+	if (cmd->full_path == NULL)
+	{
+		if (cmd->new_arg[0][0] == '.')
+		{
+			if (stat(cmd->new_arg[0], &path_stat) == 0)
+			{
+				if (S_ISDIR(path_stat.st_mode))
+				{
+					(ft_print_error_command('b', cmd->new_arg[0],
+						" Is a directory"), exit(126));
+				}
+			}
+			if (access(cmd->new_arg[0], F_OK) == 0 && access(cmd->new_arg[0], R_OK) == -1)
+				(ft_print_error_command('b', cmd->new_arg[0],
+					" Permission denied"), exit(126));
+			(ft_print_error_command('b', cmd->new_arg[0],
+						ft_check_error_execve(cmd->new_arg[0])));
+			exit(127);
+		}
+		if (stat(cmd->new_arg[0], &path_stat) == 0)
+		{
+			if (S_ISDIR(path_stat.st_mode))
+			{
+				(ft_print_error_command('b', cmd->new_arg[0],
+					" 1 Is a directory"));
+				if (cmd->new_arg[0][0] == '.' || cmd->new_arg[0][0] != '/')
+					exit(127);
+				exit(126);
+			}
+		}
+		else
+			(ft_print_error_command('b', cmd->new_arg[0],
+				ft_check_error_execve(cmd->new_arg[0])), exit(127));
+	}
+	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
+	ft_print_error_command('c',
+		cmd->new_arg[0], ft_check_error_execve(cmd->new_arg[0]));
 	exit(127);
 }
 
@@ -79,7 +127,6 @@ void	execute_child(
 {
 	int save_return_redirection;
 
-	check_redirect_error(cmd);
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
 	if (!exp->shell->env)

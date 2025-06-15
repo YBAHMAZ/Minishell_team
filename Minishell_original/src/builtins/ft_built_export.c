@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/14 20:05:55 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/15 14:30:03 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,9 +70,11 @@ int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 {
 	int	i;
 	int	j;
+	int state;
 
 	(void)cmds;
 	j = 0;
+	state = 0;
 	if (ft_strcmp(args[0], "export") && n)
 	{
 		//if (!export_for_spec(exp, cmds, &j))
@@ -86,13 +88,17 @@ int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 				continue ;
 			}
 			else if (!is_valid(args[i]))
-				(ft_print_error('v'));
+			{
+				state = 1;
+				ft_print_error('v');
+			}
 			else if (!add_variables_in_env(args[i], exp->env))
 				return (127);
 			i++;
 		}
 	}
-	return (0);
+	// printf("state is : %d\n", state);
+	return (state);
 }
 
 int	ft_built_export(char **args, t_shell *shell, t_expand *exp, t_command *cmds)

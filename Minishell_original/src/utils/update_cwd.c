@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 11:29:50 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/11 16:09:12 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/15 16:14:46 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,9 @@ void	update_cwd(t_shell *shell)
 	else
 	{
 		printf("getcwd: cannot access parent directories: No such file or directory\n");
-		shell->cwd = ft_strdup("pwd: error retrieving current directory");
+		shell->cwd = NULL;
+		// shell->cwd = ft_strdup("pwd: error retrieving current directory");
 	}
-	free(old);
+	if (old)
+		free(old);
 }

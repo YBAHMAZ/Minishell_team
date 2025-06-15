@@ -90,6 +90,8 @@ int	execute(t_command *cmds, t_expand *exp)
 			&& ft_is_builtins(cmd, exp->builtins))
 		{
 			execute_builtin(cmd, exp, cmds);
+			// printf("exit status is [%d]\n", exp->shell->exit_status);
+			exit__status(exp->shell->exit_status, 0);
 			break ;
 		}
 		handle_fork_execution(cmd, exp, cmds, &i);

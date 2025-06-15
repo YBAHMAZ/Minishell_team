@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 12:02:56 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/14 20:07:19 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/15 13:32:38 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,5 +58,5 @@ int	ft_built_unset(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 			i++;
 		}
 	}
-	return (1);
+	return (0);
 }
