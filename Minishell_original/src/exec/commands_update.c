@@ -141,8 +141,8 @@ void handle_command_args(t_command *cmd, char **args, char **paths)
 	if (!args || !args[0])
 		return;
 
-	// cmd->new_arg = create_argv_array(args, cmd->is_exp);
-	cmd->new_arg = args;
+	 cmd->new_arg = create_argv_array(args, cmd->is_exp);
+	//cmd->new_arg = args;
 
 	cmd->full_path = find_command_path(cmd->new_arg[0], paths);
 
@@ -165,27 +165,6 @@ void update_commands(t_command *cmds, t_shell *shell, t_init_builtins *builtins)
 		//if (tmp->type_spec == 1)
 		//	handle_command_args(tmp, tmp->str_spec, shell->path);
 		//else
-		tt = tmp->redirs;
-		while (tt)
-		{
-			printf("name file = [%s] ; type = [%d]\n", tt->file, tt->type);
-			if (tt->type == REDIR_OUT)
-				printf("yes\n");
-			tt = tt->next;
-		}
-		int i = 0;
-		char **oo = tmp->args;
-		while (oo[i])
-		{
-			// if (oo[i] == NULL)
-			// {
-			// 	printf("yes\n");
-			// 	break;
-			// }
-			printf("[%s][%d]\n", oo[i], i);
-			i++;
-		}
-		printf("===> {%d}\n", i);
 		handle_command_args(tmp, tmp->args, shell->path);
 		// int i = 0;
 		tmp = tmp->next;

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 16:54:53 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/27 08:31:08 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/15 10:45:30 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	check_redirection(char *inp, int *i)
 	(*i)++;
 	if (inp[*i] == '>' || inp[*i] == '<')
 		(*i)++;
-	while (inp[*i] && inp[*i] == ' ' && inp[*i] != '>'
+	while (inp[*i] && (inp[*i] == ' ' || inp[*i] == '\t') && inp[*i] != '>'
 		&& inp[*i] != '<' && inp[*i] != '|')
 		(*i)++;
 	if (!inp[*i] || inp[*i] == '>' || inp[*i] == '<' || inp[*i] == '|')

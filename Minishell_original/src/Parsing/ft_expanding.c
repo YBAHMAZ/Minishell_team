@@ -61,7 +61,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 		i = 0;
 		while ((*str)[i] && (*str)[i] != ' ' && (*str)[i] != '\t')
 			i++;
-		if (cmd && !is_contain_quote(*str) && ((*str)[i] == ' ' || (*str)[i] == '\t'))
+		if (cmd && !cmd->redirs && !is_contain_quote(*str) && ((*str)[i] == ' ' || (*str)[i] == '\t'))
 		{
 			if (!initial_str_spec(cmd, *str, exp))
 				return (0);

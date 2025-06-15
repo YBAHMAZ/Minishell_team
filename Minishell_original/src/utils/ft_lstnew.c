@@ -64,7 +64,6 @@ t_redir	*ft_lstnew_redir(char *file, t_redir_type type, int	aimbeg)
 {
 	t_redir	*new;
 
-	(void)aimbeg;
 	new = malloc(sizeof(t_redir));
 	if (!new)
 		return (NULL);
@@ -72,6 +71,7 @@ t_redir	*ft_lstnew_redir(char *file, t_redir_type type, int	aimbeg)
 	if (!new->file)
 		return (free(new), NULL);
 	new->type = type;
+	new->is_aimbeg = aimbeg;
 	new->next = NULL;
 	return (new);
 }

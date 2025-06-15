@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_get_env_value.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 11:11:39 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/14 20:08:06 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/15 10:46:51 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ static	int	filling_value(t_env *tmp, int *l, t_expand *exp, int n)
 		exp->new[exp->k++] = 15;
 	else
 	{
-		if (tmp->value[*l] == ' ' && !n && exp->s)
+		if ((tmp->value[*l] == ' ' || tmp->value[*l] == '\t')
+			&& !n && exp->s)
 		{
 			if (!skip_spaces_tabs(tmp, l, exp))
 				return (0);
