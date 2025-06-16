@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_built_export.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/15 14:30:03 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/16 22:02:22 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,11 +68,13 @@ int	is_valid(char *args)
 
 int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 {
-	int	i;
-	int	j;
-	int state;
+	int		i;
+	int		j;
+	int		state;
+	t_new	*spec;
 
 	(void)cmds;
+	spec = exp->new_spec;
 	j = 0;
 	state = 0;
 	if (ft_strcmp(args[0], "export") && n)
@@ -92,12 +94,14 @@ int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 				state = 1;
 				ft_print_error('v');
 			}
-			else if (!add_variables_in_env(args[i], exp->env))
+			else if (!add_variables_in_env(args[i], exp, i))
 				return (127);
 			i++;
 		}
 	}
 	// printf("state is : %d\n", state);
+	if (spec)
+		free_spec(spec);
 	return (state);
 }
 

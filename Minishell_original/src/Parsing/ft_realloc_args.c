@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_realloc_args.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/11 06:15:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/14 20:08:24 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/16 22:32:07 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,11 @@ int ft_realloc_args(t_command *cmd, t_expand *exp)
 	int		j;
 	int		s;
 	t_new	*spec;
-	t_new	*tmp_spec;
+	// t_new	*tmp_spec;
 	
 	// t_command *tmp = cmd;		
 	spec = exp->new_spec;
-	tmp_spec = exp->new_spec;
+	// tmp_spec = exp->new_spec;
 	while (cmd)
 	{
 		len = count_args(cmd->args, exp, cmd->node);
@@ -56,7 +56,7 @@ int ft_realloc_args(t_command *cmd, t_expand *exp)
 		j = 0;
 		while (i < len)
 		{
-			if (spec && cmd->node == spec->node && i == spec->index)
+			if (spec && cmd->node == spec->node && j == spec->index)
 			{
 				char	**arr = ft_split(cmd->args[j], " \t");
 				if (!arr)
@@ -90,7 +90,7 @@ int ft_realloc_args(t_command *cmd, t_expand *exp)
 		cmd->args = new;
 		cmd = cmd->next;
 	}
-	if (tmp_spec)
-		free_spec(tmp_spec);
+	// if (tmp_spec)
+	// 	free_spec(tmp_spec);
     return (1);
 }

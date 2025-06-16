@@ -116,6 +116,7 @@ typedef struct s_init_builtins
 typedef struct s_expand
 {
 	int		k;
+	int		add;
 	int		i;
 	int		s;
 	int		index;
@@ -239,7 +240,7 @@ int		builtin_echo(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_exit(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_pwd(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		ft_built_export(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
-int		add_variables_in_env(char *args, t_env *env);
+int		add_variables_in_env(char *args, t_expand *exp, int index);
 int		ft_built_unset(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 int		builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds);
 
