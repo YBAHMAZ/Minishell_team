@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:26:27 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/16 22:14:35 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/17 09:11:44 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,64 +25,53 @@ int	join_values(t_env *env, int i, char *args)
 	return (1);
 }
 
-int	check_in_environment(t_expand *exp, char *args, int i, int index)
+int	check_in_environment(t_env *env, char *args, int n, int i)
 {
 	t_env	*head;
 
-	head = exp->env;
-	while (head)
+	head = env;
+	while (env)
 	{
-		if (ft_strncmp(args, head->key, i) && exp->add)
+		if (ft_strncmp(args, env->key, i) && n)
 		{
-			if (join_values(head, i, args) == 5)
-				return (head = head, 5);
+			if (join_values(env, i, args) == 5)
+				return (env = head, 5);
 			else
-				return (head = head, 1);
+				return (env = head, 1);
 		}
-		else if (ft_strncmp(args, head->key, i))
+		else if (ft_strncmp(args, env->key, i))
 		{
 			if (!args[i])
 				return (1);
-			free(head->value);
-				printf("he is %d\n", index);
-			
-			if (exp->new_spec && index == exp->new_spec->index)
-			{
-				// printf("he is %d\n", index);
-				head->value = ft_strdup(exp->new_spec->str_spec);
-				exp->new_spec = exp->new_spec->next;
-			}
-			else
-			{	
-				i++;
-				head->value = ft_strdup(args + i);
-			}
-			if (!head->value)
-				return (head = head, 5);
-			return (head = head, 1);
+			(free(env->value), i++, env->value = ft_strdup(args + i));
+			if (!env->value)
+				return (env = head, 5);
+			return (env = head, 1);
 		}
-		head = head->next;
+		env = env->next;
 	}
-	return (0);
+	return (env = head, 0);
 }
 
-int	ft_is_same_key(char *args, t_expand *exp, int index)
+int	ft_is_same_key(char *args, t_env *env)
 {
 	int		i;
+	int		n;
 	int		num;
 
 	i = 0;
+	n = 0;
 	while (args[i] && args[i] != '=')
 	{
 		if (args[i] == '+' && args[i + 1] == '=')
 		{
-			exp->add = 1;
+			n = 1;
 			break ;
 		}
 		else
 			i++;
 	}
-	num = check_in_environment(exp, args, i, index);
+	num = check_in_environment(env, args, n, i);
 	if (num == 5)
 		return (5);
 	else if (num == 1)
@@ -90,15 +79,15 @@ int	ft_is_same_key(char *args, t_expand *exp, int index)
 	return (0);
 }
 
-int	add_variables_in_env(char *args, t_expand *exp, int index)
+int	add_variables_in_env(char *args, t_env *env)
 {
 	int	num;
 
-	num = ft_is_same_key(args, exp, index);
+	num = ft_is_same_key(args, env);
 	if (!num)
 	{
-		if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(args)))
-			return (ft_lstclear_env(&exp->env), 0);
+		if (!ft_lstadd_back_env(&env, ft_lstnew_env(args)))
+			return (ft_lstclear_env(&env), 0);
 	}
 	else if (num == 5)
 		return (0);

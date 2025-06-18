@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/16 19:06:20 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/18 11:11:47 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,9 +57,9 @@ int	init_expand(char **env, t_expand *exp)
 {
 	exp->i = 0;
 	exp->index = -1;
+	exp->is_redir = 0;
 	exp->s = 0;
 	exp->k = 0;
-	exp->add = 0;
 	exp->env = NULL;
 	exp->new = NULL;
 	//exp->new_spec = malloc(sizeof(t_new));

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 11:11:39 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/15 10:46:51 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/17 11:54:39 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,6 @@ void	ft_search_in_env(t_expand *exp, char *var, int j, int n)
 void	ft_get_env_value(t_expand *exp, char *var, int n)
 {
 	int		j;
-	// int		l;
-	// t_env	*tmp;
 
 	exp->i++;
 	j = 0;
