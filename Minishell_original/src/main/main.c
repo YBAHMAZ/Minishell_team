@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/17 18:31:21 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/18 15:58:18 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ int	init_all(t_expand **exp, char **envp)
 		return (0);
 	if (!init_expand(envp, *exp))
 		return (free(*exp), 0);
-	init_shell((*exp)->shell, (*exp)->env);
+	if (!init_shell((*exp)->shell, (*exp)->env))
+		return (0);
 	ft_init_builtins(&(*exp)->builtins);
 	return (1);
 }

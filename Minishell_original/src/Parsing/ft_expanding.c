@@ -33,22 +33,28 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	return (0);
 }
 
-int	initial_str_spec(t_command *cmd, char *str, t_expand *exp)
+static int	check_space_tabs(t_command *cmd, t_expand *exp, char *str)
 {
-	if (!ft_lstadd_back_spec(&exp->new_spec,
-			ft_lstnew_spec(ft_strdup(str), exp->index, cmd->node)))
-		return (0);
+	int	i;
+
+	i = 0;
+	while (str[i] && str[i] != ' ' && str[i] != '\t')
+		i++;
+	if (cmd && !exp->is_redir && !is_contain_quote(str)
+		&& (str[i] == ' ' || str[i] == '\t'))
+	{
+		if (!ft_lstadd_back_spec(&exp->new_spec,
+				ft_lstnew_spec(ft_strdup(str), exp->index, cmd->node)))
+			return (0);
+	}
 	return (1);
 }
 
 int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 {
-	int		i;
-
 	if (ft_is_env_var(*str, cmd, n, exp))
 	{
 		*str = ft_replace_it(*str, exp, n);
-		
 		if (!str[0][0])
 		{
 			(free(*str), *str = malloc(2));
@@ -56,32 +62,38 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 				return (0);
 			(*str)[0] = -1;
 			(*str)[1] = '\0';
-			// printf("str = [%s]\n", *str);
-			// return (str[0][0] = '\'', str[0][1] = '\'', 1);
 			return (1);
 		}
 		if (!*str)
 			return (0);
-		i = 0;
-		while ((*str)[i] && (*str)[i] != ' ' && (*str)[i] != '\t')
-			i++;
-		if (cmd && !cmd->redirs && !is_contain_quote(*str) && ((*str)[i] == ' ' || (*str)[i] == '\t'))
-		{
-			if (!initial_str_spec(cmd, *str, exp))
-				return (0);
-		}
+		if (!check_space_tabs(cmd, exp, *str))
+			return (0);
 	}
 	else
 		exp->index = -1;
 	return (1);
 }
 
+static int	redir_phase(t_command *cmd, t_expand *exp, int n)
+{
+	t_redir	*redir;
+
+	redir = cmd->redirs;
+	if (redir)
+		exp->is_redir = 1;
+	while (redir)
+	{
+		if (!ft_check_env_var(cmd, &redir->file, exp, n))
+			return (0);
+		redir = redir->next;
+	}
+	return (1);
+}
+
 int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 {
 	int		i;
-	t_redir	*redir;
 
-	redir = NULL;
 	while (cmd)
 	{
 		i = 0;
@@ -92,17 +104,12 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 				return (0);
 			i++;
 		}
-		redir = cmd->redirs;
-		while (redir)
-		{
-			if (!ft_check_env_var(cmd, &redir->file, exp, n))
-				return (0);
-			redir = redir->next;
-		}
+		if (!redir_phase(cmd, exp, n))
+			return (0);
 		cmd = cmd->next;
 	}
 	if (heredoc)
 		if (!ft_check_env_var(cmd, heredoc, exp, n))
 			return (0);
-	return (1);
+	return (exp->is_redir = 0, 1);
 }

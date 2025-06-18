@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 20:38:09 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/17 20:42:55 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/18 14:33:16 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ void	free_command_list(t_command **cmd, t_expand *exp)
 	t_command	*tmp;
 	t_command	*next;
 
-					
 	(void)exp;
 	tmp = *cmd;
 	while (tmp)

@@ -80,6 +80,6 @@ int	builtin_cd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 		return (1);
 	}
 	free(path);
-	update_cwd(shell);
+	update_cwd(shell, exp->env);
 	return (0);
 }

@@ -77,5 +77,5 @@ int	handle_redirections(t_command *cmd, t_expand *exp)
 	}
 	dup_and_close(last_input, STDIN_FILENO);
 	dup_and_close(last_output, STDOUT_FILENO);
-	return (-1);	
+	return (-1);
 }

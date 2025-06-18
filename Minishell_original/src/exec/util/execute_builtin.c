@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:23:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/15 19:37:33 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/18 15:34:09 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,19 +25,17 @@ int	check_redirect_error_singel_bil(t_command *cmd)
 void	execute_builtin(t_command *cmd,
 		t_expand *exp, t_command *cmds)
 {
-	int	saved_stdin;
-	int	saved_stdout;
 	int	save_return_redirection;
 
-	saved_stdin = dup(STDIN_FILENO);
-	saved_stdout = dup(STDOUT_FILENO);
+	exp->shell->saved_stdin = dup(STDIN_FILENO);
+	exp->shell->saved_stdout = dup(STDOUT_FILENO);
 	save_return_redirection = handle_redirections(cmd, exp);
 	if (save_return_redirection != 0 && save_return_redirection != 1)
 		handle_builtins(cmd, exp, cmds);
 	else
 		exp->shell->exit_status = save_return_redirection;
-	dup2(saved_stdin, STDIN_FILENO);
-	dup2(saved_stdout, STDOUT_FILENO);
-	close(saved_stdin);
-	close(saved_stdout);
+	dup2(exp->shell->saved_stdin, STDIN_FILENO);
+	dup2(exp->shell->saved_stdout, STDOUT_FILENO);
+	close(exp->shell->saved_stdin);
+	close(exp->shell->saved_stdout);
 }

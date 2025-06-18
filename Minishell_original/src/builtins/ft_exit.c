@@ -57,5 +57,7 @@ int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 		else
 			return (write(1, "exit\n", 5), exit((unsigned char)status), 0);
 	}
+	close(exp->shell->saved_stdin);
+	close(exp->shell->saved_stdout);
 	return (write(1, "exit\n", 5), exit(0), 0);
 }

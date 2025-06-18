@@ -57,6 +57,7 @@ int	filling_phase(char **token, t_command *cmd, t_command **cmd_lst, int n)
 	}
 	cmd->args[k] = NULL;
 	cmd->node = n;
+	//printf("cmd->node = %d\n", cmd->node);
 	if (!ft_lstadd_back_command(cmd_lst, cmd))
 		return (0);
 	return (ft_free_array(token), 1);

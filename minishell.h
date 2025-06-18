@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 19:31:33 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/14 10:15:55 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/18 14:43:28 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-/*** LIBRARIES ***/
 # include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
@@ -29,12 +28,7 @@
 # include <readline/history.h>
 # include <stdbool.h>
 
-/*** DEFINES ***/
-# define STDIN 0
-# define STDOUT 1
-# define STDERR 2
 
-/*** ENUMS ***/
 typedef enum e_redir_type
 {
     REDIR_IN,
@@ -43,7 +37,7 @@ typedef enum e_redir_type
     REDIR_HEREDOC
 }   t_redir_type;
 
-/*** STRUCTURES ***/
+
 typedef struct s_redir
 {
     char            *file;

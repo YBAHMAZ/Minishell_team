@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/17 19:55:08 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/18 14:26:05 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ int	init_expand(char **env, t_expand *exp)
 {
 	exp->i = 0;
 	exp->index = -1;
+	exp->is_redir = 0;
 	exp->s = 0;
 	exp->k = 0;
 	exp->env = NULL;

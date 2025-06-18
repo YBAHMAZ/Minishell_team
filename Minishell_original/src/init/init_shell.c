@@ -26,13 +26,17 @@ char	*ft_getenv(t_env *env, char *str)
 	return (NULL);
 }
 
-void	init_shell(t_shell *shell, t_env *env)
+int	init_shell(t_shell *shell, t_env *env)
 {
 	char	*path_value;
 
 	shell->cwd = NULL;
-	update_cwd(shell);
+	shell->saved_stdin = 0;
+	shell->saved_stdout = 0;
+	update_cwd(shell, env);
 	shell->env = str_envp(env);
+	if (shell->env == NULL)
+		return (0);
 	shell->exit_status = 0;
 	exit__status(shell->exit_status, 0);
 	shell->heredoc_count = 0;
@@ -41,9 +45,8 @@ void	init_shell(t_shell *shell, t_env *env)
 	shell->prev_pipe_read = -1;
 	path_value = ft_getenv(env, "PATH");
 	if (path_value)
-	{
 		shell->path = ft_split(path_value, ":");
-	}
+	return (1);
 }
 
 void	free_old_shell(t_shell *shell)

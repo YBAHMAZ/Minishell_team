@@ -30,7 +30,7 @@ int	send_string(char **str)
 	return (1);
 }
 
-static int 	is_ambiguous(char *file)
+static int	is_ambiguous(char *file)
 {
 	if (count_w(file, " \t") != 1)
 		return (1);
@@ -47,7 +47,7 @@ static	char	*skip_space_redir(char	*file)
 	while (file[i] && (file[i] == ' ' || file[i] == '\t'))
 		i++;
 	j = 0;
-	while (file[j + i] && file[j + i] != ' ' && file[i] != '\t')
+	while (file[j + i] && file[j + i] != ' ' && file[j + i] != '\t')
 		j++;
 	new = malloc(j + 1);
 	if (!new)
