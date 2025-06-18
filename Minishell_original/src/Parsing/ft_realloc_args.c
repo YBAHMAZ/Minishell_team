@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/11 06:15:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/18 13:20:35 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/18 14:50:37 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static int	cpy_split_args(char *args, char **new, int *i)
 {
 	char	**arr;
 	int		s;
-	
+
 	arr = ft_split(args, " \t");
 	if (!arr)
 		return (0);
@@ -46,14 +46,14 @@ static int	cpy_split_args(char *args, char **new, int *i)
 	{
 		new[*i] = ft_strdup(arr[s]);
 		if (!new[*i])
-			return (ft_free_array(arr), 0);	
+			return (ft_free_array(arr), 0);
 		(*i)++;
 	}
 	ft_free_array(arr);
 	return (1);
 }
 
-static int  copy_args(char *args, char **new, int *j, int i)
+static int	copy_args(char *args, char **new, int *j, int i)
 {
 	if (args)
 	{
@@ -97,7 +97,7 @@ int	ft_realloc_args(t_command *cmd, t_expand *exp)
 	int		len;
 	t_new	*spec;
 	t_new	*tmp;
-			
+
 	spec = exp->new_spec;
 	tmp = exp->new_spec;
 	while (cmd)
@@ -115,84 +115,3 @@ int	ft_realloc_args(t_command *cmd, t_expand *exp)
 		free_spec(tmp);
 	return (1);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//int	ft_realloc_args(t_command *cmd, t_expand *exp)
-//{
-//	char	**new;
-//	int		len;
-//	int		i;
-//	int		j;
-//	int		s;
-//	t_new	*spec;
-//	t_new	*tmp_spec;
-	
-//	// t_command *tmp = cmd;		
-//	spec = exp->new_spec;
-//	tmp_spec = exp->new_spec;
-//	while (cmd)
-//	{
-//		len = count_args(cmd->args, exp, cmd->node);
-//		//printf("len =  %d\n", len);
-//		new = malloc(sizeof(char *) * (len + 1));
-//		if (!new)
-//			return (0);
-//		i = 0;
-//		j = 0;
-//		while (i < len)
-//		{
-//			if (spec && cmd->node == spec->node && j == spec->index)
-//			{
-//				char	**arr = ft_split(cmd->args[j], " \t");
-//				if (!arr)
-//					return (0);
-//				s = -1;
-//				while (arr[++s])
-//				{
-//					new[i] = ft_strdup(arr[s]);
-//					if (!new[i])
-//						return (0);	
-//					i++;
-//				}
-//				ft_free_array(arr);
-//				j++;
-//				spec = spec->next;
-//			}
-//			else
-//			{
-//				if (cmd->args[j])
-//				{
-//					new[i] = ft_strdup(cmd->args[j]);
-//					if (!new[i])
-//						return (0);
-//					j++;
-//				}
-//				i++;
-//			}
-//		}
-//		new[i] = NULL;
-//		ft_free_array(cmd->args);
-//		cmd->args = new;
-//		cmd = cmd->next;
-//	}
-//	if (tmp_spec)
-//		free_spec(tmp_spec);
-//    return (1);
-//}

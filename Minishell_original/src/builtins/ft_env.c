@@ -16,17 +16,20 @@ int	builtin_env(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
 	t_env	*tmp;
 
-	tmp = exp->env;
 	(void)args;
 	(void)shell;
 	(void)cmds;
-	if (!exp->env)
-		return (127);
-	while (tmp)
-	{
-		if (!ft_strrchr(tmp->value, '.') && !ft_strcmp(tmp->key, "PATH"))
-			printf("%s=%s\n", tmp->key, tmp->value);
-		tmp = tmp->next;
-	}
-	return (0);
+    if (!exp->env)
+        return (127);
+    tmp = exp->env;
+    while (tmp)
+    {
+        if (!ft_strrchr(tmp->value, '.') && !ft_strcmp(tmp->key, "PATH"))
+        {
+            if (tmp->value)
+                printf("%s=%s\n", tmp->key, tmp->value);
+        }
+        tmp = tmp->next;
+    }
+    return 0;
 }
