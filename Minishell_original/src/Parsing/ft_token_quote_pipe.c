@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 08:29:11 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/18 10:40:30 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/18 14:49:38 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,34 +39,25 @@ static void	skip_inside_quote(int *i, char *inp)
 		(*i)++;
 }
 
-int	check_pipe(char *inp)
+static int	next_phase(char *inp)
 {
-	int		i;
+	int	i;
 
-	if (inp[0] ==  '|')
-			return (ft_print_error('s'), 0);
-	i = 0;
-	while (inp[i] && (inp[i] == ' ' || inp[i] == '\t'))
-	{
-		if (inp[i + 1] ==  '|')
-			return (ft_print_error('s'), 0);
-		i++;
-	}
 	i = 0;
 	while (inp[i])
 	{
 		if (inp[i] == '|' && inp[i + 1] == '|')
-			return (ft_print_error('s'), 0);
+			return (0);
 		if (inp[i] == '\"' || inp[i] == '\'')
 			skip_inside_quote(&i, inp);
 		else if (inp[i] == '|')
 		{
 			if (inp[++i] == '\0')
-				return (ft_print_error('s'), 0);
+				return (0);
 			while (inp[i] && (inp[i] == ' ' || inp[i] == '\t'))
 			{
 				if (inp[i + 1] == '|' || inp[i + 1] == '\0')
-					return (ft_print_error('s'), 0);
+					return (0);
 				i++;
 			}
 			i++;
@@ -74,6 +65,24 @@ int	check_pipe(char *inp)
 		else
 			i++;
 	}
+	return (1);
+}
+
+int	check_pipe(char *inp)
+{
+	int		i;
+
+	if (inp[0] == '|')
+		return (ft_print_error('s'), 0);
+	i = 0;
+	while (inp[i] && (inp[i] == ' ' || inp[i] == '\t'))
+	{
+		if (inp[i + 1] == '|')
+			return (ft_print_error('s'), 0);
+		i++;
+	}
+	if (!next_phase(inp))
+		return (ft_print_error('s'), 0);
 	return (1);
 }
 

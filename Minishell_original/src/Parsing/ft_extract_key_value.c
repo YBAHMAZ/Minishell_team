@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_extract_key_value.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 10:02:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/25 16:37:53 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/18 15:13:38 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,12 +48,14 @@ int	ft_extract_key_value(char *env, char **key, char **value)
 	while (env[i] && env[i] != '=' && env[i] != '+')
 		i++;
 	*key = malloc(i + 1);
+	if (!*key)
+		return (0);
 	if (env[i] == '+')
 		i++;
 	if (env[i] == '=')
 		i++;
 	*value = malloc(ft_strlen(env + i) + 1);
-	if (!*key || !*value)
-		return (0);
+	if (!*value)
+		return (free(*key), 0);
 	return (filling_key_value(env, key, value), 1);
 }

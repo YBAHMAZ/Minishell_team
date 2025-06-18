@@ -32,6 +32,24 @@ int	parse_redirections(t_redir **redir, char **token, int *i)
 	return (1);
 }
 
+static int	filling_args_and_redir(int *j, char **token, t_command *cmd, int *k)
+{
+	if (ft_strcmp(token[*j], ">") || ft_strcmp(token[*j], ">>")
+		|| ft_strcmp(token[*j], "<") || ft_strcmp(token[*j], "<<"))
+	{
+		if (!parse_redirections(&cmd->redirs, token, j))
+			return (0);
+	}
+	else
+	{
+		cmd->args[*k] = ft_strdup(token[*j]);
+		if (!cmd->args[*k])
+			return (0);
+		(*k)++;
+	}
+	return (1);
+}
+
 int	filling_phase(char **token, t_command *cmd, t_command **cmd_lst, int n)
 {
 	int	j;
@@ -41,23 +59,11 @@ int	filling_phase(char **token, t_command *cmd, t_command **cmd_lst, int n)
 	k = 0;
 	while (token[++j])
 	{
-		if (ft_strcmp(token[j], ">") || ft_strcmp(token[j], ">>")
-			|| ft_strcmp(token[j], "<") || ft_strcmp(token[j], "<<"))
-		{
-			if (!parse_redirections(&cmd->redirs, token, &j))
-				return (0);
-		}
-		else
-		{
-			cmd->args[k] = ft_strdup(token[j]);
-			if (!cmd->args[k])
-				return (0);
-			k++;
-		}
+		if (!filling_args_and_redir(&j, token, cmd, &k))
+			return (0);
 	}
 	cmd->args[k] = NULL;
 	cmd->node = n;
-	//printf("cmd->node = %d\n", cmd->node);
 	if (!ft_lstadd_back_command(cmd_lst, cmd))
 		return (0);
 	return (ft_free_array(token), 1);
@@ -80,29 +86,6 @@ static int	next_phase(t_command *cmd_lst, t_expand *exp)
 		if (!ft_realloc_args(tmp, exp))
 			return (0);
 	}
-	//*___________________________PRINT____________________________
-	//tmp = cmd_lst;
-	//int i = 1;
-	//while (tmp)
-	//{
-	//	printf("\n\033[1;37m|______________________NODE %d_________________________|\n\n", i);
-	//	int j = 0;
-	//	while (tmp->args[j])
-	//	{
-	//		printf("\033[1;32margs[%d]: \033[1;33m[%s]    ", j, tmp->args[j]);
-	//		j++;
-	//	}
-	//	printf("\n");
-	//	t_redir *r = tmp->redirs;
-	//	while (r)
-	//	{
-	//		printf("\033[1;33mredir: \033[1;31mtype = %d, file = [%s], aimbeg = %d\n", r->type, r->file, r->is_aimbeg);
-	//		r = r->next;
-	//	}
-	//	tmp = tmp->next;
-	//	i++;
-	//}
-	//*______________________________________________________________
 	return (1);
 }
 

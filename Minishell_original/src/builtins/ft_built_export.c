@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/17 10:10:28 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/18 16:50:02 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,21 @@
 
 void	print_env_var(t_env *env)
 {
+	int	i;
+
 	while (env)
 	{
+		i = 0;
+		if (ft_strcmp(env->key, "PATH"))
+		{
+			while (env->value[i])
+				i++;
+			if (env->value[i - 1] == '.')
+			{
+				env = env->next;
+				continue ;
+			}				
+		}
 		printf("declare -x %s", env->key);
 		if (env->value)
 			printf("=\"%s\"", env->value);
@@ -43,29 +56,6 @@ int	is_valid(char *args)
 	}
 	return (1);
 }
-
-//int	export_for_spec(t_expand *exp, t_command *cmds, int *j)
-//{
-//	t_spec	*spec;
-//	int		i;
-
-//	spec = exp->spec;
-//	while (spec)
-//	{
-//		i = 0;
-//		while (spec->str_spec[i])
-//		{
-//			if (!is_valid(spec->str_spec[i]))
-//				ft_print_error('v');
-//			else if (!add_variables_in_env(spec->str_spec[i], exp->env))
-//				return (0);
-//			i++;
-//		}
-//		spec = spec->next;
-//		(*j)++;
-//	}
-//	return (1);
-//}
 
 int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
 {
