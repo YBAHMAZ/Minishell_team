@@ -12,153 +12,82 @@
 
 #include "../../minishell.h"
 
-char	*ft_strjoin_update_commands(char *s1, char *s2)
+char	**create_argv_array(char **src)
 {
-	char	*new;
 	int		i;
+	int		len;
+	char	**argv;
 	int		j;
 
-	new = malloc(ft_strlen(s1) + ft_strlen(s2) + 2);
-	if (!new)
-		return (NULL);
-	i = 0;
-	while (s1[i])
-	{
-		new[i] = s1[i];
-		i++;
-	}
-	j = 0;
-	new[i] = '/';
-	i++;
-	while (s2[j])
-	{
-		new[i + j] = s2[j];
-		j++;
-	}
-	new[i + j] = '\0';
-	return (new);
-}
-
-int lent_of_list(char **list, int yes)
-{
-	(void)yes;
-	int count = 0;
-	int i = 0;
-	if (!list)
-		return 0;
-
-	while (list[count])
-	{
-		if (list[count][0] == -1)
-			i++;
-		count++;
-	}
-	// printf("len = %d\n", count);
-	return count - i;
-}
-
-char **create_argv_array(char **src, int yes)
-{
-	int i, len;
-	char **argv;
-
-	len = lent_of_list(src, yes);
+	len = lent_of_list(src);
 	argv = malloc((len + 1) * sizeof(char *));
 	if (!argv)
 		return (NULL);
-	int j = 0;
+	j = 0;
 	i = 0;
 	while (src[j])
 	{
-		// printf("---> [%s]\n", src[j]);
-		// if (src[j][0] == -1)
-		// 	printf("yes\n");
 		if (src[j][0] != -1)
 		{
 			argv[i] = ft_strdup(src[j]);
-			// printf("---> [%s] [%d] <-----\n", argv[i], i);
 			i++;
 		}
 		j++;
 		if (i == len)
-		{
-			break;
-		}
+			break ;
 	}
-
-
 	argv[len] = NULL;
 	return (argv);
 }
 
-
-char *find_command_path(char *cmd_name, char **paths)
+char	*find_command_path(char *cmd_name, char **paths)
 {
-	char *full_path;
-	int i = 0;
+	char	*full_path;
+	int		i;
 
+	i = 0;
 	if (!cmd_name || !cmd_name[0])
-	{
-		// printf("here 1 \n");
 		return (NULL);
-	}
 	if (cmd_name[0] == '.' || cmd_name[0] == '/')
-	{
-		// printf("here 2 \n");
 		return (NULL);
-		// return ft_strdup(cmd_name);
-	}
-
 	while (paths && paths[i])
 	{
 		full_path = ft_strjoin_update_commands(paths[i], cmd_name);
 		if (access(full_path, X_OK) == 0)
-		{
-			// printf("here 3 [%s] \n", full_path);
-
 			return (full_path);
-		}
 		free(full_path);
 		i++;
 	}
-	// printf("here 4 \n");
-
 	return (NULL);
-	// return ft_strdup(cmd_name);
 }
 
-
-void handle_command_args(t_command *cmd, char **args, char **paths)
+void	handle_command_args(t_command *cmd, char **args, char **paths)
 {
-	if (!args || !args[0])
-		return;
+	struct stat	st;
 
-	cmd->new_arg = create_argv_array(args, cmd->is_exp);
-	if (access(cmd->new_arg[0], X_OK) == 0)
+	if (!args || !args[0])
+		return ;
+	cmd->new_arg = create_argv_array(args);
+	if (access(cmd->new_arg[0], X_OK) == 0
+		&& stat(cmd->new_arg[0], &st) == 0
+		&& S_ISREG(st.st_mode))
 		cmd->full_path = ft_strdup(cmd->new_arg[0]);
 	else
 		cmd->full_path = find_command_path(cmd->new_arg[0], paths);
-	// printf("arg[0] = [%s] | full path = [%s]\n", cmd->new_arg[0], cmd->full_path);
-	// cmd->full_path = ft_strdup("/usr/bin/ls");
 }
 
-
-void update_commands(t_command *cmds, t_shell *shell, t_init_builtins *builtins)
+void	update_commands(t_command *cmds, t_shell *shell,
+		t_init_builtins *builtins)
 {
-	t_command *tmp = cmds;
-	(void)builtins;
+	t_command	*tmp;
 
+	(void)builtins;
+	tmp = cmds;
 	while (tmp)
 	{
 		if (tmp->full_path)
 			free(tmp->full_path);
-		// if (tmp->new_arg)
-		// 	; 
-		//if (tmp->type_spec == 1)
-		//	handle_command_args(tmp, tmp->str_spec, shell->path);
-		//else
 		handle_command_args(tmp, tmp->args, shell->path);
-		// int i = 0;
 		tmp = tmp->next;
 	}
 }

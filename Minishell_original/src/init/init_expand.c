@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/14 20:02:21 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/17 19:55:08 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ int	init_env_if_empty(t_expand *exp)
 		return (0);
 	if (!ft_lstadd_back_env(&exp->env,
 			ft_lstnew_env(
-				"PATH=/usr/local/bin:/usr/local/sbin:\
-				/usr/bin:/usr/sbin:/bin:/sbin:.")))
+				"PATH=/usr/local/bin:/usr/local/sbin:"
+				"/usr/bin:/usr/sbin:/bin:/sbin:.")))
 	{
 		free(str2);
 		return (ft_lstclear_env(&exp->env), 0);
@@ -61,10 +61,9 @@ int	init_expand(char **env, t_expand *exp)
 	exp->k = 0;
 	exp->env = NULL;
 	exp->new = NULL;
-	//exp->new_spec = malloc(sizeof(t_new));
-	//if (!exp->new_spec)
-	//	return (0);
 	exp->delimiter = NULL;
+	exp->filename = NULL;
+	exp->heredoc_path = NULL;
 	if (!env[0])
 	{
 		if (!init_env_if_empty(exp))

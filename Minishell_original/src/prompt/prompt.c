@@ -12,50 +12,23 @@
 
 #include "../../minishell.h"
 
-
 char	*build_prompt(char *env_cwd)
 {
+	char	*prompt;
+	char	*prefix;
+	char	*suffix;
+	char	*tmp;
 
-	char *prompt;
-	char *prefix = "\001\x1b[32;1m\002 ➜ \001\x1b[0m\002\001\x1b[36;1m\002[";
-	char *suffix = "] $ \001\x1b[0m\002";
-
-	size_t size = strlen(prefix) + ft_strlen(env_cwd) + strlen(suffix) + 1;
-	prompt = malloc(size);
+	prefix = "\001\x1b[32;1m\002 ➜ \001\x1b[0m\002\001\x1b[36;1m\002[";
+	suffix = "] $ \001\x1b[0m\002";
+	if (!env_cwd)
+		return (ft_strdup("minishell $ "));
+	tmp = ft_strjoin(prefix, env_cwd);
+	if (!tmp)
+		return (ft_strdup("minishell $ "));
+	prompt = ft_strjoin(tmp, suffix);
+	free(tmp);
 	if (!prompt)
-		return (strdup("minishell $ "));
-
-	// function c
-	strcpy(prompt, prefix);
-	// strcat(prompt, ft_strdup(env_cwd));
-	if (env_cwd)
-		strcat(prompt, env_cwd);
-	strcat(prompt, suffix);
-	// free(env_cwd);
+		return (ft_strdup("minishell $ "));
 	return (prompt);
 }
-
-
-// char	*build_prompt(void)
-// {
-// 	char cwd[1024];
-// 	char *prompt;
-// 	char *prefix = "\001\033[0;32m\002┌─[FREE@PALESTINE] - [";
-// 	char *suffix = "]\n└─[$] \001\033[0m\002";
-// 	if (!getcwd(cwd, sizeof(cwd)))
-// 		return (strdup("minishell $ "));
-// 	size_t size = strlen(prefix) + strlen(cwd) + strlen(suffix) + 1;
-// 	prompt = malloc(size);
-// 	if (!prompt)
-// 		return (strdup("minishell $ "));
-
-// 	strcpy(prompt, prefix);
-// 	strcat(prompt, cwd);
-// 	strcat(prompt, suffix);
-
-// 	return (prompt);
-// }
-
-
-
-

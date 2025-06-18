@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -I.    -fsanitize=address -g -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror  -g -fsanitize=address  
 
 SRC_MAIN = ./src/main/main.c ./src/main/ft_utils_main.c layout.c
 
@@ -24,9 +24,14 @@ SRC_EXEC =	\
 		./src/exec/util/execute_child.c	\
 		./src/exec/util/execute_builtin.c\
 		./src/exec/util/redirections_help.c	\
-		./src/exec/util/heredoc_help.c
+		./src/exec/util/heredoc_help.c \
+		./src/exec/util/commands_update_help.c \
+		./src/exec/util/execute_help.c \
+		./src/exec/util/execute_heredoc_fork.c \
+		./src/exec/util/execute_child_help.c
 
-SRC_FREE = ./src/free_minishell/free_minishell.c
+SRC_FREE = ./src/free_minishell/free_minishell.c \
+		./src/free_minishell/free_command.c
 
 SRC_INIT =	\
 		./src/init/init_shell.c \
@@ -72,7 +77,9 @@ SRC_UTILS =	\
 		./src/utils/ft_strchr.c \
 		./src/utils/ft_strrchr.c \
 		./src/utils/update_cwd.c \
-		./src/utils/check_is_seperate.c   
+		./src/utils/check_is_seperate.c \
+		./src/utils/ft_strtoll.c \
+		./src/utils/str_envp.c
 
 HEADER_FILE = minishell.h
 

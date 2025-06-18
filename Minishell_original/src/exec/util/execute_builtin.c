@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:23:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/15 14:30:24 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/15 19:37:33 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	execute_builtin(t_command *cmd,
 {
 	int	saved_stdin;
 	int	saved_stdout;
-	int save_return_redirection;
+	int	save_return_redirection;
 
 	saved_stdin = dup(STDIN_FILENO);
 	saved_stdout = dup(STDOUT_FILENO);
@@ -36,7 +36,6 @@ void	execute_builtin(t_command *cmd,
 		handle_builtins(cmd, exp, cmds);
 	else
 		exp->shell->exit_status = save_return_redirection;
-	// printf("exit status from exec b is [%d]\n", exp->shell->exit_status);
 	dup2(saved_stdin, STDIN_FILENO);
 	dup2(saved_stdout, STDOUT_FILENO);
 	close(saved_stdin);

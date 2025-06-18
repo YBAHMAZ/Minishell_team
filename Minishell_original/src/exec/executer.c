@@ -65,38 +65,49 @@ static void	handle_fork_execution(t_command *cmd,
 	(*i)++;
 }
 
-int	execute(t_command *cmds, t_expand *exp)
+void	handel_loop_execute(t_command *cmds, t_expand *exp, int *i)
 {
 	t_command	*cmd;
-	int			count;
-	int			i;
 
 	cmd = cmds;
-	count = count_commands(cmds);
-	if (!init_shell_exec_data(exp, count))
-		return (0);
-	i = 0;
-	if (!prepare_all_heredocs(cmds, exp))
-	{
-		printf("Error : open heredoc\n");
-		return (0);
-	}
-	if (exp->shell->exit_status == 130)
-		return (exit__status(exp->shell->exit_status, 0),
-			cleanup_heredocs(exp->shell), 0);
 	while (cmd)
 	{
 		if (!cmd->next && exp->shell->prev_pipe_read == -1
 			&& ft_is_builtins(cmd, exp->builtins))
 		{
 			execute_builtin(cmd, exp, cmds);
-			// printf("exit status is [%d]\n", exp->shell->exit_status);
 			exit__status(exp->shell->exit_status, 0);
 			break ;
 		}
-		handle_fork_execution(cmd, exp, cmds, &i);
+		handle_fork_execution(cmd, exp, cmds, i);
 		cmd = cmd->next;
 	}
-	return (wait_and_cleanup(&exp->shell->prev_pipe_read, exp->shell, i)
-		,1);
+}
+
+int	execute(t_command *cmds, t_expand *exp)
+{	
+	int			count;
+	int			i;
+
+	i = 0;
+	count = count_commands(cmds);
+	if (!init_shell_exec_data(exp, count))
+		return (0);
+	if (!prepare_all_heredocs(cmds, exp))
+	{
+		printf("Error : open heredoc\n");
+		cleanup_heredocs(exp->shell);
+		cleanup_all_heredoc_fds(cmds);
+		return (0);
+	}
+	if (exp->shell->exit_status == 130)
+	{
+		cleanup_all_heredoc_fds(cmds);
+		return (exit__status(exp->shell->exit_status, 0),
+			cleanup_heredocs(exp->shell), 0);
+	}
+	handel_loop_execute(cmds, exp, &i);
+	cleanup_all_heredoc_fds(cmds);
+	return (
+		wait_and_cleanup(cmds, &exp->shell->prev_pipe_read, exp->shell, i), 1);
 }

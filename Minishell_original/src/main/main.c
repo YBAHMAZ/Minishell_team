@@ -6,51 +6,13 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/14 20:05:07 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/17 18:31:21 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
 extern int	g_signal;
-
-void print_command(t_command *cmd)
-{
-    int i = 0;
-    while (cmd)
-    {
-        printf(" - Command:\n");
-		i = 0;
-        while (cmd->args && cmd->args[i])
-        {
-			//if (cmd->args[i][0] == '\0')
-			//	printf("is it\n");
-            printf("  args[%d]: %s\n", i, cmd->args[i]);
-            i++;
-        }
-		i = 0;
-		printf(" - New Command: \n");
-		while (cmd->new_arg && cmd->new_arg[i])
-        {
-            printf("  args[%d]: %s\n", i, cmd->new_arg[i]);
-            i++;
-        }
-		printf(" - Expand: \n");
-		i = 0;
-		while (cmd->str_spec && cmd->str_spec[i])
-        {
-            printf("  args[%d]: %s\n", i, cmd->str_spec[i]);
-            i++;
-        }
-		t_redir *r = cmd->redirs;
-        while (r)
-        {
-            printf("  redir: type=%d, file=[%s], aimbeg = %d\n", r->type, r->file, r->is_aimbeg);
-            r = r->next;
-        }
-        cmd = cmd->next;
-    }
-}
 
 int	init_all(t_expand **exp, char **envp)
 {
@@ -70,12 +32,29 @@ char	*get_user_input(t_expand *exp)
 	char	*input;
 
 	prompt = build_prompt(exp->shell->cwd);
+	if (!prompt)
+	{
+		ft_print_error_command('k', "Error alocation\n", NULL);
+		return (NULL);
+	}
 	g_signal = -1;
 	input = readline(prompt);
 	exp->shell->exit_status = exit__status(0, 1);
 	g_signal = 1;
 	free(prompt);
 	return (input);
+}
+
+int	check_empty(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] == ' ' || str[i] == '\t')
+		i++;
+	if (str[i] == '\0')
+		return (0);
+	return (1);
 }
 
 void	handle_input_loop(t_expand *exp)
@@ -91,7 +70,7 @@ void	handle_input_loop(t_expand *exp)
 			write(1, "exit\n", 5);
 			break ;
 		}
-		if (input[0] == '\0')
+		if (input[0] == '\0' || !check_empty(input))
 		{
 			free(input);
 			continue ;
@@ -106,7 +85,6 @@ void	handle_input_loop(t_expand *exp)
 
 void	clean_exit(t_expand *exp)
 {
-	clear_history();
-	free_builtins(exp->builtins);
+	rl_clear_history();
 	ft_free_expand(exp);
 }

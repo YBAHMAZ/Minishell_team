@@ -12,22 +12,27 @@
 
 #include "../../minishell.h"
 
-char *ft_strjoin3(char *s1, char *s2, char *s3)
+char	*ft_strjoin3(char *s1, char *s2, char *s3)
 {
-	char *tmp = ft_strjoin(s1, s2);
-	char *res = ft_strjoin(tmp, s3);
+	char	*tmp;
+	char	*res;
+
+	tmp = ft_strjoin(s1, s2);
+	res = ft_strjoin(tmp, s3);
 	free(tmp);
-	return res;
+	return (res);
 }
 
-char *ft_strjoin4(char *s1, char *s2, char *s3, char *s4)
+char	*ft_strjoin4(char *s1, char *s2, char *s3, char *s4)
 {
-	char *tmp = ft_strjoin3(s1, s2, s3);
-	char *res = ft_strjoin(tmp, s4);
-	free(tmp);
-	return res;
-}
+	char	*tmp;
+	char	*res;
 
+	tmp = ft_strjoin3(s1, s2, s3);
+	res = ft_strjoin(tmp, s4);
+	free(tmp);
+	return (res);
+}
 
 void	ft_print_error(char c)
 {
@@ -49,6 +54,9 @@ char	*ft_check_error_execve(char *str)
 
 void	ft_print_error_command(char c, char *str, char *str2)
 {
+	char	*msg;
+	char	*msg_nl;
+
 	if (c == 'r')
 		write(2, "bash: $cmd: ambiguous redirect\n", 31);
 	if (c == 'c')
@@ -57,16 +65,15 @@ void	ft_print_error_command(char c, char *str, char *str2)
 			write(2, "\0", 1);
 		else
 		{
-			char *msg = ft_strjoin3(str, ": ", str2);
-			char *msg_nl = ft_strjoin(msg, "\n");
+			msg = ft_strjoin3(str, ": ", str2);
+			msg_nl = ft_strjoin(msg, "\n");
 			free(msg);
-			write(2, msg_nl, ft_strlen(msg_nl));
-			free(msg_nl);
+			(write(2, msg_nl, ft_strlen(msg_nl)), free(msg_nl));
 		}
 	}
 	if (c == 'b')
 	{
-		char *msg = ft_strjoin4(str, ": ", str2, "\n");
+		msg = ft_strjoin4(str, ": ", str2, "\n");
 		write(2, msg, ft_strlen(msg));
 		free(msg);
 	}

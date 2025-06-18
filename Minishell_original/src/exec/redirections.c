@@ -43,7 +43,7 @@ static void	dup_and_close(int fd, int std_fd)
 	}
 }
 
-static void close_last(int *last_input, int *last_output)
+static void	close_last(int *last_input, int *last_output)
 {
 	if (*last_input != -1)
 		close(*last_input);
@@ -77,5 +77,5 @@ int	handle_redirections(t_command *cmd, t_expand *exp)
 	}
 	dup_and_close(last_input, STDIN_FILENO);
 	dup_and_close(last_output, STDOUT_FILENO);
-	return (-1);
+	return (-1);	
 }

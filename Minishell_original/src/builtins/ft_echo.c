@@ -12,50 +12,50 @@
 
 #include "../../minishell.h"
 
-int check_arg(char *str)
+int	check_arg(char *str)
 {
-	int i = 0;
-
-	if (str[i] == '-')
-		i++;
-	while (str[i] == 'n' && str[0] == '-')
-		i++;
-	if (str[i] == '\0')
-		return 1;
-	return 0;
-}
-
-void ft_my_print(char *str)
-{
-	int i;
+	int	i;
 
 	i = 0;
-	if (str && !((str[i] == '\'' || str[i] == '\"') && str[i + 2] == '\0'))
+	if (str[i] != '-')
+		return (0);
+	i++;
+	while (str[i] == 'n')
+		i++;
+	return (str[i] == '\0');
+}
+
+void	ft_my_print(char *str)
+{
+	if (!str || str[0] == '\0' || str[0] == -1)
+		return ;
+	if (!(str[0] == '\'' || str[0] == '\"') || ft_strlen(str) > 2)
 		printf("%s", str);
 }
 
-int builtin_echo(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
+int	builtin_echo(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
-	(void)exp;
-	(void)shell;
-	(void)cmds;
-	int i = 1;
-	int yes = 1;
+	int	i;
+	int	no_newline;
 
-	while (args[i] && (ft_strcmp(args[i], "-n") || check_arg(args[i])))
+	(void)shell;
+	(void)exp;
+	(void)cmds;
+	i = 1;
+	no_newline = 0;
+	while (args[i] && check_arg(args[i]))
 	{
-		yes = 0;
+		no_newline = 1;
 		i++;
 	}
 	while (args[i])
 	{
 		ft_my_print(args[i]);
-		// printf("%s", args[i]);
 		if (args[i + 1])
 			printf(" ");
 		i++;
 	}
-	if (yes)
+	if (!no_newline)
 		printf("\n");
-	return 0;
+	return (0);
 }

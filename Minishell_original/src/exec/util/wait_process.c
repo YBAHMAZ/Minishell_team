@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:11:49 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/13 18:42:51 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/17 20:24:09 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,12 @@ static void	wait_for_child(int i, t_shell *shell)
 	handle_exit_status(status, shell);
 }
 
-void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell, int count)
+void	wait_and_cleanup(t_command *cmds, int *prev_pipe_read,
+	t_shell *shell, int count)
 {
 	int	i;
 
+	(void)cmds;
 	i = 0;
 	while (i < shell->nb_pids && count != 0)
 	{

@@ -46,8 +46,8 @@ int	is_end_of_heredoc(char *line, char *delimiter,
 	if (!line)
 	{
 		if (ctrl_status != 130)
-			ft_putendl_fd("minishell: warning: heredoc \
-				delimited by end-of-file", 2);
+			ft_putendl_fd("minishell: warning: heredoc "
+				"delimited by end-of-file", 2);
 		return (1);
 	}
 	if (ft_strcmp(line, delimiter))
@@ -69,7 +69,7 @@ int	process_heredoc_line(char **line, t_command *cmd, t_expand *exp, int fd)
 	return (1);
 }
 
-int	handle_heredoc(char *delimiter,
+int	handle_heredoc(
 		t_command *cmd, t_expand *exp, int fd)
 {
 	char	*line;
@@ -82,7 +82,7 @@ int	handle_heredoc(char *delimiter,
 		if (handel_ctl(0, 1) == 130)
 			break ;
 		line = readline("> ");
-		if (is_end_of_heredoc(line, delimiter, &fd, handel_ctl(0, 1)))
+		if (is_end_of_heredoc(line, exp->filename, &fd, handel_ctl(0, 1)))
 			break ;
 		if (!process_heredoc_line(&line, cmd, exp, fd))
 		{
@@ -91,6 +91,7 @@ int	handle_heredoc(char *delimiter,
 		}
 		free(line);
 	}
+	rl_clear_history();
 	if (!reset_sigint_handler(SIG_DFL))
 		return (1);
 	if (handel_ctl(0, 1) == 130)

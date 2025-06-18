@@ -38,13 +38,26 @@ void	handle_signal(int sig)
 	}
 }
 
-void	setup_signals(void)
+int	setup_signals(void)
 {
 	struct sigaction	sa;
 
 	sa.sa_handler = handle_signal;
 	sa.sa_flags = SA_RESTART;
-	sigemptyset(&sa.sa_mask);
-	sigaction(SIGINT, &sa, NULL);
-	signal(SIGQUIT, SIG_IGN);
+	if (sigemptyset(&sa.sa_mask) == -1)
+	{
+		perror("sigemptyset failed");
+		return (1);
+	}
+	if (sigaction(SIGINT, &sa, NULL) == -1)
+	{
+		perror("sigaction failed for SIGINT");
+		return (1);
+	}
+	if (signal(SIGQUIT, SIG_IGN) == SIG_ERR)
+	{
+		perror("signal failed for SIGQUIT");
+		return (1);
+	}
+	return (0);
 }

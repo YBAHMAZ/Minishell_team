@@ -60,7 +60,7 @@ t_env	*ft_lstnew_env(char *env)
 	return (new);
 }
 
-t_redir	*ft_lstnew_redir(char *file, t_redir_type type, int	aimbeg)
+t_redir	*ft_lstnew_redir(char *file, t_redir_type type, int aimbeg)
 {
 	t_redir	*new;
 
@@ -72,6 +72,8 @@ t_redir	*ft_lstnew_redir(char *file, t_redir_type type, int	aimbeg)
 		return (free(new), NULL);
 	new->type = type;
 	new->is_aimbeg = aimbeg;
+	new->fd_read = -1;
+	new->fd_write = -1;
 	new->next = NULL;
 	return (new);
 }

@@ -22,13 +22,11 @@
 # include <sys/wait.h>
 # include <sys/stat.h>
 # include <signal.h>
-# include <dirent.h>
 # include <string.h>
 # include <errno.h>
 # include <readline/readline.h>
 # include <readline/history.h>
-# include <stdbool.h>
-#include <limits.h>
+# include <limits.h>
 
 /*** ENUMS ***/
 typedef enum e_redir_type
@@ -121,6 +119,8 @@ typedef struct s_expand
 	int		index;
 	char	*new;
 	char	*delimiter;
+	char	*filename;
+	char	*heredoc_path;
 	t_shell	*shell;
 	t_env	*env;
 	t_new	*new_spec;
@@ -206,7 +206,7 @@ int	execute(t_command *cmd, t_expand *exp);
 void	update_commands(t_command *cmds, t_shell *glob, t_init_builtins *builtins);
 int	handle_redirections(t_command *cmd, t_expand *exp);
 // int		handle_heredoc(char *delimiter, char *name_file, t_command *cmd, t_expand *exp);
-int		handle_heredoc(char *delimiter, t_command *cmd, t_expand *exp, int fd);
+int		handle_heredoc(t_command *cmd, t_expand *exp, int fd);
 int		handle_builtins(t_command *cmd, t_expand *exp, t_command *cmds);
 int		ft_is_builtins(t_command *cmd, t_init_builtins *builtins);
 char	*basename(char *path);
@@ -215,7 +215,8 @@ t_list	*ft_listnew_herdoc(char *content);
 int		ft_lstadd_back_heredoc(t_list **lst, t_list *new);
 void	cleanup_heredocs(t_shell *shell);
 int	prepare_all_heredocs(t_command *cmds, t_expand *exp);
-void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell, int count);
+// void	wait_and_cleanup(int *prev_pipe_read, t_shell *shell, int count);
+void	wait_and_cleanup(t_command *cmds, int *prev_pipe_read, t_shell *shell, int count);
 void	execute_builtin(t_command *cmd, t_expand *exp, t_command *cmds);
 void	execute_child(t_command *cmd, t_expand *exp, t_command *cmds);
 void	cleanup_heredocs(t_shell *shell);
@@ -225,8 +226,11 @@ void	ft_putchar_fd(char c, int fd);
 void	ft_putendl_fd(char *s, int fd);
 int handel_ctl(int status, int flag);
 void sigint_heredoc(int sig);
-int	is_ambiguous_redirect(char *filename);
-
+int	lent_of_list(char **list);
+char	*ft_strjoin_update_commands(char *s1, char *s2);
+void	cleanup_all_heredoc_fds(t_command *cmds);
+void	execute_heredoc_fork(t_command *cmds, t_command *cmd, t_expand *exp, t_redir *redir);
+void	setup_pipe_io(t_command *cmd, t_expand *exp);
 
 
 /* build prompt*/
@@ -252,6 +256,9 @@ char	 *ft_strchr(char *s, int c);
 char	 *ft_strrchr(char *s, int c);
 void	 update_cwd(t_shell *shell);
 char	 *ft_getenv(t_env *env, char *str);
+int	ft_strtoll(const char *str, long long *out);
+char	**str_envp(t_env *env);
+int	ft_isdigit(int c);
 // char    *ft_strjoin(char *s1, char *s2);
 // int     ft_strlen(char *str);
 
@@ -260,7 +267,7 @@ void	update_shell(t_shell *shell, t_env *env);
 
 /* Signals */
 void	handle_signal(int sig);
-void	setup_signals(void);
+int	setup_signals(void);
 int		exit__status(int status, int flag);
 
 

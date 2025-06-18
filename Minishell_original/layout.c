@@ -17,15 +17,16 @@ extern int	g_signal;
 int	main(int argc, char **argv, char **envp)
 {
 	t_expand		*exp;
-	int state;
+	int				state;
 
-	if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO))
-		return 1;
+	// if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO))
+	// 	return (1);
 	(void)argc;
 	(void)argv;
 	state = 0;
 	g_signal = 1;
-	setup_signals();
+	if (setup_signals())
+		return (1);
 	if (!init_all(&exp, envp))
 		return (1);
 	handle_input_loop(exp);

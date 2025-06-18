@@ -12,21 +12,21 @@
 
 #include "../../minishell.h"
 
-int builtin_env(char **args, t_shell *shell , t_expand *exp, t_command *cmds)
+int	builtin_env(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
-    (void)args;
-    (void)shell;
-    (void)cmds;
+	t_env	*tmp;
 
-    if (!exp->env)
-        return (127);
-    t_env *tmp = exp->env;
-    while (tmp)
-    {
-        if (!ft_strrchr(tmp->value, '.') && !ft_strcmp(tmp->key, "PATH"))
-            printf("%s=%s\n", tmp->key, tmp->value);
-        tmp = tmp->next;
-    }
-    return 0;
+	tmp = exp->env;
+	(void)args;
+	(void)shell;
+	(void)cmds;
+	if (!exp->env)
+		return (127);
+	while (tmp)
+	{
+		if (!ft_strrchr(tmp->value, '.') && !ft_strcmp(tmp->key, "PATH"))
+			printf("%s=%s\n", tmp->key, tmp->value);
+		tmp = tmp->next;
+	}
+	return (0);
 }
-

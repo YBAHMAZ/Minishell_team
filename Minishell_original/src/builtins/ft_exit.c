@@ -19,55 +19,20 @@ int	ft_isdigit(int c)
 
 int	is_number(const char *str)
 {
-	int i = 0;
+	int	i;
 
+	i = 0;
 	if (!str || str[0] == '\0')
-		return 0;
-
+		return (0);
 	if (str[0] == '+' || str[0] == '-')
 		i++;
-
 	while (str[i])
 	{
 		if (!ft_isdigit(str[i]))
-			return 0;
+			return (0);
 		i++;
 	}
-	return 1;
-}
-
-int	ft_strtoll(const char *str, long long *out)
-{
-	int			sign = 1;
-	long long	result = 0;
-	int			i = 0;
-
-	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
-		i++;
-	if (str[i] == '-' || str[i] == '+')
-	{
-		if (str[i] == '-')
-			sign = -1;
-		i++;
-	}
-	if (!ft_isdigit(str[i]))
-		return 1;
-	while (ft_isdigit(str[i]))
-	{
-		int digit = str[i] - '0';
-
-		if (sign == 1 && (result > (LLONG_MAX - digit) / 10))
-			return 1;
-		if (sign == -1 && (result > (-(LLONG_MIN + digit)) / 10))
-			return 1;
-
-		result = result * 10 + digit;
-		i++;
-	}
-	if (str[i] != '\0')
-		return 1;
-	*out = result * sign;
-	return 0;
+	return (1);
 }
 
 int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
@@ -81,7 +46,7 @@ int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	{
 		if (!is_number(args[1]) || ft_strtoll(args[1], &status))
 		{
-			write(2, " numeric argument required\n" , 27);
+			write(2, " numeric argument required\n", 27);
 			return (write(1, "exit\n", 5), exit(2), 0);
 		}
 		else if (args[2])

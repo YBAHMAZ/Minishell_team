@@ -1,0 +1,28 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   execute_child_help.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/17 17:36:49 by hkhairi           #+#    #+#             */
+/*   Updated: 2025/06/17 17:50:04 by hkhairi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../../minishell.h"
+
+void	setup_pipe_io(t_command *cmd, t_expand *exp)
+{
+	if (exp->shell->prev_pipe_read != -1)
+	{
+		dup2(exp->shell->prev_pipe_read, STDIN_FILENO);
+		close(exp->shell->prev_pipe_read);
+	}
+	if (cmd->next)
+	{
+		close(cmd->pipe[0]);
+		dup2(cmd->pipe[1], STDOUT_FILENO);
+		close(cmd->pipe[1]);
+	}
+}

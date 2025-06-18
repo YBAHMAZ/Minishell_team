@@ -12,84 +12,60 @@
 
 #include "../../minishell.h"
 
-
-char **str_envp(t_env *env)
+char	*ft_getenv(t_env *env, char *str)
 {
-    t_env *tmp = env;
-    t_env *head = env;
-    char *str_tmp;
-    int i = 0;
-    while (tmp)
-    {
-        i++;
-        tmp = tmp->next;
-    }
-    char **str = (char **)malloc((i + 1) * sizeof(char *));    
-    if (!str)
-        NULL;
-    i = 0;
-    while (head)
-    {
-        str_tmp = ft_strjoin(head->key, "=");
-        str[i] = ft_strjoin(str_tmp ,head->value);
-        free(str_tmp);
-        i++;
-        head = head->next;
-    }
-    str[i] = NULL;
-    return str;
+	t_env	*tmp;
+
+	tmp = env;
+	while (tmp)
+	{
+		if (ft_strcmp(tmp->key, str))
+			return (tmp->value);
+		tmp = tmp->next;
+	}
+	return (NULL);
 }
 
-char *ft_getenv(t_env *env, char *str)
+void	init_shell(t_shell *shell, t_env *env)
 {
-    t_env *tmp = env;
+	char	*path_value;
 
-    while (tmp)
-    {
-        if(ft_strcmp(tmp->key, str))
-            return tmp->value;
-        tmp = tmp->next;
-    }
-    return NULL;
-}
-
-
-void init_shell(t_shell *shell, t_env *env)
-{
 	shell->cwd = NULL;
-    update_cwd(shell);
-    shell->env = str_envp(env);
-    shell->exit_status = 0;
-    exit__status(shell->exit_status, 0);
-    shell->heredoc_count = 0;
-    shell->pid = NULL;
-    shell->heredoc_files = NULL;
-    shell->prev_pipe_read = -1;
-    char *path_value = ft_getenv(env, "PATH");
-    if (path_value)
-    {
-        shell->path = ft_split(path_value, ":");
-    }
+	update_cwd(shell);
+	shell->env = str_envp(env);
+	shell->exit_status = 0;
+	exit__status(shell->exit_status, 0);
+	shell->heredoc_count = 0;
+	shell->pid = NULL;
+	shell->heredoc_files = NULL;
+	shell->prev_pipe_read = -1;
+	path_value = ft_getenv(env, "PATH");
+	if (path_value)
+	{
+		shell->path = ft_split(path_value, ":");
+	}
 }
 
-void free_old_shell(t_shell *shell)
+void	free_old_shell(t_shell *shell)
 {
-    ft_free_array(shell->env);
-    shell->env = NULL;
-    ft_free_array(shell->path);
-    shell->path = NULL;
-    free(shell->pid);
-    shell->pid = NULL;
+	ft_free_array(shell->env);
+	shell->env = NULL;
+	ft_free_array(shell->path);
+	shell->path = NULL;
+	free(shell->pid);
+	shell->pid = NULL;
 }
 
-void update_shell(t_shell *shell, t_env *env)
+void	update_shell(t_shell *shell, t_env *env)
 {
-    shell->pid = NULL;
-    shell->prev_pipe_read = -1;
-    shell->env = str_envp(env);
-    char *path_value = ft_getenv(env, "PATH");
-    if (path_value)
-        shell->path = ft_split(path_value, ":");
-    else
-        shell->path = NULL;
+	char	*path_value;
+
+	shell->pid = NULL;
+	shell->prev_pipe_read = -1;
+	shell->env = str_envp(env);
+	path_value = ft_getenv(env, "PATH");
+	if (path_value)
+		shell->path = ft_split(path_value, ":");
+	else
+		shell->path = NULL;
 }
