@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 08:31:24 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/19 10:41:32 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/19 11:50:34 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ int	ft_count_expand_len(char *var, t_expand *exp, int n)
 		else
 			len += unquote_len(var, &i, exp);
 		if (exp->fail == 1)
-			return (-1);
+			return (exp->fail = 0, -1);
 	}
 	return (len);
 }

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 08:29:11 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/18 14:49:38 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/19 13:33:28 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,9 @@ int	ft_is_token_valid(char *inp)
 			skip_inside_quote(&i, inp);
 		else if (inp[i] == '>' || inp[i] == '<')
 		{
+			if ((inp[i] == '>' && inp[i + 1] == '<')
+				|| (inp[i] == '<' && inp[i + 1] == '>'))
+				return (ft_print_error('s'), 0);
 			if (!check_redirection(inp, &i))
 				return (0);
 		}

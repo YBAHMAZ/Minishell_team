@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_built_export.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/18 17:53:46 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 11:48:34 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	print_env_var(t_env *env)
 			{
 				env = env->next;
 				continue ;
-			}				
+			}
 		}
 		printf("declare -x %s", env->key);
 		if (env->value)
