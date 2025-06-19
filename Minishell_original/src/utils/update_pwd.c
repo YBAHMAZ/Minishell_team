@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/19 10:49:55 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 10:50:18 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 14:57:35 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,14 +49,6 @@ int	check_pwd(t_env *env, char *str)
 	static int	n = 0;
 	t_env		*tmp_env;
 
-	while (env)
-	{
-		if (ft_strcmp(env->key, "PWD") && n == 1)
-			return (update_existing_pwd(env, str));
-		else if (n != 1)
-			return (add_new_pwd(&env, str, &n));
-		env = env->next;
-	}
 	tmp_env = env;
 	while (tmp_env)
 	{
@@ -66,6 +58,14 @@ int	check_pwd(t_env *env, char *str)
 			break ;
 		}
 		tmp_env = tmp_env->next;
+	}
+	while (env)
+	{
+		if (ft_strcmp(env->key, "PWD") && n == 1)
+			return (update_existing_pwd(env, str));
+		else if (n != 1)
+			return (add_new_pwd(&env, str, &n));
+		env = env->next;
 	}
 	return (1);
 }

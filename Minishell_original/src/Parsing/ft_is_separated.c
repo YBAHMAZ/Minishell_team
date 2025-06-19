@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_is_separated.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/13 18:06:40 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 09:25:43 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,17 +93,3 @@ int	ft_is_separated(char *inp)
 	}
 	return (1);
 }
-
-//int main()
-//{
-//	char inp[] = "ls\t>>\thi";
-//	printf("Before: %s\n", inp);
-//	if (!ft_is_separated(inp))
-//	{
-//		char *update_inp = ft_update_input(inp);
-//		if (update_inp == NULL)
-//			return (1);
-//		printf("After : %s\n", update_inp);
-//	}
-//	return 0;
-//}

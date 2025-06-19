@@ -129,17 +129,3 @@ char	**ft_split(char *s, char *sep)
 		return (0);
 	return (split);
 }
-
-// int main()
-// {
-// 	char *sep = " \t";
-// 	char cmd[] = "ls\t\t    -la   \' wc\t\t\t-la\'           cat -e";
-// 	char **arr = ft_split(cmd, sep);
-// 	int	i = 0;
-// 	printf("count word = %d\n", count_w(cmd, sep));
-// 	while (arr[i])
-// 	{
-// 		printf("arr[%d] = [%s]\n", i, arr[i]);
-// 		i++;
-// 	}
-// }

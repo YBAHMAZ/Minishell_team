@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/18 15:58:18 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 09:05:02 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	init_all(t_expand **exp, char **envp)
 	if (!init_expand(envp, *exp))
 		return (free(*exp), 0);
 	if (!init_shell((*exp)->shell, (*exp)->env))
-		return (0);
+		return (free(*exp), 0);
 	ft_init_builtins(&(*exp)->builtins);
 	return (1);
 }

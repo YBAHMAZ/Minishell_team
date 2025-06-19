@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 11:29:50 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 10:56:18 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 14:57:19 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,14 +49,6 @@ int	check_old_pwd(t_env *env, char *str)
 	static int	n = 0;
 	t_env		*tmp_env;
 
-	while (env)
-	{
-		if (ft_strcmp(env->key, "OLDPWD") && n == 1)
-			return (update_existing_oldpwd(env, str));
-		else if (n != 1)
-			return (add_new_oldpwd(&env, str, &n));
-		env = env->next;
-	}
 	tmp_env = env;
 	while (tmp_env)
 	{
@@ -67,9 +59,16 @@ int	check_old_pwd(t_env *env, char *str)
 		}
 		tmp_env = tmp_env->next;
 	}
+	while (env)
+	{
+		if (ft_strcmp(env->key, "OLDPWD") && n == 1)
+			return (update_existing_oldpwd(env, str));
+		else if (n != 1)
+			return (add_new_oldpwd(&env, str, &n));
+		env = env->next;
+	}
 	return (1);
 }
-
 
 void	update_cwd(t_shell *shell, t_env *env)
 {
@@ -87,18 +86,14 @@ void	update_cwd(t_shell *shell, t_env *env)
 	else if (old)
 	{
 		ft_print_error_command('k', "cd: error retrieving current directory"
-			": getcwd: cannot access parent directories", NULL);
+			": getcwd: cannot access parent directories\n", NULL);
 		shell->cwd = ft_strjoin(old, "/..");
 	}
 	else
-	{
-		ft_print_error_command('k', "getcwd: cannot access parent directories:"
-			" No such file or directory\n", NULL);
-		shell->cwd = NULL;
-	}
+		(ft_print_error_command('k', "getcwd: cannot access parent directories:"
+				" No such file or directory\n", NULL), shell->cwd = NULL);
 	if (!check_pwd(env, shell->cwd))
-				ft_print_error_command('k', "Error : failed pwd !\n"
-					, NULL);
+		ft_print_error_command('k', "Error : failed pwd !\n", NULL);
 	if (old)
 		free(old);
 }

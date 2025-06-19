@@ -12,22 +12,6 @@
 
 #include "../../minishell.h"
 
-//*	Must remove it!
-t_command	*ft_lstnew_command(char **args)
-{
-	t_command	*new;
-
-	if (!args || *args == NULL)
-		return (NULL);
-	new = malloc(sizeof(t_command));
-	if (!new)
-		return (NULL);
-	new->args = args;
-	new->redirs = NULL;
-	new->next = NULL;
-	return (new);
-}
-
 t_new	*ft_lstnew_spec(char *str_spec, int index, int node)
 {
 	t_new	*new;

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/19 16:54:53 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/15 10:45:30 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/19 09:25:26 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,3 @@ int	ft_check_error(char	*inp)
 	}
 	return (1);
 }
-
-//int main(void)
-//{
-//	char	inp1[] = "ls\t\t\t|                                hi \">\"";
-//	printf("result : %d\n", ft_check_error(inp1));
-//	return 0;
-//}

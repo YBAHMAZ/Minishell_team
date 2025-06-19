@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   str_envp.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 20:25:09 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/15 20:29:14 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 10:59:06 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ static char	*join_env_var(t_env *env)
 	if (!tmp)
 		return (NULL);
 	res = ft_strjoin(tmp, env->value);
+	if (!res)
+		return (free(tmp), NULL);
 	free(tmp);
 	return (res);
 }

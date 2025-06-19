@@ -70,8 +70,6 @@ SRC_UTILS =	\
 		./src/utils/ft_strdup.c \
 		./src/utils/ft_strjoin.c \
 		./src/utils/ft_strlen.c \
-		./src/utils/ft_strndup.c \
-		./src/utils/ft_strstr.c \
 		./src/utils/ft_print_error.c \
 		./src/utils/ft_itoa.c \
 		./src/utils/ft_strchr.c \

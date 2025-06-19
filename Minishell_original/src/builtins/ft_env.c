@@ -12,6 +12,16 @@
 
 #include "../../minishell.h"
 
+int	check_path(char *str)
+{
+	int	lent;
+
+	lent = ft_strlen(str);
+	if (str[lent - 1] == '.')
+		return (0);
+	return (1);
+}
+
 int	builtin_env(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
 	t_env	*tmp;
@@ -19,17 +29,22 @@ int	builtin_env(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	(void)args;
 	(void)shell;
 	(void)cmds;
-    if (!exp->env)
-        return (127);
-    tmp = exp->env;
-    while (tmp)
-    {
-        if (!ft_strrchr(tmp->value, '.') && !ft_strcmp(tmp->key, "PATH"))
-        {
-            if (tmp->value)
-                printf("%s=%s\n", tmp->key, tmp->value);
-        }
-        tmp = tmp->next;
-    }
-    return 0;
+	if (!exp->env)
+		return (127);
+	tmp = exp->env;
+	while (tmp)
+	{
+		if (ft_strcmp(tmp->key, "PATH"))
+		{
+			if (tmp->value && check_path(tmp->value))
+				printf("%s=%s\n", tmp->key, tmp->value);
+		}
+		else
+		{
+			if (tmp->value)
+				printf("%s=%s\n", tmp->key, tmp->value);
+		}
+		tmp = tmp->next;
+	}
+	return (0);
 }
