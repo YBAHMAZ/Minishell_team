@@ -281,6 +281,7 @@ char		**str_envp(t_env *env);
 int			ft_isdigit(int c);
 void		free_old_shell(t_shell *shell);
 void		update_shell(t_shell *shell, t_env *env);
+int			check_pwd(t_env *env, char *str);
 
 /* ---------------------------- Signals ------------------------------------- */
 

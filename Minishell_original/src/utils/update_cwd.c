@@ -6,16 +6,11 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 11:29:50 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/18 17:46:53 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 10:56:18 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
-
-// static int	update_pwd(t_env *env, char *str)
-// {
-	
-// }
 
 static int	update_existing_oldpwd(t_env *env, char *str)
 {
@@ -91,16 +86,19 @@ void	update_cwd(t_shell *shell, t_env *env)
 	}
 	else if (old)
 	{
-		perror("cd: error retrieving current directory"
-			": getcwd: cannot access parent directories");
+		ft_print_error_command('k', "cd: error retrieving current directory"
+			": getcwd: cannot access parent directories", NULL);
 		shell->cwd = ft_strjoin(old, "/..");
 	}
 	else
 	{
-		printf("getcwd: cannot access parent directories:"
-			" No such file or directory\n");
+		ft_print_error_command('k', "getcwd: cannot access parent directories:"
+			" No such file or directory\n", NULL);
 		shell->cwd = NULL;
 	}
+	if (!check_pwd(env, shell->cwd))
+				ft_print_error_command('k', "Error : failed pwd !\n"
+					, NULL);
 	if (old)
 		free(old);
 }
