@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:25:01 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/05/28 09:42:36 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/19 09:25:52 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,17 +43,3 @@ void	ft_lstclear_cmd(t_command **lst)
 	}
 }
 
-// void	ft_lstclear_env(t_env **lst)
-// {
-// 	t_env	*tmp;
-
-// 	tmp = *lst;
-// 	while (tmp)
-// 	{
-// 		free(tmp->key);
-// 		free(tmp->value);
-// 		tmp = (*lst)->next;
-// 		free(*lst);
-// 		*lst = tmp;
-// 	}
-// }

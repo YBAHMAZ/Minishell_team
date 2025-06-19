@@ -55,7 +55,7 @@ int	ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n)
 	if (ft_is_env_var(*str, cmd, n, exp))
 	{
 		*str = ft_replace_it(*str, exp, n);
-		if (!str[0][0])
+		if (!n && !str[0][0])
 		{
 			(free(*str), *str = malloc(2));
 			if (!*str)

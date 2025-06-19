@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 13:20:21 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/09 13:21:16 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/19 10:12:22 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,16 +48,16 @@ int	get_env_value_len(char *var, int *i, t_env *env)
 	return (len);
 }
 
-int	ft_exit_status_len(t_shell *shell)
+int	ft_exit_status_len(t_expand *exp)
 {
 	char	*str;
 	int		len;
 	int		i;
 
 	len = 0;
-	str = ft_itoa(shell->exit_status);
+	str = ft_itoa(exp->shell->exit_status);
 	if (!str)
-		return (-1);
+		return (exp->fail = 1, -1);
 	i = -1;
 	while (str[++i])
 		len++;
@@ -75,8 +75,8 @@ int	count_double_quote(char *var, int *i, int *len, t_expand *exp)
 	else if (var[*i] == '$' && var[(*i) + 1] == '?')
 	{
 		(*i) += 2;
-		*len += ft_exit_status_len(exp->shell);
-		if (*len == -1)
+		*len += ft_exit_status_len(exp);
+		if (exp->fail == 1)
 			return (-1);
 	}
 	else

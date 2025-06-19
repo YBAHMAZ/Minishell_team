@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_expand.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/18 14:26:05 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 09:55:18 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ int	init_expand(char **env, t_expand *exp)
 	exp->is_redir = 0;
 	exp->s = 0;
 	exp->k = 0;
+	exp->fail = 0;
 	exp->env = NULL;
 	exp->new = NULL;
 	exp->delimiter = NULL;
@@ -78,6 +79,5 @@ int	init_expand(char **env, t_expand *exp)
 	exp->shell = malloc(sizeof(t_shell));
 	if (!exp->shell)
 		return (ft_lstclear_env(&exp->env), 0);
-	exp->builtins = NULL;
-	return (1);
+	return (exp->builtins = NULL, 1);
 }
