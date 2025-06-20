@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/17 17:36:49 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/17 17:50:04 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 18:31:44 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	setup_pipe_io(t_command *cmd, t_expand *exp)
 	{
 		dup2(exp->shell->prev_pipe_read, STDIN_FILENO);
 		close(exp->shell->prev_pipe_read);
+		exp->shell->prev_pipe_read = -1;
 	}
 	if (cmd->next)
 	{

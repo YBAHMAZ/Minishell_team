@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:23:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/18 15:34:09 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 18:27:45 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,6 @@ void	execute_builtin(t_command *cmd,
 	dup2(exp->shell->saved_stdout, STDOUT_FILENO);
 	close(exp->shell->saved_stdin);
 	close(exp->shell->saved_stdout);
+	exp->shell->saved_stdin = -1;
+	exp->shell->saved_stdout = -1;
 }

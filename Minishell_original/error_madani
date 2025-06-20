@@ -1,0 +1,28 @@
+bash-5.2$ env -i ./minishell
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ env
+PWD=/home/hkhairi/Desktop/pp_Old_01/Minishell_original
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ echo $PATH                                                                                                                                                                                                                                                                 
+/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:.
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export PATH                                                                                                                                                                                                                                                                
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ env                                                                                                                                                                                                                                                                        
+PWD=/home/hkhairi/Desktop/pp_Old_01/Minishell_original
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ ls                                                                                                                                                                                                                                                                         
+ Makefile   README.md   layout.c   leak.log   minishell   minishell.h   minishell_tester   src   tmp   todo.list   valgrind.log  '{'
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export                                                                                                                                                                                                                                                                     
+declare -x PWD="/home/hkhairi/Desktop/pp_Old_01/Minishell_original"
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export PATH                                                                                                                                                                                                                                                                
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export                                                                                                                                                                                                                                                                     
+declare -x PWD="/home/hkhairi/Desktop/pp_Old_01/Minishell_original"
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export hi                                                                                                                                                                                                                                                                  
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export                                                                                                                                                                                                                                                                     
+declare -x PWD="/home/hkhairi/Desktop/pp_Old_01/Minishell_original"
+declare -x hi
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ unset PATH                                                                                                                                                                                                                                                                 
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ ls                                                                                                                                                                                                                                                                         
+ls:  command not found
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export PATH                                                                                                                                                                                                                                                                
+ ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export                                                                                                                                                                                                                                                                     
+declare -x PWD="/home/hkhairi/Desktop/pp_Old_01/Minishell_original"
+declare -x hi
+Segmentation fault (core dumped)
+bash-5.2$ 

@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:22:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/18 11:10:27 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 19:37:42 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,16 +74,20 @@ static void	exec_builtin_or_command(
 	t_expand *exp,
 	t_command *cmds)
 {
+	int	i;
+
 	if (ft_is_builtins(cmd, exp->builtins))
 	{
-		handle_builtins(cmd, exp, cmds);
-		exit(exp->shell->exit_status);
+		i = exp->shell->exit_status;
+		(handle_builtins(cmd, exp, cmds),
+			free_command_list(&cmd, exp));
+		(cleanup_heredocs(exp->shell), ft_free_expand(exp));
+		exit(i);
 	}
 	if (!cmd->new_arg || cmd->new_arg[0] == NULL)
 	{
 		free_command_list(&cmd, exp);
-		cleanup_heredocs(exp->shell);
-		ft_free_expand(exp);
+		(cleanup_heredocs(exp->shell), ft_free_expand(exp));
 		exit(0);
 	}
 	if (cmd->full_path == NULL)
