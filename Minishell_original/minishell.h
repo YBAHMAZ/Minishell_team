@@ -103,6 +103,7 @@ typedef struct s_shell
 
 typedef struct s_env
 {
+	int				show;
 	char			*key;
 	char			*value;
 	struct s_env	*back;
@@ -173,7 +174,7 @@ int			ft_lstadd_back_env(t_env **lst, t_env *new);
 int			ft_lstadd_back_spec(t_new **lst, t_new *new);
 t_new		*ft_lstnew_spec(char *str_spec, int index, int node);
 t_redir		*ft_lstnew_redir(char *file, t_redir_type type, int aimbeg);
-t_env		*ft_lstnew_env(char *env);
+t_env		*ft_lstnew_env(char *env, int show);
 void		ft_lstclear_env(t_env **lst);
 void		ft_print_error(char c);
 void		ft_free_array(char **arr);
@@ -277,6 +278,7 @@ char		**str_envp(t_env *env);
 int			ft_isdigit(int c);
 void		free_old_shell(t_shell *shell);
 void		update_shell(t_shell *shell, t_env *env);
+int			check_pwd(t_env *env, char *str);
 
 /* ---------------------------- Signals ------------------------------------- */
 

@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/19 11:48:34 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/20 10:14:34 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,15 @@
 
 void	print_env_var(t_env *env)
 {
-	int	i;
-
 	while (env)
 	{
-		i = 0;
-		if (ft_strcmp(env->key, "PATH"))
+		if (env->show == 1)
 		{
-			while (env->value[i])
-				i++;
-			if (env->value[i - 1] == '.')
-			{
-				env = env->next;
-				continue ;
-			}
+			printf("declare -x %s", env->key);
+			if (env->value)
+				printf("=\"%s\"", env->value);
+			printf("\n");
 		}
-		printf("declare -x %s", env->key);
-		if (env->value)
-			printf("=\"%s\"", env->value);
-		printf("\n");
 		env = env->next;
 	}
 }

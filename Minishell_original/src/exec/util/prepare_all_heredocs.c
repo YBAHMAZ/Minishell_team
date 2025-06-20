@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   prepare_all_heredocs.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:10:11 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/17 18:23:30 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 16:19:42 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,7 @@ int	create_heredoc_file(t_redir *redir, char *heredoc_path)
 	redir->fd_write = -1;
 	fd_write = open(heredoc_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd_write < 0)
-	{
 		return (-1);
-	}
 	fd_read = open(heredoc_path, O_RDONLY);
 	if (fd_read < 0)
 		return (close(fd_write), -1);

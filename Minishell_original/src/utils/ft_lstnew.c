@@ -30,7 +30,7 @@ t_new	*ft_lstnew_spec(char *str_spec, int index, int node)
 	return (new);
 }
 
-t_env	*ft_lstnew_env(char *env)
+t_env	*ft_lstnew_env(char *env, int show)
 {
 	t_env	*new;
 
@@ -40,6 +40,7 @@ t_env	*ft_lstnew_env(char *env)
 	if (!ft_extract_key_value(env, &new->key, &new->value))
 		return (NULL);
 	new->back = NULL;
+	new->show = show;
 	new->next = NULL;
 	return (new);
 }

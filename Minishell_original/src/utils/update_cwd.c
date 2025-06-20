@@ -6,16 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 11:29:50 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 10:42:39 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/20 09:54:22 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
-
-// static int	update_pwd(t_env *env, char *str)
-// {
-	
-// }
 
 static int	update_existing_oldpwd(t_env *env, char *str)
 {
@@ -38,7 +33,7 @@ static int	add_new_oldpwd(t_env **env, char *str, int *n)
 	new = ft_strjoin("OLDPWD=", str);
 	if (!new)
 		return (0);
-	if (!ft_lstadd_back_env(env, ft_lstnew_env(new)))
+	if (!ft_lstadd_back_env(env, ft_lstnew_env(new, 1)))
 	{
 		free(new);
 		ft_lstclear_env(env);
@@ -54,14 +49,6 @@ int	check_old_pwd(t_env *env, char *str)
 	static int	n = 0;
 	t_env		*tmp_env;
 
-	while (env)
-	{
-		if (ft_strcmp(env->key, "OLDPWD") && n == 1)
-			return (update_existing_oldpwd(env, str));
-		else if (n != 1)
-			return (add_new_oldpwd(&env, str, &n));
-		env = env->next;
-	}
 	tmp_env = env;
 	while (tmp_env)
 	{
@@ -72,9 +59,16 @@ int	check_old_pwd(t_env *env, char *str)
 		}
 		tmp_env = tmp_env->next;
 	}
+	while (env)
+	{
+		if (ft_strcmp(env->key, "OLDPWD") && n == 1)
+			return (update_existing_oldpwd(env, str));
+		else if (n != 1)
+			return (add_new_oldpwd(&env, str, &n));
+		env = env->next;
+	}
 	return (1);
 }
-
 
 void	update_cwd(t_shell *shell, t_env *env)
 {
@@ -91,16 +85,15 @@ void	update_cwd(t_shell *shell, t_env *env)
 	}
 	else if (old)
 	{
-		perror("cd: error retrieving current directory"
-			": getcwd: cannot access parent directories");
+		ft_print_error_command('k', "cd: error retrieving current directory"
+			": getcwd: cannot access parent directories\n", NULL);
 		shell->cwd = ft_strjoin(old, "/..");
 	}
 	else
-	{
-		printf("getcwd: cannot access parent directories:"
-			" No such file or directory\n");
-		shell->cwd = NULL;
-	}
+		(ft_print_error_command('k', "getcwd: cannot access parent directories:"
+				" No such file or directory\n", NULL), shell->cwd = NULL);
+	if (!check_pwd(env, shell->cwd))
+		ft_print_error_command('k', "Error : failed pwd !\n", NULL);
 	if (old)
 		free(old);
 }

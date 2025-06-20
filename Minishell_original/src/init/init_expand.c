@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/19 09:55:18 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/20 09:50:24 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,12 @@ int	init_env_if_empty(t_expand *exp)
 	if (!ft_lstadd_back_env(&exp->env,
 			ft_lstnew_env(
 				"PATH=/usr/local/bin:/usr/local/sbin:"
-				"/usr/bin:/usr/sbin:/bin:/sbin:.")))
+				"/usr/bin:/usr/sbin:/bin:/sbin:.", 0)))
 	{
 		free(str2);
 		return (ft_lstclear_env(&exp->env), 0);
 	}
-	if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(str2)))
+	if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(str2, 1)))
 	{
 		free(str2);
 		return (ft_lstclear_env(&exp->env), 0);
@@ -46,7 +46,7 @@ int	copy_env_to_list(char **env, t_expand *exp)
 	j = 0;
 	while (env[j])
 	{
-		if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(env[j])))
+		if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(env[j], 1)))
 			return (ft_lstclear_env(&exp->env), 0);
 		j++;
 	}

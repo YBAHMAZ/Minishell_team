@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstclear.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:25:01 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/19 09:25:52 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/19 14:58:50 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,4 +42,3 @@ void	ft_lstclear_cmd(t_command **lst)
 		*lst = tmp;
 	}
 }
-

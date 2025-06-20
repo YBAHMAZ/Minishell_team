@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:26:27 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/17 09:11:44 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/20 10:02:29 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ int	check_in_environment(t_env *env, char *args, int n, int i)
 	head = env;
 	while (env)
 	{
+		if (ft_strcmp(env->key, "PATH") && env->show == 0)
+			env->show = 1;
 		if (ft_strncmp(args, env->key, i) && n)
 		{
 			if (join_values(env, i, args) == 5)
@@ -86,7 +88,7 @@ int	add_variables_in_env(char *args, t_env *env)
 	num = ft_is_same_key(args, env);
 	if (!num)
 	{
-		if (!ft_lstadd_back_env(&env, ft_lstnew_env(args)))
+		if (!ft_lstadd_back_env(&env, ft_lstnew_env(args, 1)))
 			return (ft_lstclear_env(&env), 0);
 	}
 	else if (num == 5)

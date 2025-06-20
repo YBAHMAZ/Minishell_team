@@ -77,7 +77,8 @@ SRC_UTILS =	\
 		./src/utils/update_cwd.c \
 		./src/utils/check_is_seperate.c \
 		./src/utils/ft_strtoll.c \
-		./src/utils/str_envp.c
+		./src/utils/str_envp.c \
+		./src/utils/update_pwd.c
 
 HEADER_FILE = minishell.h
 

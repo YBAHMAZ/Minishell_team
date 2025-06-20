@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redirections_help.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 21:49:44 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/17 12:18:50 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/19 16:15:43 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ char	*generate_heredoc_filename(int index)
 	{
 		return (NULL);
 	}
-	filename = ft_strjoin("./tmp/heredoc_", index_str);
+	filename = ft_strjoin("/tmp/heredoc_", index_str);
 	if (!filename)
 	{
 		free(index_str);
