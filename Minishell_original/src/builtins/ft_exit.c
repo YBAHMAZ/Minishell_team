@@ -35,29 +35,35 @@ int	is_number(const char *str)
 	return (1);
 }
 
+void	clear_recoures(t_expand *exp, t_command *cmds)
+{
+	(free_command_list(&cmds, exp), cleanup_heredocs(exp->shell),
+		ft_free_expand(exp), rl_clear_history());
+}
+
 int	builtin_exit(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 {
 	long long	status;
 
 	(void)shell;
-	(void)exp;
-	(void)cmds;
+	if (shell->prev_pipe_read == -1 && !cmds->next)
+		write(2, "exit\n", 5);
 	if (args[1])
 	{
 		if (!is_number(args[1]) || ft_strtoll(args[1], &status))
-		{
-			write(2, " numeric argument required\n", 27);
-			return (write(1, "exit\n", 5), exit(2), 0);
-		}
+			return (write(2, " numeric argument required\n", 27),
+				clear_recoures(exp, cmds), exit(2), 0);
 		else if (args[2])
-		{
-			write(2, " too many arguments\n", 20);
-			return (1);
-		}
+			return (write(2, " too many arguments\n", 20), 1);
 		else
-			return (write(1, "exit\n", 5), exit((unsigned char)status), 0);
+			return (clear_recoures(exp, cmds),
+				exit((unsigned char)status), 0);
 	}
-	close(exp->shell->saved_stdin);
-	close(exp->shell->saved_stdout);
-	return (write(1, "exit\n", 5), exit(0), 0);
+	if (exp->shell->saved_stdin != -1)
+		close(exp->shell->saved_stdin);
+	if (exp->shell->saved_stdout != -1)
+		close(exp->shell->saved_stdout);
+	if (shell->prev_pipe_read == -1 && !cmds->next)
+		(clear_recoures(exp, cmds), exit(0));
+	return (0);
 }

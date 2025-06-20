@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:26:27 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/20 10:02:29 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/20 10:23:22 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,7 @@ int	check_in_environment(t_env *env, char *args, int n, int i)
 		{
 			if (join_values(env, i, args) == 5)
 				return (env = head, 5);
-			else
-				return (env = head, 1);
+			return (env = head, 1);
 		}
 		else if (ft_strncmp(args, env->key, i))
 		{

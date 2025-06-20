@@ -31,8 +31,8 @@ int	init_shell(t_shell *shell, t_env *env)
 	char	*path_value;
 
 	shell->cwd = NULL;
-	shell->saved_stdin = 0;
-	shell->saved_stdout = 0;
+	shell->saved_stdin = -1;
+	shell->saved_stdout = -1;
 	update_cwd(shell, env);
 	shell->env = str_envp(env);
 	if (shell->env == NULL)

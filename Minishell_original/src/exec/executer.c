@@ -56,7 +56,10 @@ static void	handle_fork_execution(t_command *cmd,
 		return ;
 	}
 	if (exp->shell->prev_pipe_read != -1)
+	{
 		close(exp->shell->prev_pipe_read);
+		exp->shell->prev_pipe_read = -1;
+	}
 	if (cmd->next)
 	{
 		exp->shell->prev_pipe_read = cmd->pipe[0];

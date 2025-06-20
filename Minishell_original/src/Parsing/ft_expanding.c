@@ -39,7 +39,11 @@ static int	check_space_tabs(t_command *cmd, t_expand *exp, char *str)
 
 	i = 0;
 	while (str[i] && str[i] != ' ' && str[i] != '\t')
+	{
+		//if (str[i] == '\'' || str[i] == '\"')
+		//	skip_end_of_quote
 		i++;
+	}
 	if (cmd && !exp->is_redir && !is_contain_quote(str)
 		&& (str[i] == ' ' || str[i] == '\t'))
 	{
