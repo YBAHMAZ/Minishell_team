@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 08:29:11 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/19 13:33:28 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/20 14:13:50 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	check_quote(char *inp, char t, int *i)
 	return (0);
 }
 
-static void	skip_inside_quote(int *i, char *inp)
+void	ft_skip_inside_quote(int *i, char *inp)
 {
 	char	q;
 
@@ -49,7 +49,7 @@ static int	next_phase(char *inp)
 		if (inp[i] == '|' && inp[i + 1] == '|')
 			return (0);
 		if (inp[i] == '\"' || inp[i] == '\'')
-			skip_inside_quote(&i, inp);
+			ft_skip_inside_quote(&i, inp);
 		else if (inp[i] == '|')
 		{
 			if (inp[++i] == '\0')
@@ -94,7 +94,7 @@ int	ft_is_token_valid(char *inp)
 	while (inp[i])
 	{
 		if (inp[i] == '\"' || inp[i] == '\'')
-			skip_inside_quote(&i, inp);
+			ft_skip_inside_quote(&i, inp);
 		else if (inp[i] == '>' || inp[i] == '<')
 		{
 			if ((inp[i] == '>' && inp[i + 1] == '<')

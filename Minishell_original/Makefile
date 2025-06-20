@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror
 
 SRC_MAIN = ./src/main/main.c ./src/main/ft_utils_main.c layout.c
 
@@ -51,6 +51,7 @@ SRC_PARSING =	\
 		./src/Parsing/ft_extract_key_value.c \
 		./src/Parsing/ft_token_quote_pipe.c \
 		./src/Parsing/ft_expanding.c \
+		./src/Parsing/ft_check_env_var.c \
 		./src/Parsing/ft_replace_it.c \
 		./src/Parsing/ft_count_expand_len.c \
 		./src/Parsing/get_env_value_len.c \

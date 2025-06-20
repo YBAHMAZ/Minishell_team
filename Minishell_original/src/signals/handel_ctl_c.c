@@ -44,11 +44,7 @@ int	setup_signals(void)
 
 	sa.sa_handler = handle_signal;
 	sa.sa_flags = SA_RESTART;
-	if (sigemptyset(&sa.sa_mask) == -1)
-	{
-		perror("sigemptyset failed");
-		return (1);
-	}
+	sigemptyset(&sa.sa_mask);
 	if (sigaction(SIGINT, &sa, NULL) == -1)
 	{
 		perror("sigaction failed for SIGINT");

@@ -58,8 +58,8 @@ void	ft_print_error_command(char c, char *str, char *str2)
 	char	*msg_nl;
 
 	if (c == 'r')
-		write(2, "bash: $cmd: ambiguous redirect\n", 31);
-	if (c == 'c')
+		write(2, "ambiguous redirect\n", 19);
+	else if (c == 'c')
 	{
 		if ((str[0] == '\'' || str[0] == '"') && str[2] == '\0')
 			write(2, "\0", 1);
@@ -71,12 +71,12 @@ void	ft_print_error_command(char c, char *str, char *str2)
 			(write(2, msg_nl, ft_strlen(msg_nl)), free(msg_nl));
 		}
 	}
-	if (c == 'b')
+	else if (c == 'b')
 	{
 		msg = ft_strjoin4(str, ": ", str2, "\n");
 		write(2, msg, ft_strlen(msg));
 		free(msg);
 	}
-	if (c == 'k')
+	else if (c == 'k')
 		write(2, str, ft_strlen(str));
 }

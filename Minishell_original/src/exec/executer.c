@@ -98,7 +98,7 @@ int	execute(t_command *cmds, t_expand *exp)
 		return (0);
 	if (!prepare_all_heredocs(cmds, exp))
 	{
-		printf("Error : open heredoc\n");
+		write(2, "Error : open heredoc\n", 21);
 		cleanup_heredocs(exp->shell);
 		cleanup_all_heredoc_fds(cmds);
 		return (0);

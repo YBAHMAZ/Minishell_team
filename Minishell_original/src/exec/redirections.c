@@ -65,7 +65,7 @@ int	handle_redirections(t_command *cmd, t_expand *exp)
 	{
 		if (redir->is_aimbeg)
 			return (close_last(&last_input, &last_output),
-				printf("ambiguous redirect\n"), 1);
+				ft_print_error_command('r', NULL, NULL), 1);
 		fd = try_open_redirection(redir, cmd, exp);
 		if (fd == 1 || fd == 0)
 			return (fd);

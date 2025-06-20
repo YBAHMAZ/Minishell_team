@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute_builtin.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:23:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 18:27:45 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/20 17:11:59 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	check_redirect_error_singel_bil(t_command *cmd)
 {
 	if (cmd->redirs && cmd->redirs->is_aimbeg)
 	{
-		printf("ambiguous redirect\n");
+		ft_print_error_command('r', NULL, NULL);
 		return (1);
 	}
 	return (0);
