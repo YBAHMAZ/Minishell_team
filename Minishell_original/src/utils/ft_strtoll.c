@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strtoll.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 19:52:04 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/15 20:18:58 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/21 14:59:20 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,14 @@ static int	parse_digits(const char *str, int *i, long long *res, int sign)
 	int	digit;
 
 	*res = 0;
-	while (ft_isdigit(str[*i]))
+	while (str[*i])
 	{
+		while (str[*i] == ' ' || str[*i] == '\t')
+			(*i)++;
+		if (str[*i] == '\0')
+			break ;
+		if (!ft_isdigit(str[*i]))
+			return (1);
 		digit = str[*i] - '0';
 		if (is_overflow(*res, digit, sign))
 			return (1);

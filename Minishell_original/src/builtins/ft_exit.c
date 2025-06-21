@@ -24,10 +24,16 @@ int	is_number(const char *str)
 	i = 0;
 	if (!str || str[0] == '\0')
 		return (0);
-	if (str[0] == '+' || str[0] == '-')
+	while (str[i] == ' ' || str[i] == '\t')
+		i++;
+	if (str[i] == '+' || str[i] == '-')
 		i++;
 	while (str[i])
 	{
+		while (str[i] == ' ' || str[i] == '\t')
+			i++;
+		if (str[i] == '\0')
+			break ;
 		if (!ft_isdigit(str[i]))
 			return (0);
 		i++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_update_args.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 11:44:14 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/14 20:04:43 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/21 11:34:59 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,12 @@ void	filling_inside_quote(char *str, char *new, int *i, int *j)
 	(*i)++;
 	while (str[*i] && str[*i] != quote)
 	{
-		new[*j] = str[*i];
+		if (str[*i] == 14)
+			new[*j] = '\"';
+		else if (str[*i] == 15)
+			new[*j] = '\'';
+		else
+			new[*j] = str[*i];
 		(*j)++;
 		(*i)++;
 	}

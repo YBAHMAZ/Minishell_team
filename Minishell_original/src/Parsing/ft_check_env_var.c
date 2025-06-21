@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/20 16:46:14 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/20 18:04:51 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/21 14:59:52 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,38 +33,14 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	return (0);
 }
 
-static int	first_check(char *str, int *p, int *j)
-{
-	while (str[*j])
-	{
-		if (str[*j] == '\'' || str[*j] == '\"')
-		{
-			ft_skip_inside_quote(j, str);
-			if (str[*j] == '\0')
-				return (1);
-			*p = *j;
-		}
-		else
-			(*j)++;
-	}
-	return (0);
-}
-
 static int	check_space_tabs(t_command *cmd, t_expand *exp, char *str)
 {
 	int	i;
-	int	j;
-	int	p;
 
-	j = 0;
-	p = 0;
-	if (first_check(str, &p, &j))
-		return (1);
 	i = 0;
 	while (str[i] && str[i] != ' ' && str[i] != '\t')
 		i++;
-	if (cmd && !exp->is_redir && !is_contain_quote(str + p)
-		&& (str[i] == ' ' || str[i] == '\t'))
+	if (cmd && !exp->is_redir && (str[i] == ' ' || str[i] == '\t'))
 	{
 		if (!ft_lstadd_back_spec(&exp->new_spec,
 				ft_lstnew_spec(ft_strdup(str), exp->index, cmd->node)))

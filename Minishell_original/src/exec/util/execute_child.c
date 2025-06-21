@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:22:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/20 12:47:01 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/21 10:18:35 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,8 +108,6 @@ void	execute_child(
 {
 	int	save_return_redirection;
 
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_DFL);
 	if (!exp->shell->env)
 		return ;
 	setup_pipe_io(cmd, exp);

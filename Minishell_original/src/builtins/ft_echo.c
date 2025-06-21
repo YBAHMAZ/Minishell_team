@@ -29,8 +29,7 @@ void	ft_my_print(char *str)
 {
 	if (!str || str[0] == '\0' || str[0] == -1)
 		return ;
-	if (!(str[0] == '\'' || str[0] == '\"') || ft_strlen(str) > 2)
-		printf("%s", str);
+	printf("%s", str);
 }
 
 int	builtin_echo(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
