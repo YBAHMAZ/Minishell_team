@@ -86,6 +86,7 @@ typedef struct s_list
 
 typedef struct s_shell
 {
+	int		stop_heredoc;
 	char	**env;
 	int		saved_stdin;
 	int		saved_stdout;
@@ -239,6 +240,9 @@ void		execute_heredoc_fork(
 				t_expand *exp,
 				t_redir *redir);
 void		setup_pipe_io(t_command *cmd, t_expand *exp);
+void		error_fork(t_command *cmd, t_expand *exp);
+void		error_pipe(t_expand *exp);
+void		cheak_heredoc(t_shell *shell, int code);
 
 /* ----------------------------- Prompt ------------------------------------- */
 

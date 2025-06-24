@@ -12,6 +12,18 @@
 
 #include "../../minishell.h"
 
+void	put_string(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+}
+
 int	check_arg(char *str)
 {
 	int	i;
@@ -29,7 +41,7 @@ void	ft_my_print(char *str)
 {
 	if (!str || str[0] == '\0' || str[0] == -1)
 		return ;
-	printf("%s", str);
+	put_string(str);
 }
 
 int	builtin_echo(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
@@ -51,10 +63,10 @@ int	builtin_echo(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	{
 		ft_my_print(args[i]);
 		if (args[i + 1])
-			printf(" ");
+			put_string(" ");
 		i++;
 	}
 	if (!no_newline)
-		printf("\n");
+		put_string("\n");
 	return (0);
 }

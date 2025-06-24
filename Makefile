@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -fsanitize=address -g
+CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g
 
 SRC_MAIN = ./src/main/main.c ./src/main/ft_utils_main.c layout.c
 
@@ -28,7 +28,8 @@ SRC_EXEC =	\
 		./src/exec/util/commands_update_help.c \
 		./src/exec/util/execute_help.c \
 		./src/exec/util/execute_heredoc_fork.c \
-		./src/exec/util/execute_child_help.c
+		./src/exec/util/execute_child_help.c \
+		./src/exec/util/failed_execute.c
 
 SRC_FREE = ./src/free_minishell/free_minishell.c \
 		./src/free_minishell/free_command.c

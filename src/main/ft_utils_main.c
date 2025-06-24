@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils_main.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 23:34:28 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/21 14:52:41 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/24 16:39:20 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ int	next_phase_main(t_command *cmds, t_expand *exp,
 	if (2 == func_execute(cmds, exp->builtins, exp))
 	{
 		free(input);
+		exp->shell->exit_status = 2;
 		return (0);
 	}
 	free_command_list(&cmds, exp);

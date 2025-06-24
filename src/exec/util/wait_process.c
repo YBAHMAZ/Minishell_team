@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:11:49 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 17:58:56 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/22 20:26:12 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,15 @@ static void	handle_signal_exit_status(int status, t_shell *shell)
 
 	sig = WTERMSIG(status);
 	if (sig == SIGINT)
-		write(1, "\n", 1);
+	{
+		if (shell->exit_status != 130)
+			write(1, "\n", 1);
+	}
 	else if (sig == SIGQUIT)
-		write(1, "Quit\n", 5);
+	{
+		if (shell->exit_status != 131)
+			write(1, "Quit\n", 5);
+	}
 	shell->exit_status = 128 + sig;
 	exit__status(shell->exit_status, 0);
 }

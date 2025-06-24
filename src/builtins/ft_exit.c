@@ -17,11 +17,13 @@ int	ft_isdigit(int c)
 	return (c >= '0' && c <= '9');
 }
 
-int	is_number(const char *str)
+int	is_number(char *str)
 {
 	int	i;
+	int	j;
 
 	i = 0;
+	j = 0;
 	if (!str || str[0] == '\0')
 		return (0);
 	while (str[i] == ' ' || str[i] == '\t')
@@ -31,10 +33,13 @@ int	is_number(const char *str)
 	while (str[i])
 	{
 		while (str[i] == ' ' || str[i] == '\t')
+		{
+			j = 1;
 			i++;
+		}
 		if (str[i] == '\0')
 			break ;
-		if (!ft_isdigit(str[i]))
+		if (!ft_isdigit(str[i]) || j == 1)
 			return (0);
 		i++;
 	}

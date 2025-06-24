@@ -29,6 +29,9 @@ static int	count_commands(t_command *cmds)
 
 static int	init_shell_exec_data(t_expand *exp, int count)
 {
+	int	i;
+
+	i = 0;
 	exp->shell->exit_status = 0;
 	exp->shell->nb_pids = 0;
 	exp->shell->pid = NULL;
@@ -36,6 +39,11 @@ static int	init_shell_exec_data(t_expand *exp, int count)
 	if (!exp->shell->pid)
 		return (0);
 	exp->shell->nb_pids = count;
+	while (i < count)
+	{
+		exp->shell->pid[i] = -1;
+		i++;
+	}
 	return (1);
 }
 
@@ -44,7 +52,7 @@ static void	handle_fork_execution(t_command *cmd,
 {
 	if (cmd->next && pipe(cmd->pipe) < 0)
 	{
-		perror("pipe");
+		error_pipe(exp);
 		return ;
 	}
 	exp->shell->pid[*i] = fork();
@@ -52,7 +60,7 @@ static void	handle_fork_execution(t_command *cmd,
 		execute_child(cmd, exp, cmds);
 	if (exp->shell->pid[*i] < 0)
 	{
-		perror("fork");
+		error_fork(cmd, exp);
 		return ;
 	}
 	if (exp->shell->prev_pipe_read != -1)

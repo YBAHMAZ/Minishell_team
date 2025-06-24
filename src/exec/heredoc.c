@@ -76,7 +76,7 @@ int	handle_heredoc(
 
 	handel_ctl(0, 0);
 	if (!set_sigint_heredoc())
-		return (1);
+		return (-1);
 	while (1)
 	{
 		if (handel_ctl(0, 1) == 130)
@@ -93,7 +93,7 @@ int	handle_heredoc(
 	}
 	rl_clear_history();
 	if (!reset_sigint_handler(SIG_DFL))
-		return (1);
+		return (-1);
 	if (handel_ctl(0, 1) == 130)
 		return (130);
 	return (0);

@@ -6,11 +6,19 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/17 17:32:58 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/18 00:00:29 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/23 18:33:51 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../minishell.h"
+
+void	cheak_heredoc(t_shell *shell, int code)
+{
+	if (code == 130)
+	{
+		shell->stop_heredoc = 1;
+	}
+}
 
 void	clean_fork_herdoc(
 	t_command *cmds, t_expand *exp, int code

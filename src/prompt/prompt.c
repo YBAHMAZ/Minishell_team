@@ -19,8 +19,8 @@ char	*build_prompt(char *env_cwd)
 	char	*suffix;
 	char	*tmp;
 
-	prefix = "\001\x1b[32;1m\002 ➜ \001\x1b[0m\002\001\x1b[36;1m\002[";
-	suffix = "] $ \001\x1b[0m\002";
+	prefix = " ➜ [";
+	suffix = "] $ ";
 	if (!env_cwd)
 		return (ft_strdup("minishell $ "));
 	tmp = ft_strjoin(prefix, env_cwd);

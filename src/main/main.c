@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 17:35:27 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 15:50:50 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/24 16:39:48 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,10 @@ void	handle_input_loop(t_expand *exp)
 		}
 		add_history(input);
 		if (!check_return_func(input, &cmds, exp))
+		{
+			free(input);
 			continue ;
+		}
 		if (!next_phase_main(cmds, exp, input))
 			break ;
 	}

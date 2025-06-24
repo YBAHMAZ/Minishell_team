@@ -68,10 +68,13 @@ void	handle_command_args(t_command *cmd, char **args, char **paths)
 	if (!args || !args[0])
 		return ;
 	cmd->new_arg = create_argv_array(args);
-	if (access(cmd->new_arg[0], X_OK) == 0
+	if (cmd->new_arg[0]
+		&& access(cmd->new_arg[0], X_OK) == 0
 		&& stat(cmd->new_arg[0], &st) == 0
 		&& S_ISREG(st.st_mode))
 		cmd->full_path = ft_strdup(cmd->new_arg[0]);
+	else if (cmd->new_arg[0] && ft_strcmp(cmd->new_arg[0], ".."))
+		cmd->full_path = ft_strdup("..");
 	else
 		cmd->full_path = find_command_path(cmd->new_arg[0], paths);
 }

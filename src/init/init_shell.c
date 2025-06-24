@@ -30,6 +30,7 @@ int	init_shell(t_shell *shell, t_env *env)
 {
 	char	*path_value;
 
+	shell->stop_heredoc = 0;
 	shell->cwd = NULL;
 	shell->saved_stdin = -1;
 	shell->saved_stdout = -1;
@@ -63,6 +64,7 @@ void	update_shell(t_shell *shell, t_env *env)
 {
 	char	*path_value;
 
+	shell->stop_heredoc = 0;
 	shell->pid = NULL;
 	shell->prev_pipe_read = -1;
 	shell->env = str_envp(env);

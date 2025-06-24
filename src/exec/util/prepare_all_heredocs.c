@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   prepare_all_heredocs.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:10:11 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 16:19:42 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/24 16:47:53 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ int	handle_heredoc_fork(
 	if (WIFEXITED(status))
 	{
 		code = WEXITSTATUS(status);
-		if (code != 0)
-			return (exp->shell->exit_status = code, exp->shell->exit_status);
+		cheak_heredoc(exp->shell, code);
+		return (exp->shell->exit_status = code, exp->shell->exit_status);
 	}
 	return (0);
 }
@@ -95,10 +95,10 @@ int	prepare_all_heredocs(t_command *cmds, t_expand *exp)
 	t_redir		*redir;
 
 	cmd = cmds;
-	while (cmd)
+	while (cmd && !exp->shell->stop_heredoc)
 	{
 		redir = cmd->redirs;
-		while (redir)
+		while (redir && !exp->shell->stop_heredoc)
 		{
 			if (redir->type == REDIR_HEREDOC)
 			{
