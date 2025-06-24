@@ -1,0 +1,103 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_built_export.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/06 15:07:05 by ybahmaz           #+#    #+#             */
+/*   Updated: 2025/06/24 10:05:22 by ybahmaz          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../minishell.h"
+
+void	print_env_var(t_env *env)
+{
+	while (env)
+	{
+		if (env->show == 1)
+		{
+			printf("declare -x %s", env->key);
+			if (env->value)
+				printf("=\"%s\"", env->value);
+			printf("\n");
+		}
+		env = env->next;
+	}
+}
+
+int	is_valid(char *args)
+{
+	int	i;
+
+	i = 0;
+	if (!args[0] || ft_is_digit(args[0])
+		|| args[0] == '+' || args[0] == '=')
+		return (0);
+	while (args[i] && args[i] != '=')
+	{
+		if ((args[i] == '+' && args[i + 1] == '=') || args[i] == '_')
+			i++;
+		else if (!ft_is_alpha(args[i]) && !ft_is_digit(args[i]))
+			return (0);
+		else
+			i++;
+	}
+	return (1);
+}
+
+int	after_arg_export(char **args, t_command *cmds, t_expand *exp, int n)
+{
+	int		i;
+	int		state;
+
+	(void)cmds;
+	state = 0;
+	if (ft_strcmp(args[0], "export") && n)
+	{
+		i = 1;
+		while (args[i])
+		{
+			if (args[i][0] == -1)
+			{
+				i++;
+				continue ;
+			}
+			else if (!is_valid(args[i]))
+				(ft_print_error('v'), state = 1);
+			else if (!add_variables_in_env(args[i], &exp->env))
+				return (127);
+			i++;
+		}
+	}
+	return (state);
+}
+
+int	ft_built_export(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
+{
+	int		i;
+	int		n;
+
+	(void)shell;
+	n = 0;
+	if (ft_strcmp(args[0], "export") && !args[1])
+		print_env_var(exp->env);
+	else if (ft_strcmp(args[0], "export"))
+	{
+		i = 1;
+		while (args[i])
+		{
+			if (args[i][0] == -1)
+				i++;
+			else
+			{
+				n = 1;
+				break ;
+			}
+		}
+		if (!n)
+			print_env_var(exp->env);
+	}
+	return (after_arg_export(args, cmds, exp, n));
+}

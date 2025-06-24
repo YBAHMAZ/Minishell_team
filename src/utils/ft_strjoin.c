@@ -6,11 +6,11 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 14:50:29 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/04/14 10:15:37 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/08 14:49:21 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./utils.h"
+#include "../../minishell.h"
 
 char	*ft_strjoin(char *s1, char *s2)
 {
@@ -18,7 +18,11 @@ char	*ft_strjoin(char *s1, char *s2)
 	int		i;
 	int		j;
 
-	new = malloc(ft_strlen(s1) + ft_strlen(s2) + 2);
+	if (!s1)
+		return (ft_strdup(s2));
+	if (!s2)
+		return (ft_strdup(s1));
+	new = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!new)
 		return (NULL);
 	i = 0;
@@ -28,13 +32,10 @@ char	*ft_strjoin(char *s1, char *s2)
 		i++;
 	}
 	j = 0;
-	new[i] = '/';
-	i++;
 	while (s2[j])
 	{
 		new[i + j] = s2[j];
 		j++;
 	}
-	new[i + j] = '\0';
-	return (new);
+	return (new[i + j] = '\0', new);
 }

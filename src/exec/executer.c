@@ -6,140 +6,111 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 18:13:14 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/04/14 10:14:10 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/05/21 22:54:51 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-void handle_redirections(t_command *cmd)
+static int	count_commands(t_command *cmds)
 {
-    t_redir *redir = cmd->redirs;
-    while (redir)
-    {
-        int fd;
-        if (redir->type == 0) // <
-            fd = open(redir->file, O_RDONLY);
-        else if (redir->type == 1) // << heredoc (not implemented here)
-            fd = open(".heredoc_tmp", O_RDONLY);
-        else if (redir->type == 2) // >
-            fd = open(redir->file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-        else if (redir->type == 3) // >>
-            fd = open(redir->file, O_WRONLY | O_CREAT | O_APPEND, 0644);
-        else
-            fd = -1;
+	int			count;
+	t_command	*tmp;
 
-        if (fd < 0)
-        {
-            perror("open");
-            exit(EXIT_FAILURE);
-        }
-
-        if (redir->type == 0 || redir->type == 1)
-        {
-            dup2(fd, STDIN_FILENO);
-            cmd->fd_in = fd;
-        }
-        else
-        
-        {
-            dup2(fd, STDOUT_FILENO);
-            cmd->fd_out = fd;
-        }
-        close(fd);
-        redir = redir->next;
-    }
-}
-
-void	update_commands(t_command *cmds, t_shell *glob)
-{
-	t_command *tmp = cmds;
-	char *full_path = NULL;
-	int i = 0;
-
+	count = 0;
+	tmp = cmds;
 	while (tmp)
 	{
-		if (tmp->args && tmp->args[0])
-		{
-			i = 0;
-			while (glob->path[i])
-			{
-				size_t len = strlen(glob->path[i]) + strlen(tmp->args[0]) + 2;
-                full_path = ft_strjoin(glob->path[i], tmp->args[0]);
-
-				if (access(full_path, X_OK) == 0)
-				{
-					// free(tmp->content[0]);
-					tmp->args[0] = full_path;
-					// printf("%s\n", full_path);
-					break ;
-				}
-				free(full_path);
-				full_path = NULL;
-				i++;
-			}
-		}
+		count++;
 		tmp = tmp->next;
+	}
+	return (count);
+}
+
+static int	init_shell_exec_data(t_expand *exp, int count)
+{
+	exp->shell->exit_status = 0;
+	exp->shell->nb_pids = 0;
+	exp->shell->pid = NULL;
+	exp->shell->pid = malloc(sizeof(pid_t) * count);
+	if (!exp->shell->pid)
+		return (0);
+	exp->shell->nb_pids = count;
+	return (1);
+}
+
+static void	handle_fork_execution(t_command *cmd,
+		t_expand *exp, t_command *cmds, int *i)
+{
+	if (cmd->next && pipe(cmd->pipe) < 0)
+	{
+		perror("pipe");
+		return ;
+	}
+	exp->shell->pid[*i] = fork();
+	if (exp->shell->pid[*i] == 0)
+		execute_child(cmd, exp, cmds);
+	if (exp->shell->pid[*i] < 0)
+	{
+		perror("fork");
+		return ;
+	}
+	if (exp->shell->prev_pipe_read != -1)
+	{
+		close(exp->shell->prev_pipe_read);
+		exp->shell->prev_pipe_read = -1;
+	}
+	if (cmd->next)
+	{
+		exp->shell->prev_pipe_read = cmd->pipe[0];
+		close(cmd->pipe[1]);
+	}
+	(*i)++;
+}
+
+void	handel_loop_execute(t_command *cmds, t_expand *exp, int *i)
+{
+	t_command	*cmd;
+
+	cmd = cmds;
+	while (cmd)
+	{
+		if (!cmd->next && exp->shell->prev_pipe_read == -1
+			&& ft_is_builtins(cmd, exp->builtins))
+		{
+			execute_builtin(cmd, exp, cmds);
+			exit__status(exp->shell->exit_status, 0);
+			break ;
+		}
+		handle_fork_execution(cmd, exp, cmds, i);
+		cmd = cmd->next;
 	}
 }
 
-void execute(t_shell *shell, t_command *cmds)
-{
-    t_command *cmd = cmds;
-    int prev_pipe_read = -1;
-    int status;
+int	execute(t_command *cmds, t_expand *exp)
+{	
+	int			count;
+	int			i;
 
-    while (cmd)
-    {
-        if (cmd->next && pipe(cmd->pipe) < 0)
-        {
-            perror("pipe");
-            return;
-        }
-
-        pid_t pid = fork();
-        if (pid == 0)
-        {
-            if (prev_pipe_read != -1)
-            {
-                dup2(prev_pipe_read, STDIN_FILENO);
-                close(prev_pipe_read);
-            }
-
-            if (cmd->next)
-            {
-                close(cmd->pipe[0]);
-                dup2(cmd->pipe[1], STDOUT_FILENO);
-                close(cmd->pipe[1]);
-            }
-
-            handle_redirections(cmd);
-
-            execvp(cmd->args[0], cmd->args);
-            perror("execvp");
-            exit(EXIT_FAILURE);
-        }
-        else if (pid > 0)
-        {
-            shell->pid = pid;
-            if (prev_pipe_read != -1)
-                close(prev_pipe_read);
-
-            if (cmd->next)
-            {
-                close(cmd->pipe[1]);
-                prev_pipe_read = cmd->pipe[0];
-            }
-        }
-        else
-        {
-            perror("fork");
-            return;
-        }
-
-        cmd = cmd->next;
-    }
-
-    while (wait(&status) > 0);
-    shell->exit_status = WEXITSTATUS(status);
+	i = 0;
+	count = count_commands(cmds);
+	if (!init_shell_exec_data(exp, count))
+		return (0);
+	if (!prepare_all_heredocs(cmds, exp))
+	{
+		write(2, "Error : open heredoc\n", 21);
+		cleanup_heredocs(exp->shell);
+		cleanup_all_heredoc_fds(cmds);
+		return (0);
+	}
+	if (exp->shell->exit_status == 130)
+	{
+		cleanup_all_heredoc_fds(cmds);
+		return (exit__status(exp->shell->exit_status, 0),
+			cleanup_heredocs(exp->shell), 0);
+	}
+	handel_loop_execute(cmds, exp, &i);
+	cleanup_all_heredoc_fds(cmds);
+	return (
+		wait_and_cleanup(cmds, &exp->shell->prev_pipe_read, exp->shell, i), 1);
 }

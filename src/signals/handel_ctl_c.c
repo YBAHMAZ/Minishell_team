@@ -10,3 +10,50 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../../minishell.h"
+
+int	g_signal;
+
+int	exit__status(int status, int flag)
+{
+	static int	var = 0;
+
+	if (flag == 0)
+		var = status;
+	if (flag == 1)
+		return (var);
+	return (status);
+}
+
+void	handle_signal(int sig)
+{
+	(void)sig;
+	if (g_signal == -1)
+	{
+		write(1, "\n", 1);
+		rl_replace_line("", 0);
+		rl_on_new_line();
+		rl_redisplay();
+		exit__status(130, 0);
+	}
+}
+
+int	setup_signals(void)
+{
+	struct sigaction	sa;
+
+	sa.sa_handler = handle_signal;
+	sa.sa_flags = SA_RESTART;
+	sigemptyset(&sa.sa_mask);
+	if (sigaction(SIGINT, &sa, NULL) == -1)
+	{
+		perror("sigaction failed for SIGINT");
+		return (1);
+	}
+	if (signal(SIGQUIT, SIG_IGN) == SIG_ERR)
+	{
+		perror("signal failed for SIGQUIT");
+		return (1);
+	}
+	return (0);
+}

@@ -1,4 +1,0 @@
- ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ export cmd="    l        p   " name="        pp     " ll="k      k" oo="qq     "  
- ➜ [/home/hkhairi/Desktop/pp_Old_01/Minishell_original] $ ls -la > $cmd > $name > $ll > $oo > ls > "       k     " > "b     p" > "        l"
-
- ls -la > $cmd > $name

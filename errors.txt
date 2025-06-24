@@ -1,0 +1,86 @@
+Errors Must handle it:
+
+
+
+------>		$hgfwhgfd
+==1216== Syscall param access(pathname) points to unaddressable byte(s)
+==1216==    at 0x49D539B: access (in /usr/lib/x86_64-linux-gnu/libc.so.6)
+==1216==    by 0x10AF90: handle_command_args (in /home/ybahmaz/Desktop/mini_temp/minishell)
+==1216==    by 0x10B08A: update_commands (in /home/ybahmaz/Desktop/mini_temp/minishell)
+==1216==    by 0x10969A: func_execute (in /home/ybahmaz/Desktop/mini_temp/minishell)
+==1216==    by 0x109833: next_phase_main (in /home/ybahmaz/Desktop/mini_temp/minishell)
+==1216==    by 0x1095A8: handle_input_loop (in /home/ybahmaz/Desktop/mini_temp/minishell)
+==1216==    by 0x109901: main (in /home/ybahmaz/Desktop/mini_temp/minishell)
+==1216==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==1216== 
+==1229== 
+==1229== HEAP SUMMARY:
+==1229==     in use at exit: 219,928 bytes in 230 blocks
+==1229==   total heap usage: 1,110 allocs, 880 frees, 269,688 bytes allocated
+==1229== 
+==1229== LEAK SUMMARY:
+==1229==    definitely lost: 0 bytes in 0 blocks
+==1229==    indirectly lost: 0 bytes in 0 blocks
+==1229==      possibly lost: 0 bytes in 0 blocks
+==1229==    still reachable: 219,928 bytes in 230 blocks
+==1229==         suppressed: 0 bytes in 0 blocks
+==1229== Reachable blocks (those to which a pointer was found) are not shown.
+==1229== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==1229== 
+==1229== For lists of detected and suppressed errors, rerun with: -s
+==1229== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+memory leak in readline : if fail check_return_func()
+
+
+
+
+
+
+fd leaks  :  multiple pipes
+
+
+
+
+
+
+
+echo -n HELLo > fille    any redirection 
+
+
+
+
+
+after  enter more than 16 heredoc should check exit status
+
+
+
+
+
+export	failed when remove all keys in environment
+
+
+
+
+
+
+aimbeguous : should check all redirections
+
+
+
+
+
