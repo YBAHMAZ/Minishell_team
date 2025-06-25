@@ -26,12 +26,12 @@ t_init_builtins	*ft_lstnew_new(char *name,
 	return (node);
 }
 
-void	ft_lstadd_back_new(t_init_builtins **lst, t_init_builtins *new)
+int	ft_lstadd_back_new(t_init_builtins **lst, t_init_builtins *new)
 {
 	t_init_builtins	*cur;
 
 	if (!lst || !new)
-		return ;
+		return (0);
 	if (*lst == NULL)
 		*lst = new;
 	else
@@ -41,15 +41,25 @@ void	ft_lstadd_back_new(t_init_builtins **lst, t_init_builtins *new)
 			cur = cur->next;
 		cur->next = new;
 	}
+	return (1);
 }
 
-void	ft_init_builtins(t_init_builtins **builtins)
+int	ft_init_builtins(t_init_builtins **builtins)
 {
-	ft_lstadd_back_new(builtins, ft_lstnew_new("echo", &builtin_echo));
-	ft_lstadd_back_new(builtins, ft_lstnew_new("cd", &builtin_cd));
-	ft_lstadd_back_new(builtins, ft_lstnew_new("pwd", &builtin_pwd));
-	ft_lstadd_back_new(builtins, ft_lstnew_new("exit", &builtin_exit));
-	ft_lstadd_back_new(builtins, ft_lstnew_new("export", &ft_built_export));
-	ft_lstadd_back_new(builtins, ft_lstnew_new("unset", &ft_built_unset));
-	ft_lstadd_back_new(builtins, ft_lstnew_new("env", &builtin_env));
+	if (!ft_lstadd_back_new(builtins, ft_lstnew_new("echo", &builtin_echo)))
+		return (0);
+	if (!ft_lstadd_back_new(builtins, ft_lstnew_new("cd", &builtin_cd)))
+		return (0);
+	if (!ft_lstadd_back_new(builtins, ft_lstnew_new("pwd", &builtin_pwd)))
+		return (0);
+	if (!ft_lstadd_back_new(builtins, ft_lstnew_new("exit", &builtin_exit)))
+		return (0);
+	if (!ft_lstadd_back_new(builtins,
+			ft_lstnew_new("export", &ft_built_export)))
+		return (0);
+	if (!ft_lstadd_back_new(builtins, ft_lstnew_new("unset", &ft_built_unset)))
+		return (0);
+	if (!ft_lstadd_back_new(builtins, ft_lstnew_new("env", &builtin_env)))
+		return (0);
+	return (1);
 }

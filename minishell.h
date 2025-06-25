@@ -250,7 +250,7 @@ char		*build_prompt(char *env_cwd);
 
 /* ---------------------------- Builtins ------------------------------------ */
 
-void		ft_init_builtins(t_init_builtins **builtins);
+int			ft_init_builtins(t_init_builtins **builtins);
 int			builtin_cd(
 				char **args, t_shell *shell, t_expand *exp, t_command *cmds);
 int			builtin_echo(

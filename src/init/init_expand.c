@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_expand.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/20 09:50:24 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/24 19:20:50 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,17 +26,15 @@ int	init_env_if_empty(t_expand *exp)
 			ft_lstnew_env(
 				"PATH=/usr/local/bin:/usr/local/sbin:"
 				"/usr/bin:/usr/sbin:/bin:/sbin:.", 0)))
-	{
-		free(str2);
-		return (ft_lstclear_env(&exp->env), 0);
-	}
+		return (free(str2), ft_lstclear_env(&exp->env), 0);
 	if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(str2, 1)))
-	{
-		free(str2);
-		return (ft_lstclear_env(&exp->env), 0);
-	}
-	free(str2);
-	return (1);
+		return (free(str2), ft_lstclear_env(&exp->env), 0);
+	(free(str2), str2 = ft_strdup("OLDPWD"));
+	if (!str2)
+		return (0);
+	if (!ft_lstadd_back_env(&exp->env, ft_lstnew_env(str2, 1)))
+		return (free(str2), ft_lstclear_env(&exp->env), 0);
+	return (free(str2), 1);
 }
 
 int	copy_env_to_list(char **env, t_expand *exp)

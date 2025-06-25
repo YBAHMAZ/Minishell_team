@@ -30,7 +30,7 @@ Errors Must handle it:
 ==1229== For lists of detected and suppressed errors, rerun with: -s
 ==1229== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 
-
+################## | done
 
 
 
@@ -51,7 +51,7 @@ memory leak in readline : if fail check_return_func()
 
 
 
-fd leaks  :  multiple pipes
+fd leaks  :  multiple pipes | done
 
 
 
@@ -59,13 +59,13 @@ fd leaks  :  multiple pipes
 
 
 
-echo -n HELLo > fille    any redirection 
+echo -n HELLo > fille    any redirection | done
 
 
 
 
 
-after  enter more than 16 heredoc should check exit status
+after  enter more than 16 heredoc should check exit status | done
 
 
 
