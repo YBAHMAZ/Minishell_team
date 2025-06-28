@@ -63,7 +63,8 @@ int	handle_redirections(t_command *cmd, t_expand *exp)
 	last_output = -1;
 	while (redir)
 	{
-		if (redir->is_aimbeg)
+		if (redir->is_aimbeg && (redir->type == REDIR_IN
+				|| redir->type == REDIR_OUT || redir->type == REDIR_APPEND))
 			return (close_last(&last_input, &last_output),
 				ft_print_error_command('r', NULL, NULL), 1);
 		fd = try_open_redirection(redir, cmd, exp);
@@ -75,7 +76,6 @@ int	handle_redirections(t_command *cmd, t_expand *exp)
 			update_last_fd(&last_output, fd);
 		redir = redir->next;
 	}
-	dup_and_close(last_input, STDIN_FILENO);
-	dup_and_close(last_output, STDOUT_FILENO);
-	return (-1);
+	return (dup_and_close(last_input, STDIN_FILENO),
+		dup_and_close(last_output, STDOUT_FILENO), -1);
 }

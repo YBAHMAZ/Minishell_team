@@ -6,54 +6,11 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 14:51:59 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/19 09:25:43 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/28 19:22:42 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
-
-void	double_op(char *inp, char *new, int *i, int *j)
-{
-	if (*i && inp[(*i) - 1] != ' ' && inp[(*i) - 1] != '\t')
-		new[(*j)++] = ' ';
-	new[(*j)++] = inp[(*i)++];
-	new[(*j)++] = inp[(*i)++];
-	if (inp[*i] && inp[*i] != ' ' && inp[*i] != '\t')
-		new[(*j)++] = ' ';
-}
-
-void	single_op(char *inp, char *new, int *i, int *j)
-{
-	if (*i && inp[(*i) - 1] != ' ' && inp[(*i) - 1] != '\t')
-		new[(*j)++] = ' ';
-	new[(*j)++] = inp[(*i)++];
-	if (inp[*i] && inp[*i] != ' ' && inp[*i] != '\t')
-		new[(*j)++] = ' ';
-}
-
-char	*ft_update_input(char *inp)
-{
-	char	*new;
-	int		i;
-	int		j;
-
-	new = malloc(ft_update_inp_len(inp) + 1);
-	if (!new)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (inp[i])
-	{
-		if ((inp[i] == '>' && inp[i + 1] == '>')
-			|| (inp[i] == '<' && inp[i + 1] == '<'))
-			double_op(inp, new, &i, &j);
-		else if (inp[i] == '>' || inp[i] == '<' || inp[i] == '|')
-			single_op(inp, new, &i, &j);
-		else
-			new[j++] = inp[i++];
-	}
-	return (new[j] = '\0', new);
-}
 
 static void	skip_inside_quote(int *i, char *inp)
 {

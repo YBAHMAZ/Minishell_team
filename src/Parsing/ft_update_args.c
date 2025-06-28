@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 11:44:14 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/21 11:34:59 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/28 16:56:09 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	is_contain_quote(char *str)
 	return (0);
 }
 
-void	filling_inside_quote(char *str, char *new, int *i, int *j)
+static void	fill_inside_quote(char *str, char *new, int *i, int *j)
 {
 	char	quote;
 
@@ -86,7 +86,7 @@ char	*ft_update_args(char *str)
 	while (str[i])
 	{
 		if (str[i] == '\"' || str[i] == '\'')
-			filling_inside_quote(str, new, &i, &j);
+			fill_inside_quote(str, new, &i, &j);
 		else
 		{
 			if (str[i] == 14)
