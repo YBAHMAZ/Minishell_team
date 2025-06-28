@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/17 17:36:49 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/19 18:31:44 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/26 16:30:14 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,16 @@ void	setup_pipe_io(t_command *cmd, t_expand *exp)
 		dup2(cmd->pipe[1], STDOUT_FILENO);
 		close(cmd->pipe[1]);
 	}
+}
+
+void	print_error_child(char *str)
+{
+	struct stat	st;
+
+	if (access(str, X_OK) == 0
+		&& stat(str, &st) == 0
+		&& S_ISREG(st.st_mode))
+		return ;
+	ft_print_error_command('c', str,
+		ft_check_error_execve(str));
 }

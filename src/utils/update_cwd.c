@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   update_cwd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 11:29:50 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/20 09:54:22 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/28 16:37:43 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,8 +79,7 @@ void	update_cwd(t_shell *shell, t_env *env)
 	old = shell->cwd;
 	if (cwd)
 	{
-		if (shell->cwd)
-			check_old_pwd(env, shell->cwd);
+		check_old_pwd(env, ft_getenv(env, "PWD"));
 		shell->cwd = cwd;
 	}
 	else if (old)

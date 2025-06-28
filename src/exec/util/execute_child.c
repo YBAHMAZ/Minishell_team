@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:22:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/23 12:09:46 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/26 16:03:03 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,12 +51,12 @@ void	chek_full_path(t_command *cmd, t_expand *exp, t_command *cmds)
 		if (S_ISDIR(path_stat.st_mode))
 		{
 			ft_print_error_command('b', cmd->new_arg[0], " Is a directory");
-			free_command_list(&cmds, exp);
 			cleanup_heredocs(exp->shell);
 			ft_free_expand(exp);
 			if (cmd->new_arg[0][0] == '.' || cmd->new_arg[0][0] != '/')
-				(rl_clear_history(), exit(127));
-			(rl_clear_history(), exit(126));
+				(free_command_list(&cmds, exp),
+					rl_clear_history(), exit(127));
+			(free_command_list(&cmds, exp), rl_clear_history(), exit(126));
 		}
 	}
 	else
@@ -93,8 +93,7 @@ static void	exec_builtin_or_command(
 	if (cmd->full_path == NULL)
 		chek_full_path(cmd, exp, cmds);
 	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
-	ft_print_error_command('c', cmd->new_arg[0],
-		ft_check_error_execve(cmd->new_arg[0]));
+	print_error_child(cmd->new_arg[0]);
 	free_command_list(&cmds, exp);
 	cleanup_heredocs(exp->shell);
 	ft_free_expand(exp);

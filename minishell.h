@@ -243,6 +243,7 @@ void		setup_pipe_io(t_command *cmd, t_expand *exp);
 void		error_fork(t_command *cmd, t_expand *exp);
 void		error_pipe(t_expand *exp);
 void		cheak_heredoc(t_shell *shell, int code);
+void		print_error_child(char *str);
 
 /* ----------------------------- Prompt ------------------------------------- */
 

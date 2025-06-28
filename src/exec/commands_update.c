@@ -42,8 +42,9 @@ char	**create_argv_array(char **src)
 
 char	*find_command_path(char *cmd_name, char **paths)
 {
-	char	*full_path;
-	int		i;
+	char		*full_path;
+	int			i;
+	struct stat	st;
 
 	i = 0;
 	if (!cmd_name || !cmd_name[0])
@@ -58,22 +59,19 @@ char	*find_command_path(char *cmd_name, char **paths)
 		free(full_path);
 		i++;
 	}
+	if (access(cmd_name, X_OK) == 0
+		&& stat(cmd_name, &st) == 0
+		&& S_ISREG(st.st_mode))
+		return (ft_strdup(cmd_name));
 	return (NULL);
 }
 
 void	handle_command_args(t_command *cmd, char **args, char **paths)
 {
-	struct stat	st;
-
 	if (!args || !args[0])
 		return ;
 	cmd->new_arg = create_argv_array(args);
-	if (cmd->new_arg[0]
-		&& access(cmd->new_arg[0], X_OK) == 0
-		&& stat(cmd->new_arg[0], &st) == 0
-		&& S_ISREG(st.st_mode))
-		cmd->full_path = ft_strdup(cmd->new_arg[0]);
-	else if (cmd->new_arg[0] && ft_strcmp(cmd->new_arg[0], ".."))
+	if (cmd->new_arg[0] && ft_strcmp(cmd->new_arg[0], ".."))
 		cmd->full_path = ft_strdup("..");
 	else
 		cmd->full_path = find_command_path(cmd->new_arg[0], paths);

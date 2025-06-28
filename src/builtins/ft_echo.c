@@ -32,6 +32,8 @@ int	check_arg(char *str)
 	if (str[i] != '-')
 		return (0);
 	i++;
+	if (str[i] != 'n')
+		return (0);
 	while (str[i] == 'n')
 		i++;
 	return (str[i] == '\0');
