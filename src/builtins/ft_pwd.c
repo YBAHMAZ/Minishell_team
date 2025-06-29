@@ -29,7 +29,7 @@ int	builtin_pwd(char **args, t_shell *shell, t_expand *exp, t_command *cmds)
 	else
 	{
 		if (shell->cwd == NULL)
-			printf("%s\n", "pwd: error retrieving current directory");
+			ft_print_error('p');
 		else
 			printf("%s\n", shell->cwd);
 	}

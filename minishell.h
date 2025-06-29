@@ -186,8 +186,6 @@ void		ft_skip_inside_quote(int *i, char *inp);
 int			ft_valid_cmd(t_command *cmd);
 int			ft_expanding(t_command *cmd, t_expand *exp, int n, char **heredoc);
 int			ft_check_env_var(t_command *cmd, char **str, t_expand *exp, int n);
-char		*edit_redir_file(char *delimiter);
-int			check_after_dollar(char *delimiter);
 char		*ft_replace_it(char *var, t_expand *exp, int n);
 int			ft_count_expand_len(char *var, t_expand *exp, int n);
 int			ft_is_digit(char c);

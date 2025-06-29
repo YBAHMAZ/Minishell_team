@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 10:55:50 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/10 15:18:31 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/06/29 09:33:48 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,14 +71,11 @@ int	ft_unquote(t_expand *exp, char *var, t_shell *shell, int n)
 	return (1);
 }
 
-static void	handle_special_cases(int n, char *var, t_expand *exp)
+static void	handle_special_cases(char *var, t_expand *exp)
 {
-	if (n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
-			|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
+	if ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
+		|| (var[exp->i] == '$' && var[exp->i + 1] == '\''))
 		exp->new[exp->k++] = var[exp->i++];
-	else if (!n && ((var[exp->i] == '$' && var[exp->i + 1] == '\"')
-			|| (var[exp->i] == '$' && var[exp->i + 1] == '\'')))
-		exp->i++;
 }
 
 char	*ft_replace_it(char *var, t_expand *exp, int n)
@@ -91,7 +88,7 @@ char	*ft_replace_it(char *var, t_expand *exp, int n)
 		return (NULL);
 	while (var[exp->i])
 	{
-		handle_special_cases(n, var, exp);
+		handle_special_cases(var, exp);
 		if (var[exp->i] == '\'' && !n)
 			ft_single_quote(exp, var);
 		else if (var[exp->i] == '\"')

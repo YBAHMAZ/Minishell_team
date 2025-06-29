@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra -Werror #-fsanitize=address -g
+CFLAGS = -Wall -Wextra -Werror
 
 SRC_MAIN = ./src/main/main.c ./src/main/ft_utils_main.c layout.c
 
@@ -58,8 +58,7 @@ SRC_PARSING =	\
 		./src/Parsing/ft_is_digit_alpha.c \
 		./src/Parsing/ft_realloc_args.c \
 		./src/Parsing/ft_update_input.c \
-		./src/Parsing/ft_update_input_len.c \
-		./src/Parsing/edit_redir_file.c
+		./src/Parsing/ft_update_input_len.c
 
 SRC_PROMPT = ./src/prompt/prompt.c
 
