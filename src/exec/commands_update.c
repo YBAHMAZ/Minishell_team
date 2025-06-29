@@ -40,41 +40,39 @@ char	**create_argv_array(char **src)
 	return (argv);
 }
 
-char	*find_command_path(char *cmd_name, char **paths)
+static int	try_fix_relative_path(t_command *cmd)
 {
-	char		*full_path;
-	int			i;
-	struct stat	st;
+	char	*tmp;
+	char	*old;
 
-	i = 0;
-	if (!cmd_name || !cmd_name[0])
-		return (NULL);
-	if (cmd_name[0] == '.' || cmd_name[0] == '/')
-		return (NULL);
-	while (paths && paths[i])
+	tmp = ft_strjoin("./", cmd->new_arg[0]);
+	if (!tmp)
+		return (0);
+	if (access(tmp, F_OK) == 0)
 	{
-		full_path = ft_strjoin_update_commands(paths[i], cmd_name);
-		if (access(full_path, X_OK) == 0)
-			return (full_path);
-		free(full_path);
-		i++;
+		old = cmd->new_arg[0];
+		cmd->new_arg[0] = tmp;
+		free(old);
 	}
-	if (access(cmd_name, X_OK) == 0
-		&& stat(cmd_name, &st) == 0
-		&& S_ISREG(st.st_mode))
-		return (ft_strdup(cmd_name));
-	return (NULL);
+	else
+		free(tmp);
+	return (1);
 }
 
-void	handle_command_args(t_command *cmd, char **args, char **paths)
+int	handle_command_args(t_command *cmd, char **args, char **paths)
 {
 	if (!args || !args[0])
-		return ;
+		return (0);
 	cmd->new_arg = create_argv_array(args);
-	if (cmd->new_arg[0] && ft_strcmp(cmd->new_arg[0], ".."))
-		cmd->full_path = ft_strdup("..");
-	else
-		cmd->full_path = find_command_path(cmd->new_arg[0], paths);
+	if (!cmd->new_arg)
+		return (0);
+	cmd->full_path = find_command_path(cmd->new_arg[0], paths);
+	if (!cmd->full_path && !ft_strchr(cmd->new_arg[0], '/'))
+	{
+		if (!try_fix_relative_path(cmd))
+			return (0);
+	}
+	return (1);
 }
 
 void	update_commands(t_command *cmds, t_shell *shell,

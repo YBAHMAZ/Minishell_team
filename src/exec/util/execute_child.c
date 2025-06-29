@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute_child.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 18:22:16 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/26 16:03:03 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/29 18:17:14 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,7 @@ static void	exec_builtin_or_command(
 {
 	int	i;
 
+	i = 0;
 	if (ft_is_builtins(cmd, exp->builtins))
 	{
 		i = exp->shell->exit_status;
@@ -93,11 +94,11 @@ static void	exec_builtin_or_command(
 	if (cmd->full_path == NULL)
 		chek_full_path(cmd, exp, cmds);
 	execve(cmd->full_path, cmd->new_arg, exp->shell->env);
-	print_error_child(cmd->new_arg[0]);
+	print_error_child(cmd->new_arg[0], &i);
 	free_command_list(&cmds, exp);
 	cleanup_heredocs(exp->shell);
 	ft_free_expand(exp);
-	(rl_clear_history(), exit(127));
+	(rl_clear_history(), exit(i));
 }
 
 void	execute_child(
