@@ -44,6 +44,7 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 		}
 		if (!redir_phase(cmd, exp, n))
 			return (0);
+		exp->is_redir = 0;
 		cmd = cmd->next;
 	}
 	if (heredoc)
