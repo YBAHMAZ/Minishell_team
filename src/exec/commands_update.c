@@ -40,7 +40,7 @@ char	**create_argv_array(char **src)
 	return (argv);
 }
 
-static int	try_fix_relative_path(t_command *cmd)
+static int	try_fix_relative_path(t_command *cmd, char **paths)
 {
 	char	*tmp;
 	char	*old;
@@ -48,7 +48,7 @@ static int	try_fix_relative_path(t_command *cmd)
 	tmp = ft_strjoin("./", cmd->new_arg[0]);
 	if (!tmp)
 		return (0);
-	if (access(tmp, F_OK) == 0)
+	if (access(tmp, F_OK) == 0 && !paths)
 	{
 		old = cmd->new_arg[0];
 		cmd->new_arg[0] = tmp;
@@ -62,20 +62,23 @@ static int	try_fix_relative_path(t_command *cmd)
 int	handle_command_args(t_command *cmd, char **args, char **paths)
 {
 	if (!args || !args[0])
-		return (0);
+		return (1);
 	cmd->new_arg = create_argv_array(args);
 	if (!cmd->new_arg)
 		return (0);
 	cmd->full_path = find_command_path(cmd->new_arg[0], paths);
 	if (!cmd->full_path && !ft_strchr(cmd->new_arg[0], '/'))
 	{
-		if (!try_fix_relative_path(cmd))
-			return (0);
+		if (cmd->new_arg[0] && !(cmd->new_arg[0][0] == '\0'))
+		{
+			if (!try_fix_relative_path(cmd, paths))
+				return (0);
+		}
 	}
 	return (1);
 }
 
-void	update_commands(t_command *cmds, t_shell *shell,
+int	update_commands(t_command *cmds, t_shell *shell,
 		t_init_builtins *builtins)
 {
 	t_command	*tmp;
@@ -86,7 +89,9 @@ void	update_commands(t_command *cmds, t_shell *shell,
 	{
 		if (tmp->full_path)
 			free(tmp->full_path);
-		handle_command_args(tmp, tmp->args, shell->path);
+		if (!handle_command_args(tmp, tmp->args, shell->path))
+			return (0);
 		tmp = tmp->next;
 	}
+	return (1);
 }

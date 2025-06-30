@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 23:34:28 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/24 16:39:20 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/29 23:53:38 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ int	ft_check_herdoc(t_command *cmds)
 
 int	func_execute(t_command *cmds, t_init_builtins *builtins, t_expand *exp)
 {
-	update_commands(cmds, exp->shell, builtins);
+	if (!update_commands(cmds, exp->shell, builtins))
+		return (3);
 	if (!ft_check_herdoc(cmds))
 	{
 		free_command_list(&cmds, exp);
@@ -77,12 +78,19 @@ int	check_return_func(char *input, t_command **cmds, t_expand *exp)
 int	next_phase_main(t_command *cmds, t_expand *exp,
 		char *input)
 {
+	int		i;
+
+	i = 0;
 	free_old_shell(exp->shell);
 	update_shell(exp->shell, exp->env);
-	if (2 == func_execute(cmds, exp->builtins, exp))
+	i = func_execute(cmds, exp->builtins, exp);
+	if (2 == i || i == 3)
 	{
 		free(input);
-		exp->shell->exit_status = 2;
+		if (i == 2)
+			exp->shell->exit_status = 2;
+		else
+			exp->shell->exit_status = 1;
 		return (0);
 	}
 	free_command_list(&cmds, exp);
