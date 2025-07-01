@@ -6,7 +6,7 @@
 /*   By: hkhairi <hkhairi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/06 20:19:35 by hkhairi           #+#    #+#             */
-/*   Updated: 2025/06/29 18:40:50 by hkhairi          ###   ########.fr       */
+/*   Updated: 2025/06/30 09:42:48 by hkhairi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,15 @@ static char	*check_dot_slash(char *cmd_name)
 
 	result = NULL;
 	helper = ft_strjoin("./", cmd_name);
+	if (!helper)
+		return (NULL);
 	if (helper && access(helper, X_OK) == 0
 		&& stat(helper, &st) == 0 && S_ISREG(st.st_mode))
+	{
 		result = ft_strdup(helper);
+		if (!result)
+			return (free(helper), NULL);
+	}
 	free(helper);
 	return (result);
 }

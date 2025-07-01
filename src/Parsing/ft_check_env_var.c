@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/20 16:46:14 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/30 15:35:05 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/07/01 13:15:14 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,11 @@ int	ft_is_env_var(char *var, t_command *cmd, int n, t_expand *exp)
 	int	i;
 
 	i = 0;
-	if (!n && cmd->redirs && exp->is_redir && cmd->redirs->type == REDIR_HEREDOC)
+	if (!n && cmd->redirs && exp->is_redir
+		&& exp->type == REDIR_HEREDOC)
 	{
 		(free(exp->delimiter), exp->delimiter = NULL);
-		exp->delimiter = ft_strdup(cmd->redirs->file);
+		exp->delimiter = ft_strdup(var);
 		if (!exp->delimiter)
 			return (-1);
 		return (0);

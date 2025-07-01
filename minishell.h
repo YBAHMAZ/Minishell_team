@@ -124,6 +124,7 @@ typedef struct s_init_builtins
 
 typedef struct s_expand
 {
+	int					type;
 	int					k;
 	int					i;
 	int					s;
@@ -207,7 +208,7 @@ int			ft_exit_status(t_expand *exp, t_shell *shell);
 /* ---------------------------- Execution ----------------------------------- */
 
 int			execute(t_command *cmd, t_expand *exp);
-void		update_commands(
+int			update_commands(
 				t_command *cmds, t_shell *shell, t_init_builtins *b);
 int			handle_redirections(t_command *cmd, t_expand *exp);
 int			handle_heredoc(t_command *cmd, t_expand *exp, int fd);

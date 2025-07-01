@@ -21,6 +21,7 @@ static int	redir_phase(t_command *cmd, t_expand *exp, int n)
 		exp->is_redir = 1;
 	while (redir)
 	{
+		exp->type = redir->type;
 		if (!ft_check_env_var(cmd, &redir->file, exp, n))
 			return (0);
 		redir = redir->next;
@@ -50,5 +51,5 @@ int	ft_expanding(t_command *cmd, t_expand *exp, int n, char	**heredoc)
 	if (heredoc)
 		if (!ft_check_env_var(cmd, heredoc, exp, n))
 			return (0);
-	return (exp->is_redir = 0, 1);
+	return (exp->is_redir = 0, exp->type = -1, 1);
 }

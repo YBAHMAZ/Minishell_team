@@ -6,7 +6,7 @@
 /*   By: ybahmaz <ybahmaz@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:22:38 by ybahmaz           #+#    #+#             */
-/*   Updated: 2025/06/30 14:54:33 by ybahmaz          ###   ########.fr       */
+/*   Updated: 2025/07/01 13:17:35 by ybahmaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,5 +77,5 @@ int	init_expand(char **env, t_expand *exp)
 	exp->shell = malloc(sizeof(t_shell));
 	if (!exp->shell)
 		return (ft_lstclear_env(&exp->env), 0);
-	return (exp->builtins = NULL, 1);
+	return (exp->type = -1, exp->builtins = NULL, 1);
 }
